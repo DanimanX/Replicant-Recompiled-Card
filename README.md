@@ -61,3 +61,9 @@ arm/           (pending) minimal Linux image + recompiled-game launcher
 ## License
 
 GPL-3.0 (see `LICENSE`). Dragon Ball and Mega Man are trademarks of their owners; the logo is an original tribute and is not affiliated.
+
+## Board preview (placement only)
+
+![Placement-only 3D render](docs/media/pcb_placement_spin.gif)
+
+Generated with `tools/gen_pcb.py` + `kicad-cli pcb render`. **This is a component placement, not a routed board**: no traces, no HDI stackup, BGA packages have no 3D models, and the outline is a placeholder. An exploded-assembly animation will be added once the real cartridge shell dimensions and the routed PCB exist.

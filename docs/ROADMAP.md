@@ -11,3 +11,5 @@
 - [ ] v0.8 `arm/`: minimal Linux image + recompiled-game launcher
 - [ ] v0.9 **README media: animated 3D PCB render and exploded-assembly GIFs, like the Replicant Analog Card repo** (kicad-cli 3D renders + ffmpeg)
 - [ ] v1.0 Rev A prototype
+
+- [x] v0.6a PCB netlist import + placement-only board (`hardware/rr_card/rr_card.kicad_pcb`, 173 footprints, 404 nets, unrouted) and spin GIF in README
