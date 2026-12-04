@@ -8,7 +8,7 @@ Sucesor híbrido de [Replicant Analog Card](https://github.com/DanimanX/Replican
 **Analogue Pocket** que combina
 
 - **FPGA Intel Cyclone V** (cores retro en hardware, como la Replicant Card), y
-- **SoC ARM Allwinner H700** (4× Cortex-A53, Mali-G31 MP2) con **DDR3L Samsung K4B4G1646E-BYMA**,
+- **SoC ARM Allwinner H700** (4× Cortex-A53, Mali-G31 MP2) con **1 GB de DDR3L (2× Samsung K4B4G1646E-BYMA, 32 bits)**,
 
 para ejecutar **juegos recompilados** (ports nativos ARM64 con GPU Mali, ya portados en proyectos previos) junto a
 cores FPGA, con el FPGA como puente de vídeo/audio/entrada hacia la Pocket.
@@ -27,9 +27,7 @@ Ver [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para el desglose y los puntos a
 
 ## Puntos abiertos importantes
 
-1. **Memoria:** el K4B4G1646E-BYMA es DDR3L de **4 Gbit (512 MB), x16**. Con el bus de 32 bits del H700 son 2 chips = **1 GB**,
-   no 4 GB. Llegar a 4 GB exige un chip de 16 Gbit por canal (no disponible en x16 DDR3L comercial) u otro tipo de
-   memoria (LPDDR4). Hay que decidir: 1 GB con esta pieza, o cambiar de RAM.
+1. **Memoria (decidido):** 1 GB = 2× K4B4G1646E-BYMA (DDR3L 4 Gbit x16) en el bus de 32 bits del H700.
 2. **Espacio:** la tarjeta mide 57.5 × 76 mm; H700 + 2 DDR3L + FPGA + potencia es muy justo en 6–8 capas (HDI probable).
 3. **Vídeo:** la Pocket solo ve el bus del cartucho; el vídeo del ARM debe pasar por el FPGA de la tarjeta y de ahí a un core en la Pocket.
 

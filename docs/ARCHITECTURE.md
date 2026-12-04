@@ -18,11 +18,10 @@
 - **LCD RGB paralelo del H700 → FPGA**: vídeo sin latencia; pines extra, buen candidato para el vídeo.
 - Audio: I2S; entrada: UART/SPI.
 
-## RAM
-K4B4G1646E-BYMA = 4 Gbit x16 DDR3L-1600. 2 chips (32 bits) = 1 GB. Para 4 GB hace falta otra memoria (p. ej. LPDDR4 de 32 Gbit) — validar con el datasheet del H700/H616.
+## RAM (decidido)
+2× K4B4G1646E-BYMA (DDR3L-1600, 4 Gbit x16) en paralelo = bus de 32 bits, **1 GB**. Ruteo fly-by/T-topology según guía del H700; mantener longitudes igualadas por byte lane.
 
 ## Siguientes pasos
-1. Fijar RAM (1 GB DDR3L vs LPDDR4).
-2. Elegir enlace ARM↔FPGA y presupuesto de pines del Cyclone V.
-3. Estudio de huella: H700 BGA + RAM + FPGA en 57.5 × 76 mm.
-4. Esquemático KiCad.
+1. Elegir enlace ARM↔FPGA y presupuesto de pines del Cyclone V.
+2. Estudio de huella: H700 BGA + RAM + FPGA en 57.5 × 76 mm.
+3. Esquemático KiCad.
