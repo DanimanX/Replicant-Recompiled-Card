@@ -1,14 +1,14 @@
 # Datasheet validation (2026-12-04)
 
 Primary sources used: **RK3566 Datasheet Rev 1.0** (Pine64 mirror), **RK817 Datasheet Rev 1.01**, **RK809 Datasheet Rev 1.01** (reference only),
-**Micron MT53E1G32D2 (LPDDR4/LPDDR4X) data sheet Rev F**, Analogue developer documentation, Linux `rk3568-pinctrl.dtsi`, public Radxa/Pine64 schematics (referenced, not copied).
+**Micron MT53E1G32D2 (LPDDR4/LPDDR4X) data sheet Rev F** (ball-map reference), **Zetta ZD512M32Z42MD1DNQ-053BT addendum**, Analogue developer documentation, Linux `rk3568-pinctrl.dtsi`, public Radxa/Pine64 schematics (referenced, not copied).
 The earlier Allwinner H700 candidate was dropped (no public ball table); see git history.
 
 | # | Item | Result | Source |
 |---|---|---|---|
 | 1 | RK3566 memory | ✅ DDR3/DDR3L/DDR4/LPDDR3/LPDDR4/LPDDR4X; LPDDR3/LPDDR4/LPDDR4X up to 8 GB; **LPDDR4X IO VDDQ (DDRPHY_VDDQ) = 0.54 / 0.6 / 0.66 V**, LPDDR4 = 1.0 / 1.1 / 1.21 V, DDR3L = 1.283 / 1.35 / 1.417 V | RK3566 datasheet Table 3-x |
-| 2 | LPDDR4X part | ✅ Micron MT53E1G32D2FW-046: 32 Gbit (4 GB), 2 channels × x16 = 32-bit, single rank, 200-ball TFBGA 10 × 14.5 × 1.1 mm (Ø0.40 ball, 0.8 × 0.65 mm pitch), VDD1 1.8 V / VDD2 1.1 V / VDDQ 1.1 V or 0.6 V (LPDDR4X), up to 4266 Mb/s. ⚠ ordering codes in the sheet are automotive (AIT/AAT/AUT) | Micron data sheet |
-| 3 | Signal compatibility | ✅ all 67 signal balls of the MT53E1G32D2 (CA, CKE0, CS0, ODT_CA, CK, DQ, DQS, DMI per channel + RESET_n) match an RK3566 `LPDDR4_*` ball; CKE1/CS1/ODT1 unused | `hardware/memory/rk3566_lpddr4_map.csv` |
+| 2 | LPDDR4X part | ✅ Zetta ZD512M32Z42MD1DNQ-053BT: 16 Gbit (2 GB), 512M × 32 = 2 channels × x16, 1 die, 200-ball VFBGA 10 × 14.5 mm (≤ 0.95 mm), VDD1 1.8 V / VDD2 1.1 V / VDDQ 0.6 V or 1.1 V, 1866 MHz (3732 Mb/s), 0–70 °C. ⚠ only a one-page addendum was available: **no ball map**; the Micron MT53E1G32D2 data sheet (200-ball x32 map, 0.8 × 0.65 mm grid) is used as the stand-in | Zetta addendum (LCSC C5140060), Micron data sheet |
+| 3 | Signal compatibility | ✅ all 67 signal balls of the standard 200-ball x32 map (Micron MT53E1G32D2 as reference) (CA, CKE0, CS0, ODT_CA, CK, DQ, DQS, DMI per channel + RESET_n) match an RK3566 `LPDDR4_*` ball; CKE1/CS1/ODT1 unused | `hardware/memory/rk3566_lpddr4_map.csv` |
 | 4 | RK3566 CPU/GPU/NPU | ✅ quad Cortex-A55, Mali-G52 1-Core-2EE, NPU 0.8 TOPS | RK3566 datasheet |
 | 5 | Package | ✅ FCCSP565L, body 15.5 × 14.4 mm, ball 0.3 mm, pitch 0.65 & 0.4 mm; 343 inner + 222 outer balls; inner array centred (1.575/1.675 REF dims) | RK3566 datasheet §2.3, Fig 2-3/2-6 |
 | 6 | Ball table | ✅ 565 balls extracted → `hardware/rk3566/rk3566_balls.csv` (`tools/extract_rk3566_balls.py`) | RK3566 datasheet §2.5 |
@@ -26,5 +26,6 @@ The earlier Allwinner H700 candidate was dropped (no public ball table); see git
 - Layout is **HDI**: the 0.4 mm outer ring is the main manufacturing risk.
 
 ## Still needed
+0. **Zetta full data sheet / ball table** to confirm the ball map used for the LPDDR4X footprint and symbol.
 1. RK3566 **TRM Part 1** (VOP output modes) and Rockchip's **hardware design guide / DDR layout guide**.
 2. `core_top.v` from the openFPGA template (cart pins, timing).

@@ -67,7 +67,8 @@ def symbol(name, ref, value, footprint, datasheet, desc, left, right, top=(), bo
     return "\n".join(s)
 
 
-# ---- Micron MT53E1G32D2FW-046 LPDDR4/LPDDR4X, 200-ball, x32 (2 channels x16) ------------------------
+# ---- Zetta ZD512M32Z42MD1DNQ-053BT LPDDR4X, 200-ball, x32 (2 channels x16) ------------------------
+# Ball map used: standard 200-ball dual-channel x32 map as printed in the Micron MT53E1G32D2 data sheet (Fig. 6).
 # Ball table: hardware/memory/mt53e1g32d2_balls.csv (tools/extract_lpddr4_balls.py, data sheet Rev F 12/2020 Fig. 6).
 LP_ROWS = "A B C D E F G H J K N P R T U V W Y AA AB".split()   # 20 populated rows (L, M have no balls)
 LP_ROWPOS = "A B C D E F G H J K L M N P R T U V W Y AA AB".split()  # 22 grid rows at 0.65 mm
@@ -100,9 +101,9 @@ def lp_symbol():
     q4 = (len(pw) + 3) // 4
     units = [("Channel A / Channel B signals", sig("A"), sig("B"), top, ()),
              ("POWER / GROUND / DNU / NC", pw[:q4], pw[q4:2 * q4], pw[2 * q4:3 * q4], pw[3 * q4:])]
-    return multi_symbol("MT53E1G32D2FW-046", "U", "MT53E1G32D2FW-046", "rr:TFBGA-200_10x14.5mm_Layout10x20_P0.8x0.65mm",
-                        "https://www.micron.com/products/memory/dram-components/lpddr4",
-                        "Micron 4GB (32Gb) LPDDR4/LPDDR4X, 2x16-bit channels, 200-ball TFBGA 10x14.5 mm (datasheet Rev F)", units)
+    return multi_symbol("ZD512M32Z42MD1DNQ-053BT", "U", "ZD512M32Z42MD1DNQ-053BT", "rr:TFBGA-200_10x14.5mm_Layout10x20_P0.8x0.65mm",
+                        "https://www.lcsc.com/product-detail/C5140060.html",
+                        "Zetta 2GB (16Gb) LPDDR4X, 512Mx32 (2x16-bit channels), 200-ball VFBGA 10x14.5 mm; ball map = standard 200-ball x32 map taken from the Micron MT53E1G32D2 data sheet Fig. 6 (to be confirmed with Zetta)", units)
 
 
 # ---- RK3566 (Rockchip datasheet Rev 1.0; ball table extracted by tools/extract_rk3566_balls.py) ----

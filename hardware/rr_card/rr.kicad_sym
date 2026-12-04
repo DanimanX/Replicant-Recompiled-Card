@@ -2,7 +2,7 @@
 	(version 20241209)
 	(generator "rr_gen_lib")
 	(generator_version "1.0")
-	(symbol "MT53E1G32D2FW-046"
+	(symbol "ZD512M32Z42MD1DNQ-053BT"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -14,7 +14,7 @@
 				)
 			)
 		)
-		(property "Value" "MT53E1G32D2FW-046"
+		(property "Value" "ZD512M32Z42MD1DNQ-053BT"
 			(at 0 0 0)
 			(effects
 				(font
@@ -31,7 +31,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.micron.com/products/memory/dram-components/lpddr4"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C5140060.html"
 			(at 0 0 0)
 			(effects
 				(font
@@ -40,7 +40,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Micron 4GB (32Gb) LPDDR4/LPDDR4X, 2x16-bit channels, 200-ball TFBGA 10x14.5 mm (datasheet Rev F)"
+		(property "Description" "Zetta 2GB (16Gb) LPDDR4X, 512Mx32 (2x16-bit channels), 200-ball VFBGA 10x14.5 mm; ball map = standard 200-ball x32 map taken from the Micron MT53E1G32D2 data sheet Fig. 6 (to be confirmed with Zetta)"
 			(at 0 0 0)
 			(effects
 				(font
@@ -49,7 +49,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "MT53E1G32D2FW-046_1_1"
+		(symbol "ZD512M32Z42MD1DNQ-053BT_1_1"
 			(rectangle
 				(start -20.32 45.72)
 				(end 20.32 -45.72)
@@ -751,7 +751,7 @@
 				)
 			)
 		)
-		(symbol "MT53E1G32D2FW-046_2_1"
+		(symbol "ZD512M32Z42MD1DNQ-053BT_2_1"
 			(rectangle
 				(start -50.80 45.72)
 				(end 50.80 -45.72)

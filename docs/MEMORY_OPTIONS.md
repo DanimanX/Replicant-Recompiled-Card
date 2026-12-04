@@ -14,5 +14,7 @@ All are 200-ball, x32 packages (10 × 14.5 mm class). **Ball-map compatibility w
 | 4 GB | Samsung K4UBE3D4AB-MGCL (LCSC C5827966) | LPDDR4X 2133 MHz, FBGA-200 | $80.15 / $75.81 | 282 in stock but 4× the price |
 | 4 GB | Micron MT53E1G32D2FW-046 (reference part, data sheet verified) | LPDDR4/4X automotive | not found | most expensive family |
 
+**Selected: Zetta ZD512M32Z42MD1DNQ-053BT (2 GB, ≈ $8.46 @30).**
+
 Recommendation: a retro/recompiled-game console does not need 4 GB, so the **2 GB parts roughly halve the memory cost** (≈ $8–15 vs ≈ $20 for 4 GB).
 Taobao could not be searched from this environment (login + captcha). If buying there, beware of re-marked or reclaimed BGA DRAM; prefer LCSC/JLCPCB or an authorised distributor.

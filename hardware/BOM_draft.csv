@@ -1,6 +1,6 @@
 Ref,Part,Value/Package,Qty,Note
 U1,Rockchip RK3566,FCCSP-565 15.5x14.4 mm,1,SoC (quad Cortex-A55)
-U2,Micron MT53E1G32D2FW-046,LPDDR4X 32Gb 200-ball TFBGA 10x14.5 mm,1,4 GB; consumer-grade equivalent acceptable
+U2,Zetta ZD512M32Z42MD1DNQ-053BT (LCSC C5140060),LPDDR4X 16Gb 200-ball VFBGA 10x14.5 mm,1,2 GB; ball map to confirm
 U4,Rockchip RK817-5,QFN-68 7x7 mm,1,PMIC: charger + fuel gauge + codec
 U5-U7,SN74LVC8T245,TSSOP-24,3,Cartridge bus (bank1-3)
 U8,SN74LVC1T45,SOT-23-6,1-2,CART_VALID / UART RX
