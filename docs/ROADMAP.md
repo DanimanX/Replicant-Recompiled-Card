@@ -5,7 +5,7 @@
 - [x] v0.3 Datasheet validation ([VALIDATION.md](VALIDATION.md))
 - [x] v0.4 **SoC changed to RK3566 + RK817**; KiCad library generated from datasheets (`tools/gen_lib.py`): RK3566 (565 balls, 9 units), RK817, Pocket edge
 - [x] v0.4b **Memory changed to LPDDR4X**; final choice **Zetta ZD512M32Z42MD1DNQ-053BT (2 GB, ≈$8.46)**: symbol, footprint and RK3566↔DRAM signal map generated
-- [ ] v0.5 Schematic (KiCad): RK817 rails, LPDDR4X, RK3566, Pocket connector + level shifters, microSD, USB-C, battery
+- [x] v0.5 (done: 5 sheets, ERC 4 benign warnings, 404 nets) - Schematic (KiCad): RK817 rails, LPDDR4X, RK3566, Pocket connector + level shifters, microSD, USB-C, battery
 - [ ] v0.6 Layout (HDI) + DRC; adapt the generator from Replicant Analog Card
 - [ ] v0.7 `pocket-core/`: BT.1120 capture, I2S RX, UART, scaler
 - [ ] v0.8 `arm/`: minimal Linux image + recompiled-game launcher

@@ -20,12 +20,12 @@ Pocket_pin,Pocket_signal,Dir_card,RK3566_gpio,RK3566_ball,Function,Source
 24,bank3[2],out,GPIO4_C4,1V6,I2S3_LRCK_M1,datasheet pin table
 25,bank3[3],out,GPIO4_C5,1U6,I2S3_SDO_M1,datasheet pin table
 26,bank3[4],out,GPIO0_D1,1U18,UART2_TX_M0 (debug/control),datasheet pin table
-27,bank3[5],out,TBD,-,spare (GPIO),-
-28,bank3[6],out,TBD,-,spare (GPIO),-
-29,bank3[7],out,TBD,-,spare (GPIO),-
+27,bank3[5],out,GPIO0_C4,AN37,"PK_SPARE0 (GPIO, assigned in schematic)",schematic v0.5
+28,bank3[6],out,GPIO0_C5,1U19,"PK_SPARE1 (GPIO, assigned in schematic)",schematic v0.5
+29,bank3[7],out,GPIO0_C6,1T18,"PK_SPARE2 (GPIO, assigned in schematic)",schematic v0.5
 2,BUS_CLK,in,GPIO0_D0,1V19,UART2_RX_M0,datasheet pin table
-3,BUS_DIR,in,TBD,-,GPIO: Pocket ready,-
-4,VSYNC,in,TBD,-,GPIO: Pocket frame sync,-
-5,SOFT_RST_N,in,-,-,reset (RK817 PWRON/RESETB path TBD),-
-30,READY,in,-,-,do not use until core_top.v is read,-
-31,CART_VALID,out,TBD,-,GPIO: ARM booted,-
+3,BUS_DIR,in,GPIO0_C0,1T19,"PK_BUS_DIR (GPIO, assigned in schematic)",schematic v0.5
+4,VSYNC,in,GPIO0_C7,1V20,"PK_VSYNC (GPIO, assigned in schematic)",schematic v0.5
+5,SOFT_RST_N,in,GPIO1_A1,B22,"PK_SOFT_RST (GPIO, assigned in schematic)",schematic v0.5
+30,READY,in,GPIO1_A0,A22,"PK_READY (GPIO, assigned in schematic)",schematic v0.5
+31,CART_VALID,out,GPIO0_A0,1P18,"PK_CART_VALID (GPIO, assigned in schematic)",schematic v0.5

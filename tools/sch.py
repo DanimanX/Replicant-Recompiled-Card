@@ -81,9 +81,11 @@ class Lib:
     def pinsets(self, name):
         pu = self.pins(name)
         if 0 in pu:                       # unit 0 = common to all units
+            common = pu.pop(0)
+            if not pu:
+                pu[1] = []
             for u in pu:
-                if u:
-                    pu[u] = pu[u] + pu[0]
+                pu[u] = pu[u] + common
         return pu
 
 

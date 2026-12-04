@@ -1,0 +1,223 @@
+(kicad_sch
+	(version 20250114)
+	(generator "rr_gen_sch")
+	(generator_version "1.0")
+	(uuid "337cf3ce-89e0-5328-9954-4654a547f687")
+	(paper "A3")
+	(title_block
+		(title "Replicant Recompiled Card")
+		(company "DanimanX")
+	)
+	(lib_symbols)
+	(sheet
+		(at 30 40)
+		(size 60 20)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "469cde2a-62c0-5363-9eea-6474240d87c1")
+		(property "Sheetname" "RK3566 SoC"
+			(at 30 39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "soc.kicad_sch"
+			(at 30 61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110 40)
+		(size 60 20)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "fa39420c-cdbe-571f-84f1-278d9fe072a3")
+		(property "Sheetname" "LPDDR4X 2 GB"
+			(at 110 39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "memory.kicad_sch"
+			(at 110 61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 190 40)
+		(size 60 20)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "040d2dab-b4de-59c4-ab35-7a3689295133")
+		(property "Sheetname" "Power: RK817-5, USB-C, battery"
+			(at 190 39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pmic.kicad_sch"
+			(at 190 61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 30 80)
+		(size 60 20)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "3d9779ee-416b-5752-a62b-775ca26626c6")
+		(property "Sheetname" "Analogue Pocket cartridge interface"
+			(at 30 79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "pocket.kicad_sch"
+			(at 30 101 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 110 80)
+		(size 60 20)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "fcd47f5b-f992-50cc-8571-9875c98257f3")
+		(property "Sheetname" "microSD"
+			(at 110 79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "storage.kicad_sch"
+			(at 110 101 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
