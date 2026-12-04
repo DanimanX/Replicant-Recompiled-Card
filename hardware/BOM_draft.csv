@@ -9,3 +9,5 @@ J1,microSD,push-push,1,Boot ARM + ROMs
 J2,USB-C,power only,1,
 J3,LiPo,JST-SH,1,>=1000 mAh objetivo
 J4,Pocket edge 32P,1.5 mm ENIG,1,Footprint de Analog Card
+Y1,Crystal 24 MHz,SMD 3.2x2.5,1,X24M del H700 (verificar carga CL)
+Y2,Crystal 32.768 kHz,SMD,1,X32K del H700 / RTC

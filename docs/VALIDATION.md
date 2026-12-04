@@ -26,6 +26,13 @@ Añadidos el 2026-12-04: **resumen (brief) del H700** de Allwinner (4 páginas),
 - Entrada de vídeo **parallel CSI / BT1120**: canal H700 ← Pocket posible para enviar datos al ARM (pantalla/entrada).
 - Interfaces: USB2.0, SDIO3.0, EMAC 1000 Mbps, SPI, UART, TSC (entrada TS paralela), SCR, CIR.
 
+## Datos secundarios del H700 (resumen de terceros, no datasheet)
+Fuente: texto pegado por el usuario + página de un distribuidor (sin tabla de bolas ni paquete). Coincide con el brief de Allwinner.
+- 2× SPI, 6× UART, 6× TWI, 6× PWM, 4 canales GPADC, 1 LRADC, CIR; 1× USB2.0 OTG + 3× host; 2× EMAC.
+- eMMC 5.0 / SD 3.0 (1/4/8 bit); RGB888 hasta 1080p@60.
+- **Relojes:** cristal de **24 MHz (X24M)** y de **32.768 kHz (X32K)** → añadir a la BOM.
+- PMIC X-Powers por TWI/RSB (coincide con AXP717).
+
 ## Consecuencias para el diseño
 - Mantener LCD RGB + I²S + UART. RGB888 y pinmux validados: LCD (PD) + I²S0 (PI1–3) + UART0 (PH0–1) coexisten sin conflicto. PD0–PD11 se comparten con TS0 → la entrada Pocket→ARM va por UART/SPI esclavo, no por TS si se usa LCD.
 - DRAM 1.35 V: AXP717 DCDC2 (3 A) o DCDC3 (1.84 V máx., 1.5 A) pueden alimentar el rail DDR3L; DCDC1 (1.54 V máx.) para VDD-CPU/SYS. Reparto final al ver la tabla de arranque del H700.
