@@ -2,37 +2,28 @@
 	(version 20241209)
 	(generator "rr_gen_lib")
 	(generator_version "1.0")
-	(symbol "K4B4G1646E-BYMA"
+	(symbol "MT53E1G32D2FW-046"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "U"
-			(at 0 40.64 0)
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "K4B4G1646E-BYMA"
-			(at 0 -40.64 0)
+		(property "Value" "MT53E1G32D2FW-046"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" "rr:BGA-96_7.5x13.3mm_Layout6x16_P0.8mm"
-			(at 0 0.00 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://semiconductor.samsung.com/dram/ddr/ddr3/"
-			(at 0 0.00 0)
+		(property "Footprint" "rr:TFBGA-200_10x14.5mm_Layout10x20_P0.8x0.65mm"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -40,8 +31,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Samsung 4Gb E-die DDR3L SDRAM, x16, 1.35V, 96-FBGA (datasheet Rev 1.1)"
-			(at 0 0.00 0)
+		(property "Datasheet" "https://www.micron.com/products/memory/dram-components/lpddr4"
+			(at 0 0 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -49,10 +40,19 @@
 				(hide yes)
 			)
 		)
-		(symbol "K4B4G1646E-BYMA_0_1"
+		(property "Description" "Micron 4GB (32Gb) LPDDR4/LPDDR4X, 2x16-bit channels, 200-ball TFBGA 10x14.5 mm (datasheet Rev F)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "MT53E1G32D2FW-046_1_1"
 			(rectangle
-				(start -20.32 38.10)
-				(end 20.32 -38.10)
+				(start -20.32 45.72)
+				(end 20.32 -45.72)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -61,402 +61,119 @@
 					(type background)
 				)
 			)
-		)
-		(symbol "K4B4G1646E-BYMA_1_1"
+			(text "Channel A / Channel B signals"
+				(at 0 44.45 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+				)
+			)
+			(pin input line
+				(at -22.86 43.18 0)
+				(length 2.54)
+				(name "CA0_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "H2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at -22.86 40.64 0)
+				(length 2.54)
+				(name "CA1_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "J2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at -22.86 38.10 0)
+				(length 2.54)
+				(name "CA2_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "H9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
 			(pin input line
 				(at -22.86 35.56 0)
 				(length 2.54)
-				(name "A0"
+				(name "CA3_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "N3"
+				(number "H10"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin input line
 				(at -22.86 33.02 0)
 				(length 2.54)
-				(name "A1"
+				(name "CA4_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "P7"
+				(number "H11"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin input line
 				(at -22.86 30.48 0)
 				(length 2.54)
-				(name "A2"
+				(name "CA5_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "P3"
+				(number "J11"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin input line
 				(at -22.86 27.94 0)
 				(length 2.54)
-				(name "A3"
+				(name "CKE0_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "N2"
+				(number "J4"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin input line
 				(at -22.86 25.40 0)
 				(length 2.54)
-				(name "A4"
+				(name "CK_c_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "P8"
+				(number "J9"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin input line
 				(at -22.86 22.86 0)
 				(length 2.54)
-				(name "A5"
+				(name "CK_t_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "P2"
+				(number "J8"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin input line
 				(at -22.86 20.32 0)
 				(length 2.54)
-				(name "A6"
+				(name "CS0_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "R8"
+				(number "H4"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin input line
+			(pin bidirectional line
 				(at -22.86 17.78 0)
 				(length 2.54)
-				(name "A7"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "R2"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 15.24 0)
-				(length 2.54)
-				(name "A8"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "T8"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 12.70 0)
-				(length 2.54)
-				(name "A9"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "R3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 10.16 0)
-				(length 2.54)
-				(name "A10/AP"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "L7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 7.62 0)
-				(length 2.54)
-				(name "A11"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "R7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 5.08 0)
-				(length 2.54)
-				(name "A12/BC#"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "N7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 2.54 0)
-				(length 2.54)
-				(name "A13"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "T3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 0.00 0)
-				(length 2.54)
-				(name "A14"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "T7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -2.54 0)
-				(length 2.54)
-				(name "BA0"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "M2"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -5.08 0)
-				(length 2.54)
-				(name "BA1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "N8"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -7.62 0)
-				(length 2.54)
-				(name "BA2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "M3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -10.16 0)
-				(length 2.54)
-				(name "CK"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "J7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -12.70 0)
-				(length 2.54)
-				(name "CK#"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "K7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -15.24 0)
-				(length 2.54)
-				(name "CKE"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "K9"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -17.78 0)
-				(length 2.54)
-				(name "CS#"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "L2"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -20.32 0)
-				(length 2.54)
-				(name "RAS#"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "J3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -22.86 0)
-				(length 2.54)
-				(name "CAS#"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "K3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -25.40 0)
-				(length 2.54)
-				(name "WE#"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "L3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -27.94 0)
-				(length 2.54)
-				(name "ODT"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "K1"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at -22.86 -30.48 0)
-				(length 2.54)
-				(name "RESET#"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "T2"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 35.56 180)
-				(length 2.54)
-				(name "DQL0"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "E3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 33.02 180)
-				(length 2.54)
-				(name "DQL1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "F7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 30.48 180)
-				(length 2.54)
-				(name "DQL2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "F2"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 27.94 180)
-				(length 2.54)
-				(name "DQL3"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "F8"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 25.40 180)
-				(length 2.54)
-				(name "DQL4"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "H3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 22.86 180)
-				(length 2.54)
-				(name "DQL5"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "H8"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 20.32 180)
-				(length 2.54)
-				(name "DQL6"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "G2"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 17.78 180)
-				(length 2.54)
-				(name "DQL7"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "H7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 15.24 180)
-				(length 2.54)
-				(name "DQSL"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "F3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 12.70 180)
-				(length 2.54)
-				(name "DQSL#"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "G3"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin input line
-				(at 22.86 10.16 180)
-				(length 2.54)
-				(name "DML"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "E7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 7.62 180)
-				(length 2.54)
-				(name "DQU0"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "D7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin bidirectional line
-				(at 22.86 5.08 180)
-				(length 2.54)
-				(name "DQU1"
+				(name "DMI0_A"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "C3"
@@ -464,19 +181,29 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 2.54 180)
+				(at -22.86 15.24 0)
 				(length 2.54)
-				(name "DQU2"
+				(name "DMI1_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "C8"
+				(number "C10"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 0.00 180)
+				(at -22.86 12.70 0)
 				(length 2.54)
-				(name "DQU3"
+				(name "DQ0_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 10.16 0)
+				(length 2.54)
+				(name "DQ1_A"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "C2"
@@ -484,259 +211,791 @@
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -2.54 180)
+				(at -22.86 7.62 0)
 				(length 2.54)
-				(name "DQU4"
+				(name "DQ2_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "A7"
+				(number "E2"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -5.08 180)
+				(at -22.86 5.08 0)
 				(length 2.54)
-				(name "DQU5"
+				(name "DQ3_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "A2"
+				(number "F2"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -7.62 180)
+				(at -22.86 2.54 0)
 				(length 2.54)
-				(name "DQU6"
+				(name "DQ4_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "B8"
+				(number "F4"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -10.16 180)
+				(at -22.86 0.00 0)
 				(length 2.54)
-				(name "DQU7"
+				(name "DQ5_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "A3"
+				(number "E4"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -12.70 180)
+				(at -22.86 -2.54 0)
 				(length 2.54)
-				(name "DQSU"
+				(name "DQ6_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "C7"
+				(number "C4"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin bidirectional line
-				(at 22.86 -15.24 180)
+				(at -22.86 -5.08 0)
 				(length 2.54)
-				(name "DQSU#"
+				(name "DQ7_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "B7"
+				(number "B4"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin input line
-				(at 22.86 -17.78 180)
+			(pin bidirectional line
+				(at -22.86 -7.62 0)
 				(length 2.54)
-				(name "DMU"
+				(name "DQ8_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "D3"
+				(number "B11"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin power_in line
-				(at -2.54 40.64 270)
+			(pin bidirectional line
+				(at -22.86 -10.16 0)
 				(length 2.54)
-				(name "VREFCA"
+				(name "DQ9_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "M8"
+				(number "C11"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin power_in line
-				(at 0.00 40.64 270)
+			(pin bidirectional line
+				(at -22.86 -12.70 0)
 				(length 2.54)
-				(name "VREFDQ"
+				(name "DQ10_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "H1"
+				(number "E11"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin passive line
-				(at 2.54 40.64 270)
+			(pin bidirectional line
+				(at -22.86 -15.24 0)
 				(length 2.54)
-				(name "ZQ"
+				(name "DQ11_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "L8"
+				(number "F11"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin power_in line
-				(at -54.61 -40.64 90)
+			(pin bidirectional line
+				(at -22.86 -17.78 0)
 				(length 2.54)
-				(name "VDD"
+				(name "DQ12_A"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "B2"
+				(number "F9"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin power_in line
-				(at -52.07 -40.64 90)
+			(pin bidirectional line
+				(at -22.86 -20.32 0)
 				(length 2.54)
-				(name "VDD"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "D9"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -49.53 -40.64 90)
-				(length 2.54)
-				(name "VDD"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "G7"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -46.99 -40.64 90)
-				(length 2.54)
-				(name "VDD"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "K2"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -44.45 -40.64 90)
-				(length 2.54)
-				(name "VDD"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "K8"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -41.91 -40.64 90)
-				(length 2.54)
-				(name "VDD"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "N1"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -39.37 -40.64 90)
-				(length 2.54)
-				(name "VDD"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "N9"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -36.83 -40.64 90)
-				(length 2.54)
-				(name "VDD"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "R1"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -34.29 -40.64 90)
-				(length 2.54)
-				(name "VDD"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "R9"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -31.75 -40.64 90)
-				(length 2.54)
-				(name "VDDQ"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A1"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -29.21 -40.64 90)
-				(length 2.54)
-				(name "VDDQ"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A8"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -26.67 -40.64 90)
-				(length 2.54)
-				(name "VDDQ"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "C1"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -24.13 -40.64 90)
-				(length 2.54)
-				(name "VDDQ"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "C9"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -21.59 -40.64 90)
-				(length 2.54)
-				(name "VDDQ"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "D2"
-					(effects (font (size 1.27 1.27)))
-				)
-			)
-			(pin power_in line
-				(at -19.05 -40.64 90)
-				(length 2.54)
-				(name "VDDQ"
+				(name "DQ13_A"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "E9"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin power_in line
-				(at -16.51 -40.64 90)
+			(pin bidirectional line
+				(at -22.86 -22.86 0)
 				(length 2.54)
-				(name "VDDQ"
+				(name "DQ14_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 -25.40 0)
+				(length 2.54)
+				(name "DQ15_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 -27.94 0)
+				(length 2.54)
+				(name "DQS0_c_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 -30.48 0)
+				(length 2.54)
+				(name "DQS0_t_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 -33.02 0)
+				(length 2.54)
+				(name "DQS1_c_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at -22.86 -35.56 0)
+				(length 2.54)
+				(name "DQS1_t_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at -22.86 -38.10 0)
+				(length 2.54)
+				(name "ODT_CA_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "G2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 43.18 180)
+				(length 2.54)
+				(name "CA0_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 40.64 180)
+				(length 2.54)
+				(name "CA1_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "P2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 38.10 180)
+				(length 2.54)
+				(name "CA2_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 35.56 180)
+				(length 2.54)
+				(name "CA3_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 33.02 180)
+				(length 2.54)
+				(name "CA4_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 30.48 180)
+				(length 2.54)
+				(name "CA5_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "P11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 27.94 180)
+				(length 2.54)
+				(name "CKE0_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "P4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 25.40 180)
+				(length 2.54)
+				(name "CK_c_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "P9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 22.86 180)
+				(length 2.54)
+				(name "CK_t_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "P8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 20.32 180)
+				(length 2.54)
+				(name "CS0_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 17.78 180)
+				(length 2.54)
+				(name "DMI0_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "Y3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 15.24 180)
+				(length 2.54)
+				(name "DMI1_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "Y10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 12.70 180)
+				(length 2.54)
+				(name "DQ0_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 10.16 180)
+				(length 2.54)
+				(name "DQ1_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "Y2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 7.62 180)
+				(length 2.54)
+				(name "DQ2_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "V2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 5.08 180)
+				(length 2.54)
+				(name "DQ3_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 2.54 180)
+				(length 2.54)
+				(name "DQ4_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 0.00 180)
+				(length 2.54)
+				(name "DQ5_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "V4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -2.54 180)
+				(length 2.54)
+				(name "DQ6_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "Y4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -5.08 180)
+				(length 2.54)
+				(name "DQ7_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -7.62 180)
+				(length 2.54)
+				(name "DQ8_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -10.16 180)
+				(length 2.54)
+				(name "DQ9_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "Y11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -12.70 180)
+				(length 2.54)
+				(name "DQ10_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "V11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -15.24 180)
+				(length 2.54)
+				(name "DQ11_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -17.78 180)
+				(length 2.54)
+				(name "DQ12_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -20.32 180)
+				(length 2.54)
+				(name "DQ13_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "V9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -22.86 180)
+				(length 2.54)
+				(name "DQ14_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "Y9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -25.40 180)
+				(length 2.54)
+				(name "DQ15_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -27.94 180)
+				(length 2.54)
+				(name "DQS0_c_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "V3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -30.48 180)
+				(length 2.54)
+				(name "DQS0_t_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "W3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -33.02 180)
+				(length 2.54)
+				(name "DQS1_c_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "V10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin bidirectional line
+				(at 22.86 -35.56 180)
+				(length 2.54)
+				(name "DQS1_t_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "W10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 22.86 -38.10 180)
+				(length 2.54)
+				(name "ODT_CA_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "T2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin passive line
+				(at -1.27 48.26 270)
+				(length 2.54)
+				(name "ZQ0"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin input line
+				(at 1.27 48.26 270)
+				(length 2.54)
+				(name "RESET_n"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "T11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+		)
+		(symbol "MT53E1G32D2FW-046_2_1"
+			(rectangle
+				(start -50.80 45.72)
+				(end 50.80 -45.72)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(text "POWER / GROUND / DNU / NC"
+				(at 0 44.45 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(bold yes)
+					)
+				)
+			)
+			(pin no_connect line
+				(at -53.34 43.18 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 40.64 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 38.10 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 35.56 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 33.02 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 30.48 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 27.94 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 25.40 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 22.86 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 20.32 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 17.78 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 15.24 0)
+				(length 2.54)
+				(name "DNU"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 12.70 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 10.16 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "G11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 7.62 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "H3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 5.08 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "J5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 2.54 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 0.00 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 -2.54 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 -5.08 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 -7.62 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "P5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin no_connect line
+				(at -53.34 -10.16 0)
+				(length 2.54)
+				(name "NC"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -53.34 -12.70 0)
+				(length 2.54)
+				(name "VDD1"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "F1"
@@ -744,29 +1003,89 @@
 				)
 			)
 			(pin power_in line
-				(at -13.97 -40.64 90)
+				(at -53.34 -15.24 0)
 				(length 2.54)
-				(name "VDDQ"
+				(name "VDD1"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "H2"
+				(number "F12"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at -11.43 -40.64 90)
+				(at -53.34 -17.78 0)
 				(length 2.54)
-				(name "VDDQ"
+				(name "VDD1"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "H9"
+				(number "G4"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at -8.89 -40.64 90)
+				(at -53.34 -20.32 0)
 				(length 2.54)
-				(name "VSS"
+				(name "VDD1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "G9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -53.34 -22.86 0)
+				(length 2.54)
+				(name "VDD1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "T4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -53.34 -25.40 0)
+				(length 2.54)
+				(name "VDD1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "T9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -53.34 -27.94 0)
+				(length 2.54)
+				(name "VDD1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -53.34 -30.48 0)
+				(length 2.54)
+				(name "VDD1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -53.34 -33.02 0)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -53.34 -35.56 0)
+				(length 2.54)
+				(name "VDD2"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "A9"
@@ -774,9 +1093,229 @@
 				)
 			)
 			(pin power_in line
-				(at -6.35 -40.64 90)
+				(at -53.34 -38.10 0)
 				(length 2.54)
-				(name "VSS"
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "F5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 43.18 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "F8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 40.64 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "H1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 38.10 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "H5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 35.56 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "H8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 33.02 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "H12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 30.48 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 27.94 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 25.40 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 22.86 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 20.32 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 17.78 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 15.24 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 12.70 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 10.16 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 7.62 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 5.08 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 2.54 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 0.00 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -2.54 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -5.08 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -7.62 180)
+				(length 2.54)
+				(name "VDD2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -10.16 180)
+				(length 2.54)
+				(name "VDDQ"
 					(effects (font (size 1.27 1.27)))
 				)
 				(number "B3"
@@ -784,7 +1323,297 @@
 				)
 			)
 			(pin power_in line
-				(at -3.81 -40.64 90)
+				(at 53.34 -12.70 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -15.24 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -17.78 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -20.32 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -22.86 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -25.40 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -27.94 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -30.48 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "F3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -33.02 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "F10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -35.56 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 53.34 -38.10 180)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "U10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -40.64 48.26 270)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "W1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -38.10 48.26 270)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "W5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -35.56 48.26 270)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "W8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -33.02 48.26 270)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "W12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -30.48 48.26 270)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -27.94 48.26 270)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -25.40 48.26 270)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -22.86 48.26 270)
+				(length 2.54)
+				(name "VDDQ"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AA10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -20.32 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -17.78 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -15.24 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -12.70 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -10.16 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -7.62 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -5.08 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -2.54 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 0.00 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 2.54 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "D11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 5.08 48.26 270)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
@@ -794,7 +1623,67 @@
 				)
 			)
 			(pin power_in line
-				(at -1.27 -40.64 90)
+				(at 7.62 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 10.16 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 12.70 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 15.24 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "G1"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 17.78 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "G3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 20.32 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "G5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 22.86 48.26 270)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
@@ -804,47 +1693,147 @@
 				)
 			)
 			(pin power_in line
-				(at 1.27 -40.64 90)
+				(at 25.40 48.26 270)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "J2"
+				(number "G10"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 3.81 -40.64 90)
+				(at 27.94 48.26 270)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "J8"
+				(number "G12"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 6.35 -40.64 90)
+				(at 30.48 48.26 270)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "M1"
+				(number "J1"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 8.89 -40.64 90)
+				(at 33.02 48.26 270)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "M9"
+				(number "J3"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 11.43 -40.64 90)
+				(at 35.56 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "J10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 38.10 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "J12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 40.64 48.26 270)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -40.64 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -38.10 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -35.56 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -33.02 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N2"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -30.48 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N4"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -27.94 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N9"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -25.40 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N11"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -22.86 -48.26 90)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
@@ -854,17 +1843,37 @@
 				)
 			)
 			(pin power_in line
-				(at 13.97 -40.64 90)
+				(at -20.32 -48.26 90)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "P9"
+				(number "P3"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 16.51 -40.64 90)
+				(at -17.78 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "P10"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -15.24 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "P12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at -12.70 -48.26 90)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
@@ -874,152 +1883,212 @@
 				)
 			)
 			(pin power_in line
-				(at 19.05 -40.64 90)
+				(at -10.16 -48.26 90)
 				(length 2.54)
 				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "T9"
+				(number "T3"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 21.59 -40.64 90)
+				(at -7.62 -48.26 90)
 				(length 2.54)
-				(name "VSSQ"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "B1"
+				(number "T5"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 24.13 -40.64 90)
+				(at -5.08 -48.26 90)
 				(length 2.54)
-				(name "VSSQ"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "B9"
+				(number "T8"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 26.67 -40.64 90)
+				(at -2.54 -48.26 90)
 				(length 2.54)
-				(name "VSSQ"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "D1"
+				(number "T10"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 29.21 -40.64 90)
+				(at 0.00 -48.26 90)
 				(length 2.54)
-				(name "VSSQ"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "D8"
+				(number "T12"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 31.75 -40.64 90)
+				(at 2.54 -48.26 90)
 				(length 2.54)
-				(name "VSSQ"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "E2"
+				(number "V1"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 34.29 -40.64 90)
+				(at 5.08 -48.26 90)
 				(length 2.54)
-				(name "VSSQ"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "E8"
+				(number "V5"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 36.83 -40.64 90)
+				(at 7.62 -48.26 90)
 				(length 2.54)
-				(name "VSSQ"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "F9"
+				(number "V8"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 39.37 -40.64 90)
+				(at 10.16 -48.26 90)
 				(length 2.54)
-				(name "VSSQ"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "G1"
+				(number "V12"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
 			(pin power_in line
-				(at 41.91 -40.64 90)
+				(at 12.70 -48.26 90)
 				(length 2.54)
-				(name "VSSQ"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "G9"
+				(number "W2"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
-				(at 44.45 -40.64 90)
+			(pin power_in line
+				(at 15.24 -48.26 90)
 				(length 2.54)
-				(name "NC"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "J1"
+				(number "W4"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
-				(at 46.99 -40.64 90)
+			(pin power_in line
+				(at 17.78 -48.26 90)
 				(length 2.54)
-				(name "NC"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "J9"
+				(number "W9"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
-				(at 49.53 -40.64 90)
+			(pin power_in line
+				(at 20.32 -48.26 90)
 				(length 2.54)
-				(name "NC"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "L1"
+				(number "W11"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
-				(at 52.07 -40.64 90)
+			(pin power_in line
+				(at 22.86 -48.26 90)
 				(length 2.54)
-				(name "NC"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "L9"
+				(number "Y1"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin no_connect line
-				(at 54.61 -40.64 90)
+			(pin power_in line
+				(at 25.40 -48.26 90)
 				(length 2.54)
-				(name "NC"
+				(name "VSS"
 					(effects (font (size 1.27 1.27)))
 				)
-				(number "M7"
+				(number "Y5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 27.94 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "Y8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 30.48 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "Y12"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 33.02 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB3"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 35.56 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB5"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 38.10 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB8"
+					(effects (font (size 1.27 1.27)))
+				)
+			)
+			(pin power_in line
+				(at 40.64 -48.26 90)
+				(length 2.54)
+				(name "VSS"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "AB10"
 					(effects (font (size 1.27 1.27)))
 				)
 			)
@@ -1075,8 +2144,8 @@
 		)
 		(symbol "RK3566_1_1"
 			(rectangle
-				(start -22.86 53.34)
-				(end 22.86 -53.34)
+				(start -27.94 53.34)
+				(end 27.94 -53.34)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -1085,7 +2154,7 @@
 					(type background)
 				)
 			)
-			(text "DDR PHY (DDR3L: DDR3_* names)"
+			(text "DDR PHY (LPDDR4X: LPDDR4_* names)"
 				(at 0 52.07 0)
 				(effects
 					(font
@@ -1095,31 +2164,7 @@
 				)
 			)
 			(pin output line
-				(at -25.40 50.80 0)
-				(length 2.54)
-				(name "DDR3_A0"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1C1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A15_CASn" bidirectional line)
-				(alternate "LPDDR4_A2_A" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 48.26 0)
-				(length 2.54)
-				(name "DDR3_A1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1B7"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_BA0" bidirectional line)
-				(alternate "LPDDR4_A2_B" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 45.72 0)
+				(at -30.48 50.80 0)
 				(length 2.54)
 				(name "DDR3_A2"
 					(effects (font (size 1.27 1.27)))
@@ -1129,965 +2174,8 @@
 				)
 				(alternate "DDR4_A1" bidirectional line)
 			)
-			(pin output line
-				(at -25.40 43.18 0)
-				(length 2.54)
-				(name "DDR3_A3"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1C3"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A3" bidirectional line)
-				(alternate "LPDDR4_CKE1_A" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 40.64 0)
-				(length 2.54)
-				(name "DDR3_A4"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "C1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A2" bidirectional line)
-				(alternate "LPDDR4_A1_A" bidirectional line)
-				(alternate "LPDDR3_A6" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 38.10 0)
-				(length 2.54)
-				(name "DDR3_A5"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B7"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A9" bidirectional line)
-				(alternate "LPDDR4_CLKN_B" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 35.56 0)
-				(length 2.54)
-				(name "DDR3_A6"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "E2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A8" bidirectional line)
-				(alternate "LPDDR4_ODT0_CA_A" bidirectional line)
-				(alternate "LPDDR3_A9" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 33.02 0)
-				(length 2.54)
-				(name "DDR3_A7"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "C2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A11" bidirectional line)
-				(alternate "LPDDR4_A0_A" bidirectional line)
-				(alternate "LPDDR3_A8" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 30.48 0)
-				(length 2.54)
-				(name "DDR3_A8"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A10"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A7" bidirectional line)
-				(alternate "LPDDR4_ODT0_CA_B" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 27.94 0)
-				(length 2.54)
-				(name "DDR3_A9"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A7"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A0" bidirectional line)
-				(alternate "LPDDR4_CLKP_B" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 25.40 0)
-				(length 2.54)
-				(name "DDR3_A10"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A3"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A10" bidirectional line)
-				(alternate "LPDDR4_CKE0_B" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 22.86 0)
-				(length 2.54)
-				(name "DDR3_A11"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B8"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A5" bidirectional line)
-				(alternate "LPDDR4_A5_B" bidirectional line)
-				(alternate "LPDDR3_A2" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 20.32 0)
-				(length 2.54)
-				(name "DDR3_A12"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A6"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_BA1" bidirectional line)
-				(alternate "LPDDR4_A4_B" bidirectional line)
-				(alternate "LPDDR3_A4" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 17.78 0)
-				(length 2.54)
-				(name "DDR3_A13"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B9"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A6" bidirectional line)
-				(alternate "LPDDR4_A1_B" bidirectional line)
-				(alternate "LPDDR3_A1" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 15.24 0)
-				(length 2.54)
-				(name "DDR3_A14"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A9"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A13" bidirectional line)
-				(alternate "LPDDR4_A0_B" bidirectional line)
-				(alternate "LPDDR3_A0" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 12.70 0)
-				(length 2.54)
-				(name "DDR3_A15"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1B1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A14_WEn" bidirectional line)
-				(alternate "LPDDR4_A4_A" bidirectional line)
-				(alternate "LPDDR3_A5" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 10.16 0)
-				(length 2.54)
-				(name "DDR3_BA0"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1C2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_BG1" bidirectional line)
-				(alternate "LPDDR4_ODT1_CA_A" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 7.62 0)
-				(length 2.54)
-				(name "DDR3_BA1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1B6"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A4" bidirectional line)
-				(alternate "LPDDR4_A3_B" bidirectional line)
-				(alternate "LPDDR3_A3" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 5.08 0)
-				(length 2.54)
-				(name "DDR3_BA2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1B3"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A12" bidirectional line)
-				(alternate "LPDDR4_A3_A" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 2.54 0)
-				(length 2.54)
-				(name "DDR3_CASn"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_ACTn" bidirectional line)
-				(alternate "LPDDR4_CKE1_B" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 -0.00 0)
-				(length 2.54)
-				(name "DDR3_CKE"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B4"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_CKE" bidirectional line)
-				(alternate "LPDDR4_CKE0_A" bidirectional line)
-				(alternate "LPDDR3_CKE" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 -2.54 0)
-				(length 2.54)
-				(name "DDR3_CLKN"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B5"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_CLKN" bidirectional line)
-				(alternate "LPDDR4_CLKN_A" bidirectional line)
-				(alternate "LPDDR3_CLKN" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 -5.08 0)
-				(length 2.54)
-				(name "DDR3_CLKP"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A5"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_CLKP" bidirectional line)
-				(alternate "LPDDR4_CLKP_A" bidirectional line)
-				(alternate "LPDDR3_CLKP" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 -7.62 0)
-				(length 2.54)
-				(name "DDR3_CS0n"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1B5"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_ODT1" bidirectional line)
-				(alternate "LPDDR4_CS0n_B" bidirectional line)
-				(alternate "LPDDR3_CS0n" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 -10.16 0)
-				(length 2.54)
-				(name "DDR3_CS1n"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A3"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_CS1n" bidirectional line)
-				(alternate "LPDDR4_CS1n_A" bidirectional line)
-				(alternate "LPDDR3_ODT1" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 -12.70 0)
-				(length 2.54)
-				(name "DDR3_DM0"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1E2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DM0_A" bidirectional line)
-				(alternate "DDR4_DML_A" bidirectional line)
-				(alternate "LPDDR4_DM0_A" bidirectional line)
-				(alternate "LPDDR3_DM1" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 -15.24 0)
-				(length 2.54)
-				(name "DDR3_DM1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1G1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DM1_A" bidirectional line)
-				(alternate "DDR4_DMU_A" bidirectional line)
-				(alternate "LPDDR4_DM1_A" bidirectional line)
-				(alternate "LPDDR3_DM3" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 -17.78 0)
-				(length 2.54)
-				(name "DDR3_DM2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1B8"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DM0_B" bidirectional line)
-				(alternate "DDR4_DMU_B" bidirectional line)
-				(alternate "LPDDR4_DM0_B" bidirectional line)
-				(alternate "LPDDR3_DM0" bidirectional line)
-			)
-			(pin output line
-				(at -25.40 -20.32 0)
-				(length 2.54)
-				(name "DDR3_DM3"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A11"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DM1_B" bidirectional line)
-				(alternate "DDR4_DML_B" bidirectional line)
-				(alternate "LPDDR4_DM1_B" bidirectional line)
-				(alternate "LPDDR3_DM2" bidirectional line)
-			)
-			(pin bidirectional line
-				(at -25.40 -22.86 0)
-				(length 2.54)
-				(name "DDR3_DQ0"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "G2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ0_A" bidirectional line)
-				(alternate "DDR4_DQL0_A" bidirectional line)
-				(alternate "LPDDR4_DQ0_A" bidirectional line)
-				(alternate "LPDDR3_DQ15" bidirectional line)
-			)
-			(pin bidirectional line
-				(at -25.40 -25.40 0)
-				(length 2.54)
-				(name "DDR3_DQ1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "F2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ1_A" bidirectional line)
-				(alternate "DDR4_DQL2_A" bidirectional line)
-				(alternate "LPDDR4_DQ1_A" bidirectional line)
-				(alternate "LPDDR3_DQ14" bidirectional line)
-			)
-			(pin bidirectional line
-				(at -25.40 -27.94 0)
-				(length 2.54)
-				(name "DDR3_DQ2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "F1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ2_A" bidirectional line)
-				(alternate "DDR4_DQL4_A" bidirectional line)
-				(alternate "LPDDR4_DQ2_A" bidirectional line)
-				(alternate "LPDDR3_DQ10" bidirectional line)
-			)
-			(pin bidirectional line
-				(at -25.40 -30.48 0)
-				(length 2.54)
-				(name "DDR3_DQ3"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "E1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ3_A" bidirectional line)
-				(alternate "DDR4_DQL6_A" bidirectional line)
-				(alternate "LPDDR4_DQ3_A" bidirectional line)
-				(alternate "LPDDR3_DQ9" bidirectional line)
-			)
-			(pin bidirectional line
-				(at -25.40 -33.02 0)
-				(length 2.54)
-				(name "DDR3_DQ4"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "M2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ4_A" bidirectional line)
-				(alternate "DDR4_DQL7_A" bidirectional line)
-				(alternate "LPDDR4_DQ4_A" bidirectional line)
-				(alternate "LPDDR3_DQ13" bidirectional line)
-			)
-			(pin bidirectional line
-				(at -25.40 -35.56 0)
-				(length 2.54)
-				(name "DDR3_DQ5"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "K1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ5_A" bidirectional line)
-				(alternate "DDR4_DQL5_A" bidirectional line)
-				(alternate "LPDDR4_DQ5_A" bidirectional line)
-				(alternate "LPDDR3_DQ12" bidirectional line)
-			)
-			(pin bidirectional line
-				(at -25.40 -38.10 0)
-				(length 2.54)
-				(name "DDR3_DQ6"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "K2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ6_A" bidirectional line)
-				(alternate "DDR4_DQL3_A" bidirectional line)
-				(alternate "LPDDR4_DQ6_A" bidirectional line)
-				(alternate "LPDDR3_DQ8" bidirectional line)
-			)
-			(pin bidirectional line
-				(at -25.40 -40.64 0)
-				(length 2.54)
-				(name "DDR3_DQ7"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1E1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ7_A" bidirectional line)
-				(alternate "DDR4_DQL1_A" bidirectional line)
-				(alternate "LPDDR4_DQ7_A" bidirectional line)
-				(alternate "LPDDR3_DQ11" bidirectional line)
-			)
-			(pin bidirectional line
-				(at -25.40 -43.18 0)
-				(length 2.54)
-				(name "DDR3_DQ8"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "P2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ8_A" bidirectional line)
-				(alternate "DDR4_DQU3_A" bidirectional line)
-				(alternate "LPDDR4_DQ8_A" bidirectional line)
-				(alternate "LPDDR3_DQ25" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 50.80 180)
-				(length 2.54)
-				(name "DDR3_DQ9"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "R1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ9_A" bidirectional line)
-				(alternate "DDR4_DQU1_A" bidirectional line)
-				(alternate "LPDDR4_DQ9_A" bidirectional line)
-				(alternate "LPDDR3_DQ24" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 48.26 180)
-				(length 2.54)
-				(name "DDR3_DQ10"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "R2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ10_A" bidirectional line)
-				(alternate "DDR4_DQU7_A" bidirectional line)
-				(alternate "LPDDR4_DQ10_A" bidirectional line)
-				(alternate "LPDDR3_DQ28" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 45.72 180)
-				(length 2.54)
-				(name "DDR3_DQ11"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "T2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ11_A" bidirectional line)
-				(alternate "DDR4_DQU5_A" bidirectional line)
-				(alternate "LPDDR4_DQ11_A" bidirectional line)
-				(alternate "LPDDR3_DQ29" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 43.18 180)
-				(length 2.54)
-				(name "DDR3_DQ12"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "M1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ12_A" bidirectional line)
-				(alternate "DDR4_DQU2_A" bidirectional line)
-				(alternate "LPDDR4_DQ12_A" bidirectional line)
-				(alternate "LPDDR3_DQ26" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 40.64 180)
-				(length 2.54)
-				(name "DDR3_DQ13"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1F2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ13_A" bidirectional line)
-				(alternate "DDR4_DQU4_A" bidirectional line)
-				(alternate "LPDDR4_DQ13_A" bidirectional line)
-				(alternate "LPDDR3_DQ31" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 38.10 180)
-				(length 2.54)
-				(name "DDR3_DQ14"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1F1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ14_A" bidirectional line)
-				(alternate "DDR4_DQU6_A" bidirectional line)
-				(alternate "LPDDR4_DQ14_A" bidirectional line)
-				(alternate "LPDDR3_DQ30" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 35.56 180)
-				(length 2.54)
-				(name "DDR3_DQ15"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1G2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ15_A" bidirectional line)
-				(alternate "DDR4_DQU0_A" bidirectional line)
-				(alternate "LPDDR4_DQ15_A" bidirectional line)
-				(alternate "LPDDR3_DQ27" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 33.02 180)
-				(length 2.54)
-				(name "DDR3_DQ16"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B12"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ0_B" bidirectional line)
-				(alternate "DDR4_DQU7_B" bidirectional line)
-				(alternate "LPDDR4_DQ0_B" bidirectional line)
-				(alternate "LPDDR3_DQ1" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 30.48 180)
-				(length 2.54)
-				(name "DDR3_DQ17"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B10"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ1_B" bidirectional line)
-				(alternate "DDR4_DQU5_B" bidirectional line)
-				(alternate "LPDDR4_DQ1_B" bidirectional line)
-				(alternate "LPDDR3_DQ5" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 27.94 180)
-				(length 2.54)
-				(name "DDR3_DQ18"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A8"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ2_B" bidirectional line)
-				(alternate "DDR4_DQU3_B" bidirectional line)
-				(alternate "LPDDR4_DQ2_B" bidirectional line)
-				(alternate "LPDDR3_DQ6" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 25.40 180)
-				(length 2.54)
-				(name "DDR3_DQ19"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A7"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ3_B" bidirectional line)
-				(alternate "DDR4_DQU1_B" bidirectional line)
-				(alternate "LPDDR4_DQ3_B" bidirectional line)
-				(alternate "LPDDR3_DQ4" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 22.86 180)
-				(length 2.54)
-				(name "DDR3_DQ20"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B13"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ4_B" bidirectional line)
-				(alternate "DDR4_DQU0_B" bidirectional line)
-				(alternate "LPDDR4_DQ4_B" bidirectional line)
-				(alternate "LPDDR3_DQ2" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 20.32 180)
-				(length 2.54)
-				(name "DDR3_DQ21"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A10"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ5_B" bidirectional line)
-				(alternate "DDR4_DQU6_B" bidirectional line)
-				(alternate "LPDDR4_DQ5_B" bidirectional line)
-				(alternate "LPDDR3_DQ3" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 17.78 180)
-				(length 2.54)
-				(name "DDR3_DQ22"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1B9"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ6_B" bidirectional line)
-				(alternate "DDR4_DQU4_B" bidirectional line)
-				(alternate "LPDDR4_DQ6_B" bidirectional line)
-				(alternate "LPDDR3_DQ7" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 15.24 180)
-				(length 2.54)
-				(name "DDR3_DQ23"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A9"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ7_B" bidirectional line)
-				(alternate "DDR4_DQU2_B" bidirectional line)
-				(alternate "LPDDR4_DQ7_B" bidirectional line)
-				(alternate "LPDDR3_DQ0" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 12.70 180)
-				(length 2.54)
-				(name "DDR3_DQ24"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B19"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ8_B" bidirectional line)
-				(alternate "DDR4_DQL0_B" bidirectional line)
-				(alternate "LPDDR4_DQ8_B" bidirectional line)
-				(alternate "LPDDR3_DQ18" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 10.16 180)
-				(length 2.54)
-				(name "DDR3_DQ25"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A19"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ9_B" bidirectional line)
-				(alternate "DDR4_DQL2_B" bidirectional line)
-				(alternate "LPDDR4_DQ9_B" bidirectional line)
-				(alternate "LPDDR3_DQ19" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 7.62 180)
-				(length 2.54)
-				(name "DDR3_DQ26"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A20"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ10_B" bidirectional line)
-				(alternate "DDR4_DQL4_B" bidirectional line)
-				(alternate "LPDDR4_DQ10_B" bidirectional line)
-				(alternate "LPDDR3_DQ22" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 5.08 180)
-				(length 2.54)
-				(name "DDR3_DQ27"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B20"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ11_B" bidirectional line)
-				(alternate "DDR4_DQL6_B" bidirectional line)
-				(alternate "LPDDR4_DQ11_B" bidirectional line)
-				(alternate "LPDDR3_DQ23" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 2.54 180)
-				(length 2.54)
-				(name "DDR3_DQ28"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A15"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ12_B" bidirectional line)
-				(alternate "DDR4_DQL7_B" bidirectional line)
-				(alternate "LPDDR4_DQ12_B" bidirectional line)
-				(alternate "LPDDR3_DQ16" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -0.00 180)
-				(length 2.54)
-				(name "DDR3_DQ29"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B15"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ13_B" bidirectional line)
-				(alternate "DDR4_DQL5_B" bidirectional line)
-				(alternate "LPDDR4_DQ13_B" bidirectional line)
-				(alternate "LPDDR3_DQ17" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -2.54 180)
-				(length 2.54)
-				(name "DDR3_DQ30"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1C10"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ14_B" bidirectional line)
-				(alternate "DDR4_DQL1_B" bidirectional line)
-				(alternate "LPDDR4_DQ14_B" bidirectional line)
-				(alternate "LPDDR3_DQ20" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -5.08 180)
-				(length 2.54)
-				(name "DDR3_DQ31"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B16"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQ15_B" bidirectional line)
-				(alternate "DDR4_DQL3_B" bidirectional line)
-				(alternate "LPDDR4_DQ15_B" bidirectional line)
-				(alternate "LPDDR3_DQ21" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -7.62 180)
-				(length 2.54)
-				(name "DDR3_DQS0N"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "H1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQS0N_A" bidirectional line)
-				(alternate "DDR4_DQSL_N_A" bidirectional line)
-				(alternate "LPDDR4_DQS0N_A" bidirectional line)
-				(alternate "LPDDR3_DQS1N" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -10.16 180)
-				(length 2.54)
-				(name "DDR3_DQS0P"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "H2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQS0P_A" bidirectional line)
-				(alternate "DDR4_DQSL_P_A" bidirectional line)
-				(alternate "LPDDR4_DQS0P_A" bidirectional line)
-				(alternate "LPDDR3_DQS1P" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -12.70 180)
-				(length 2.54)
-				(name "DDR3_DQS1N"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "N2"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQS1N_A" bidirectional line)
-				(alternate "DDR4_DQSU_N_A" bidirectional line)
-				(alternate "LPDDR4_DQS1N_A" bidirectional line)
-				(alternate "LPDDR3_DQS3N" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -15.24 180)
-				(length 2.54)
-				(name "DDR3_DQS1P"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "N1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQS1P_A" bidirectional line)
-				(alternate "DDR4_DQSU_P_A" bidirectional line)
-				(alternate "LPDDR4_DQS1P_A" bidirectional line)
-				(alternate "LPDDR3_DQS3P" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -17.78 180)
-				(length 2.54)
-				(name "DDR3_DQS2N"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A12"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQS0N_B" bidirectional line)
-				(alternate "DDR4_DQSU_N_B" bidirectional line)
-				(alternate "LPDDR4_DQS0N_B" bidirectional line)
-				(alternate "LPDDR3_DQS0N" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -20.32 180)
-				(length 2.54)
-				(name "DDR3_DQS2P"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A13"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQS0P_B" bidirectional line)
-				(alternate "DDR4_DQSU_P_B" bidirectional line)
-				(alternate "LPDDR4_DQS0P_B" bidirectional line)
-				(alternate "LPDDR3_DQS0P" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -22.86 180)
-				(length 2.54)
-				(name "DDR3_DQS3N"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B17"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQS1N_B" bidirectional line)
-				(alternate "DDR4_DQSL_N_B" bidirectional line)
-				(alternate "LPDDR4_DQS1N_B" bidirectional line)
-				(alternate "LPDDR3_DQS2N" bidirectional line)
-			)
-			(pin bidirectional line
-				(at 25.40 -25.40 180)
-				(length 2.54)
-				(name "DDR3_DQS3P"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "A17"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR_DQS1P_B" bidirectional line)
-				(alternate "DDR4_DQSL_P_B" bidirectional line)
-				(alternate "LPDDR4_DQS1P_B" bidirectional line)
-				(alternate "LPDDR3_DQS2P" bidirectional line)
-			)
-			(pin output line
-				(at 25.40 -27.94 180)
-				(length 2.54)
-				(name "DDR3_ODT0"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A5"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_ODT0" bidirectional line)
-				(alternate "LPDDR4_CS1n_B" bidirectional line)
-				(alternate "LPDDR3_CS1n" bidirectional line)
-			)
-			(pin output line
-				(at 25.40 -30.48 180)
-				(length 2.54)
-				(name "DDR3_ODT1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "B3"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_CS0n" bidirectional line)
-				(alternate "LPDDR4_CS0n_A" bidirectional line)
-				(alternate "LPDDR3_ODT0" bidirectional line)
-			)
-			(pin output line
-				(at 25.40 -33.02 180)
-				(length 2.54)
-				(name "DDR3_RASn"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A1"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_A16_RASn" bidirectional line)
-				(alternate "LPDDR4_A5_A" bidirectional line)
-				(alternate "LPDDR3_A7" bidirectional line)
-			)
-			(pin output line
-				(at 25.40 -35.56 180)
-				(length 2.54)
-				(name "DDR3_RESETn"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1C7"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_RESETn" bidirectional line)
-				(alternate "LPDDR4_RESETn" bidirectional line)
-			)
-			(pin output line
-				(at 25.40 -38.10 180)
-				(length 2.54)
-				(name "DDR3_WEn"
-					(effects (font (size 1.27 1.27)))
-				)
-				(number "1A4"
-					(effects (font (size 1.27 1.27)))
-				)
-				(alternate "DDR4_BG0" bidirectional line)
-				(alternate "LPDDR4_ODT1_CA_B" bidirectional line)
-			)
 			(pin passive line
-				(at 25.40 -40.64 180)
+				(at -30.48 48.26 0)
 				(length 2.54)
 				(name "DDR_RZQ"
 					(effects (font (size 1.27 1.27)))
@@ -2097,7 +2185,7 @@
 				)
 			)
 			(pin passive line
-				(at 25.40 -43.18 180)
+				(at -30.48 45.72 0)
 				(length 2.54)
 				(name "DDR_VREFOUT"
 					(effects (font (size 1.27 1.27)))
@@ -2105,6 +2193,987 @@
 				(number "1H3"
 					(effects (font (size 1.27 1.27)))
 				)
+			)
+			(pin output line
+				(at -30.48 43.18 0)
+				(length 2.54)
+				(name "LPDDR4_A0_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A11" bidirectional line)
+				(alternate "DDR3_A7" bidirectional line)
+				(alternate "LPDDR3_A8" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 40.64 0)
+				(length 2.54)
+				(name "LPDDR4_A0_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A9"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A13" bidirectional line)
+				(alternate "DDR3_A14" bidirectional line)
+				(alternate "LPDDR3_A0" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 38.10 0)
+				(length 2.54)
+				(name "LPDDR4_A1_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "C1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A2" bidirectional line)
+				(alternate "DDR3_A4" bidirectional line)
+				(alternate "LPDDR3_A6" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 35.56 0)
+				(length 2.54)
+				(name "LPDDR4_A1_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B9"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A6" bidirectional line)
+				(alternate "DDR3_A13" bidirectional line)
+				(alternate "LPDDR3_A1" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 33.02 0)
+				(length 2.54)
+				(name "LPDDR4_A2_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1C1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A15_CASn" bidirectional line)
+				(alternate "DDR3_A0" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 30.48 0)
+				(length 2.54)
+				(name "LPDDR4_A2_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1B7"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_BA0" bidirectional line)
+				(alternate "DDR3_A1" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 27.94 0)
+				(length 2.54)
+				(name "LPDDR4_A3_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1B3"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A12" bidirectional line)
+				(alternate "DDR3_BA2" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 25.40 0)
+				(length 2.54)
+				(name "LPDDR4_A3_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1B6"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A4" bidirectional line)
+				(alternate "DDR3_BA1" bidirectional line)
+				(alternate "LPDDR3_A3" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 22.86 0)
+				(length 2.54)
+				(name "LPDDR4_A4_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1B1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A14_WEn" bidirectional line)
+				(alternate "DDR3_A15" bidirectional line)
+				(alternate "LPDDR3_A5" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 20.32 0)
+				(length 2.54)
+				(name "LPDDR4_A4_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A6"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_BA1" bidirectional line)
+				(alternate "DDR3_A12" bidirectional line)
+				(alternate "LPDDR3_A4" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 17.78 0)
+				(length 2.54)
+				(name "LPDDR4_A5_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A16_RASn" bidirectional line)
+				(alternate "DDR3_RASn" bidirectional line)
+				(alternate "LPDDR3_A7" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 15.24 0)
+				(length 2.54)
+				(name "LPDDR4_A5_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B8"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A5" bidirectional line)
+				(alternate "DDR3_A11" bidirectional line)
+				(alternate "LPDDR3_A2" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 12.70 0)
+				(length 2.54)
+				(name "LPDDR4_CKE0_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B4"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_CKE" bidirectional line)
+				(alternate "DDR3_CKE" bidirectional line)
+				(alternate "LPDDR3_CKE" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 10.16 0)
+				(length 2.54)
+				(name "LPDDR4_CKE0_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A3"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A10" bidirectional line)
+				(alternate "DDR3_A10" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 7.62 0)
+				(length 2.54)
+				(name "LPDDR4_CKE1_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1C3"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A3" bidirectional line)
+				(alternate "DDR3_A3" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 5.08 0)
+				(length 2.54)
+				(name "LPDDR4_CKE1_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_ACTn" bidirectional line)
+				(alternate "DDR3_CASn" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 2.54 0)
+				(length 2.54)
+				(name "LPDDR4_CLKN_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B5"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_CLKN" bidirectional line)
+				(alternate "DDR3_CLKN" bidirectional line)
+				(alternate "LPDDR3_CLKN" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -0.00 0)
+				(length 2.54)
+				(name "LPDDR4_CLKN_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B7"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A9" bidirectional line)
+				(alternate "DDR3_A5" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -2.54 0)
+				(length 2.54)
+				(name "LPDDR4_CLKP_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A5"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_CLKP" bidirectional line)
+				(alternate "DDR3_CLKP" bidirectional line)
+				(alternate "LPDDR3_CLKP" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -5.08 0)
+				(length 2.54)
+				(name "LPDDR4_CLKP_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A7"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A0" bidirectional line)
+				(alternate "DDR3_A9" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -7.62 0)
+				(length 2.54)
+				(name "LPDDR4_CS0n_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B3"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_CS0n" bidirectional line)
+				(alternate "DDR3_ODT1" bidirectional line)
+				(alternate "LPDDR3_ODT0" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -10.16 0)
+				(length 2.54)
+				(name "LPDDR4_CS0n_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1B5"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_ODT1" bidirectional line)
+				(alternate "DDR3_CS0n" bidirectional line)
+				(alternate "LPDDR3_CS0n" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -12.70 0)
+				(length 2.54)
+				(name "LPDDR4_CS1n_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A3"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_CS1n" bidirectional line)
+				(alternate "DDR3_CS1n" bidirectional line)
+				(alternate "LPDDR3_ODT1" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -15.24 0)
+				(length 2.54)
+				(name "LPDDR4_CS1n_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A5"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_ODT0" bidirectional line)
+				(alternate "DDR3_ODT0" bidirectional line)
+				(alternate "LPDDR3_CS1n" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -17.78 0)
+				(length 2.54)
+				(name "LPDDR4_DM0_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1E2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DM0_A" bidirectional line)
+				(alternate "DDR4_DML_A" bidirectional line)
+				(alternate "DDR3_DM0" bidirectional line)
+				(alternate "LPDDR3_DM1" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -20.32 0)
+				(length 2.54)
+				(name "LPDDR4_DM0_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1B8"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DM0_B" bidirectional line)
+				(alternate "DDR4_DMU_B" bidirectional line)
+				(alternate "DDR3_DM2" bidirectional line)
+				(alternate "LPDDR3_DM0" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -22.86 0)
+				(length 2.54)
+				(name "LPDDR4_DM1_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1G1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DM1_A" bidirectional line)
+				(alternate "DDR4_DMU_A" bidirectional line)
+				(alternate "DDR3_DM1" bidirectional line)
+				(alternate "LPDDR3_DM3" bidirectional line)
+			)
+			(pin output line
+				(at -30.48 -25.40 0)
+				(length 2.54)
+				(name "LPDDR4_DM1_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A11"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DM1_B" bidirectional line)
+				(alternate "DDR4_DML_B" bidirectional line)
+				(alternate "DDR3_DM3" bidirectional line)
+				(alternate "LPDDR3_DM2" bidirectional line)
+			)
+			(pin bidirectional line
+				(at -30.48 -27.94 0)
+				(length 2.54)
+				(name "LPDDR4_DQ0_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "G2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ0_A" bidirectional line)
+				(alternate "DDR4_DQL0_A" bidirectional line)
+				(alternate "DDR3_DQ0" bidirectional line)
+				(alternate "LPDDR3_DQ15" bidirectional line)
+			)
+			(pin bidirectional line
+				(at -30.48 -30.48 0)
+				(length 2.54)
+				(name "LPDDR4_DQ0_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B12"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ0_B" bidirectional line)
+				(alternate "DDR4_DQU7_B" bidirectional line)
+				(alternate "DDR3_DQ16" bidirectional line)
+				(alternate "LPDDR3_DQ1" bidirectional line)
+			)
+			(pin bidirectional line
+				(at -30.48 -33.02 0)
+				(length 2.54)
+				(name "LPDDR4_DQ1_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "F2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ1_A" bidirectional line)
+				(alternate "DDR4_DQL2_A" bidirectional line)
+				(alternate "DDR3_DQ1" bidirectional line)
+				(alternate "LPDDR3_DQ14" bidirectional line)
+			)
+			(pin bidirectional line
+				(at -30.48 -35.56 0)
+				(length 2.54)
+				(name "LPDDR4_DQ1_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B10"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ1_B" bidirectional line)
+				(alternate "DDR4_DQU5_B" bidirectional line)
+				(alternate "DDR3_DQ17" bidirectional line)
+				(alternate "LPDDR3_DQ5" bidirectional line)
+			)
+			(pin bidirectional line
+				(at -30.48 -38.10 0)
+				(length 2.54)
+				(name "LPDDR4_DQ2_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "F1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ2_A" bidirectional line)
+				(alternate "DDR4_DQL4_A" bidirectional line)
+				(alternate "DDR3_DQ2" bidirectional line)
+				(alternate "LPDDR3_DQ10" bidirectional line)
+			)
+			(pin bidirectional line
+				(at -30.48 -40.64 0)
+				(length 2.54)
+				(name "LPDDR4_DQ2_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A8"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ2_B" bidirectional line)
+				(alternate "DDR4_DQU3_B" bidirectional line)
+				(alternate "DDR3_DQ18" bidirectional line)
+				(alternate "LPDDR3_DQ6" bidirectional line)
+			)
+			(pin bidirectional line
+				(at -30.48 -43.18 0)
+				(length 2.54)
+				(name "LPDDR4_DQ3_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ3_A" bidirectional line)
+				(alternate "DDR4_DQL6_A" bidirectional line)
+				(alternate "DDR3_DQ3" bidirectional line)
+				(alternate "LPDDR3_DQ9" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 50.80 180)
+				(length 2.54)
+				(name "LPDDR4_DQ3_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A7"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ3_B" bidirectional line)
+				(alternate "DDR4_DQU1_B" bidirectional line)
+				(alternate "DDR3_DQ19" bidirectional line)
+				(alternate "LPDDR3_DQ4" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 48.26 180)
+				(length 2.54)
+				(name "LPDDR4_DQ4_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "M2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ4_A" bidirectional line)
+				(alternate "DDR4_DQL7_A" bidirectional line)
+				(alternate "DDR3_DQ4" bidirectional line)
+				(alternate "LPDDR3_DQ13" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 45.72 180)
+				(length 2.54)
+				(name "LPDDR4_DQ4_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B13"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ4_B" bidirectional line)
+				(alternate "DDR4_DQU0_B" bidirectional line)
+				(alternate "DDR3_DQ20" bidirectional line)
+				(alternate "LPDDR3_DQ2" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 43.18 180)
+				(length 2.54)
+				(name "LPDDR4_DQ5_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ5_A" bidirectional line)
+				(alternate "DDR4_DQL5_A" bidirectional line)
+				(alternate "DDR3_DQ5" bidirectional line)
+				(alternate "LPDDR3_DQ12" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 40.64 180)
+				(length 2.54)
+				(name "LPDDR4_DQ5_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A10"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ5_B" bidirectional line)
+				(alternate "DDR4_DQU6_B" bidirectional line)
+				(alternate "DDR3_DQ21" bidirectional line)
+				(alternate "LPDDR3_DQ3" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 38.10 180)
+				(length 2.54)
+				(name "LPDDR4_DQ6_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "K2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ6_A" bidirectional line)
+				(alternate "DDR4_DQL3_A" bidirectional line)
+				(alternate "DDR3_DQ6" bidirectional line)
+				(alternate "LPDDR3_DQ8" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 35.56 180)
+				(length 2.54)
+				(name "LPDDR4_DQ6_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1B9"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ6_B" bidirectional line)
+				(alternate "DDR4_DQU4_B" bidirectional line)
+				(alternate "DDR3_DQ22" bidirectional line)
+				(alternate "LPDDR3_DQ7" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 33.02 180)
+				(length 2.54)
+				(name "LPDDR4_DQ7_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1E1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ7_A" bidirectional line)
+				(alternate "DDR4_DQL1_A" bidirectional line)
+				(alternate "DDR3_DQ7" bidirectional line)
+				(alternate "LPDDR3_DQ11" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 30.48 180)
+				(length 2.54)
+				(name "LPDDR4_DQ7_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A9"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ7_B" bidirectional line)
+				(alternate "DDR4_DQU2_B" bidirectional line)
+				(alternate "DDR3_DQ23" bidirectional line)
+				(alternate "LPDDR3_DQ0" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 27.94 180)
+				(length 2.54)
+				(name "LPDDR4_DQ8_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "P2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ8_A" bidirectional line)
+				(alternate "DDR4_DQU3_A" bidirectional line)
+				(alternate "DDR3_DQ8" bidirectional line)
+				(alternate "LPDDR3_DQ25" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 25.40 180)
+				(length 2.54)
+				(name "LPDDR4_DQ8_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B19"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ8_B" bidirectional line)
+				(alternate "DDR4_DQL0_B" bidirectional line)
+				(alternate "DDR3_DQ24" bidirectional line)
+				(alternate "LPDDR3_DQ18" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 22.86 180)
+				(length 2.54)
+				(name "LPDDR4_DQ9_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ9_A" bidirectional line)
+				(alternate "DDR4_DQU1_A" bidirectional line)
+				(alternate "DDR3_DQ9" bidirectional line)
+				(alternate "LPDDR3_DQ24" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 20.32 180)
+				(length 2.54)
+				(name "LPDDR4_DQ9_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A19"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ9_B" bidirectional line)
+				(alternate "DDR4_DQL2_B" bidirectional line)
+				(alternate "DDR3_DQ25" bidirectional line)
+				(alternate "LPDDR3_DQ19" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 17.78 180)
+				(length 2.54)
+				(name "LPDDR4_DQ10_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "R2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ10_A" bidirectional line)
+				(alternate "DDR4_DQU7_A" bidirectional line)
+				(alternate "DDR3_DQ10" bidirectional line)
+				(alternate "LPDDR3_DQ28" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 15.24 180)
+				(length 2.54)
+				(name "LPDDR4_DQ10_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A20"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ10_B" bidirectional line)
+				(alternate "DDR4_DQL4_B" bidirectional line)
+				(alternate "DDR3_DQ26" bidirectional line)
+				(alternate "LPDDR3_DQ22" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 12.70 180)
+				(length 2.54)
+				(name "LPDDR4_DQ11_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "T2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ11_A" bidirectional line)
+				(alternate "DDR4_DQU5_A" bidirectional line)
+				(alternate "DDR3_DQ11" bidirectional line)
+				(alternate "LPDDR3_DQ29" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 10.16 180)
+				(length 2.54)
+				(name "LPDDR4_DQ11_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B20"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ11_B" bidirectional line)
+				(alternate "DDR4_DQL6_B" bidirectional line)
+				(alternate "DDR3_DQ27" bidirectional line)
+				(alternate "LPDDR3_DQ23" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 7.62 180)
+				(length 2.54)
+				(name "LPDDR4_DQ12_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "M1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ12_A" bidirectional line)
+				(alternate "DDR4_DQU2_A" bidirectional line)
+				(alternate "DDR3_DQ12" bidirectional line)
+				(alternate "LPDDR3_DQ26" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 5.08 180)
+				(length 2.54)
+				(name "LPDDR4_DQ12_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A15"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ12_B" bidirectional line)
+				(alternate "DDR4_DQL7_B" bidirectional line)
+				(alternate "DDR3_DQ28" bidirectional line)
+				(alternate "LPDDR3_DQ16" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 2.54 180)
+				(length 2.54)
+				(name "LPDDR4_DQ13_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1F2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ13_A" bidirectional line)
+				(alternate "DDR4_DQU4_A" bidirectional line)
+				(alternate "DDR3_DQ13" bidirectional line)
+				(alternate "LPDDR3_DQ31" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -0.00 180)
+				(length 2.54)
+				(name "LPDDR4_DQ13_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B15"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ13_B" bidirectional line)
+				(alternate "DDR4_DQL5_B" bidirectional line)
+				(alternate "DDR3_DQ29" bidirectional line)
+				(alternate "LPDDR3_DQ17" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -2.54 180)
+				(length 2.54)
+				(name "LPDDR4_DQ14_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1F1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ14_A" bidirectional line)
+				(alternate "DDR4_DQU6_A" bidirectional line)
+				(alternate "DDR3_DQ14" bidirectional line)
+				(alternate "LPDDR3_DQ30" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -5.08 180)
+				(length 2.54)
+				(name "LPDDR4_DQ14_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1C10"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ14_B" bidirectional line)
+				(alternate "DDR4_DQL1_B" bidirectional line)
+				(alternate "DDR3_DQ30" bidirectional line)
+				(alternate "LPDDR3_DQ20" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -7.62 180)
+				(length 2.54)
+				(name "LPDDR4_DQ15_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1G2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ15_A" bidirectional line)
+				(alternate "DDR4_DQU0_A" bidirectional line)
+				(alternate "DDR3_DQ15" bidirectional line)
+				(alternate "LPDDR3_DQ27" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -10.16 180)
+				(length 2.54)
+				(name "LPDDR4_DQ15_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B16"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQ15_B" bidirectional line)
+				(alternate "DDR4_DQL3_B" bidirectional line)
+				(alternate "DDR3_DQ31" bidirectional line)
+				(alternate "LPDDR3_DQ21" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -12.70 180)
+				(length 2.54)
+				(name "LPDDR4_DQS0N_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "H1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQS0N_A" bidirectional line)
+				(alternate "DDR4_DQSL_N_A" bidirectional line)
+				(alternate "DDR3_DQS0N" bidirectional line)
+				(alternate "LPDDR3_DQS1N" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -15.24 180)
+				(length 2.54)
+				(name "LPDDR4_DQS0N_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A12"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQS0N_B" bidirectional line)
+				(alternate "DDR4_DQSU_N_B" bidirectional line)
+				(alternate "DDR3_DQS2N" bidirectional line)
+				(alternate "LPDDR3_DQS0N" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -17.78 180)
+				(length 2.54)
+				(name "LPDDR4_DQS0P_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "H2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQS0P_A" bidirectional line)
+				(alternate "DDR4_DQSL_P_A" bidirectional line)
+				(alternate "DDR3_DQS0P" bidirectional line)
+				(alternate "LPDDR3_DQS1P" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -20.32 180)
+				(length 2.54)
+				(name "LPDDR4_DQS0P_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A13"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQS0P_B" bidirectional line)
+				(alternate "DDR4_DQSU_P_B" bidirectional line)
+				(alternate "DDR3_DQS2P" bidirectional line)
+				(alternate "LPDDR3_DQS0P" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -22.86 180)
+				(length 2.54)
+				(name "LPDDR4_DQS1N_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQS1N_A" bidirectional line)
+				(alternate "DDR4_DQSU_N_A" bidirectional line)
+				(alternate "DDR3_DQS1N" bidirectional line)
+				(alternate "LPDDR3_DQS3N" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -25.40 180)
+				(length 2.54)
+				(name "LPDDR4_DQS1N_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "B17"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQS1N_B" bidirectional line)
+				(alternate "DDR4_DQSL_N_B" bidirectional line)
+				(alternate "DDR3_DQS3N" bidirectional line)
+				(alternate "LPDDR3_DQS2N" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -27.94 180)
+				(length 2.54)
+				(name "LPDDR4_DQS1P_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "N1"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQS1P_A" bidirectional line)
+				(alternate "DDR4_DQSU_P_A" bidirectional line)
+				(alternate "DDR3_DQS1P" bidirectional line)
+				(alternate "LPDDR3_DQS3P" bidirectional line)
+			)
+			(pin bidirectional line
+				(at 30.48 -30.48 180)
+				(length 2.54)
+				(name "LPDDR4_DQS1P_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A17"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR_DQS1P_B" bidirectional line)
+				(alternate "DDR4_DQSL_P_B" bidirectional line)
+				(alternate "DDR3_DQS3P" bidirectional line)
+				(alternate "LPDDR3_DQS2P" bidirectional line)
+			)
+			(pin output line
+				(at 30.48 -33.02 180)
+				(length 2.54)
+				(name "LPDDR4_ODT0_CA_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "E2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A8" bidirectional line)
+				(alternate "DDR3_A6" bidirectional line)
+				(alternate "LPDDR3_A9" bidirectional line)
+			)
+			(pin output line
+				(at 30.48 -35.56 180)
+				(length 2.54)
+				(name "LPDDR4_ODT0_CA_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "A10"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_A7" bidirectional line)
+				(alternate "DDR3_A8" bidirectional line)
+			)
+			(pin output line
+				(at 30.48 -38.10 180)
+				(length 2.54)
+				(name "LPDDR4_ODT1_CA_A"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1C2"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_BG1" bidirectional line)
+				(alternate "DDR3_BA0" bidirectional line)
+			)
+			(pin output line
+				(at 30.48 -40.64 180)
+				(length 2.54)
+				(name "LPDDR4_ODT1_CA_B"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1A4"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_BG0" bidirectional line)
+				(alternate "DDR3_WEn" bidirectional line)
+			)
+			(pin output line
+				(at 30.48 -43.18 180)
+				(length 2.54)
+				(name "LPDDR4_RESETn"
+					(effects (font (size 1.27 1.27)))
+				)
+				(number "1C7"
+					(effects (font (size 1.27 1.27)))
+				)
+				(alternate "DDR4_RESETn" bidirectional line)
+				(alternate "DDR3_RESETn" bidirectional line)
 			)
 		)
 		(symbol "RK3566_2_1"

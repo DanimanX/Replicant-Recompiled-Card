@@ -1,14 +1,14 @@
 # Datasheet validation (2026-12-04)
 
 Primary sources used: **RK3566 Datasheet Rev 1.0** (Pine64 mirror), **RK817 Datasheet Rev 1.01**, **RK809 Datasheet Rev 1.01** (reference only),
-**Samsung K4B4G1646E Rev 1.1**, Analogue developer documentation, Linux `rk3568-pinctrl.dtsi`, public Radxa/Pine64 schematics (referenced, not copied).
+**Micron MT53E1G32D2 (LPDDR4/LPDDR4X) data sheet Rev F**, Analogue developer documentation, Linux `rk3568-pinctrl.dtsi`, public Radxa/Pine64 schematics (referenced, not copied).
 The earlier Allwinner H700 candidate was dropped (no public ball table); see git history.
 
 | # | Item | Result | Source |
 |---|---|---|---|
-| 1 | RK3566 memory | ✅ DDR3/DDR3L/DDR4/LPDDR3/LPDDR4/LPDDR4X, up to **8 GB** (DDR3/DDR3L/DDR4); not used simultaneously | RK3566 datasheet |
-| 2 | 2× K4B4G1646E = 1 GB | ✅ 2 × 512 MB on a 32-bit bus | calculation + Samsung datasheet |
-| 3 | K4B4G1646E-BYMA | ✅ DDR3L 4 Gbit E-die x16, 96-FBGA, 1.35 V (1.28–1.45 V), DDR3L-1866/1600; "BY" = commercial temperature | Samsung datasheet |
+| 1 | RK3566 memory | ✅ DDR3/DDR3L/DDR4/LPDDR3/LPDDR4/LPDDR4X; LPDDR3/LPDDR4/LPDDR4X up to 8 GB; **LPDDR4X IO VDDQ (DDRPHY_VDDQ) = 0.54 / 0.6 / 0.66 V**, LPDDR4 = 1.0 / 1.1 / 1.21 V, DDR3L = 1.283 / 1.35 / 1.417 V | RK3566 datasheet Table 3-x |
+| 2 | LPDDR4X part | ✅ Micron MT53E1G32D2FW-046: 32 Gbit (4 GB), 2 channels × x16 = 32-bit, single rank, 200-ball TFBGA 10 × 14.5 × 1.1 mm (Ø0.40 ball, 0.8 × 0.65 mm pitch), VDD1 1.8 V / VDD2 1.1 V / VDDQ 1.1 V or 0.6 V (LPDDR4X), up to 4266 Mb/s. ⚠ ordering codes in the sheet are automotive (AIT/AAT/AUT) | Micron data sheet |
+| 3 | Signal compatibility | ✅ all 66 signal balls of the MT53E1G32D2 (CA, CKE0, CS0, ODT_CA, CK, DQ, DQS, DMI, RESET_n × 2 channels) match an RK3566 `LPDDR4_*` ball; CKE1/CS1/ODT1 unused | `hardware/memory/rk3566_lpddr4_map.csv` |
 | 4 | RK3566 CPU/GPU/NPU | ✅ quad Cortex-A55, Mali-G52 1-Core-2EE, NPU 0.8 TOPS | RK3566 datasheet |
 | 5 | Package | ✅ FCCSP565L, body 15.5 × 14.4 mm, ball 0.3 mm, pitch 0.65 & 0.4 mm; 343 inner + 222 outer balls; inner array centred (1.575/1.675 REF dims) | RK3566 datasheet §2.3, Fig 2-3/2-6 |
 | 6 | Ball table | ✅ 565 balls extracted → `hardware/rk3566/rk3566_balls.csv` (`tools/extract_rk3566_balls.py`) | RK3566 datasheet §2.5 |
@@ -18,7 +18,7 @@ The earlier Allwinner H700 candidate was dropped (no public ball table); see git
 | 10 | Analogue cartridge voltage | ✅ 3.3 V or 5 V set by a mechanical switch | Analogue docs |
 | 11 | Pin 30 / safe state | ⚠ pin 30 is clamped low in 5 V mode until the core asserts a control; cart IO must be left in a safe state at boot | Analogue docs |
 | 12 | Cartridge bus max frequency | ❌ not found; read `core_top.v` and measure | — |
-| 13 | DDR3L on RK3566 in practice | ⚠ supported by the datasheet, but every public RK3566 board uses LPDDR4 → DDR training/parameters need validation | public board schematics |
+| 13 | LPDDR4X on RK3566 in practice | ✅ public RK3566 boards (Radxa Zero 3W/CM3, PineNote) use LPDDR4 with RK817, so wiring and DRAM init have references | public schematics |
 
 ## Consequences
 - Video link switches to **BT.1120** (16 data + CLK, embedded sync) → fewer pins than RGB+sync, Pocket core converts YCbCr→RGB.

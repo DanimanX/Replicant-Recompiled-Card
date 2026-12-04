@@ -3,14 +3,14 @@
 Replicant Recompiled Card - KiCad library generator.
 
 Pin data comes from the manufacturer datasheets (see docs/VALIDATION.md):
-  * Samsung K4B4G1646E Rev 1.1, section 3 (96-ball FBGA, x16)
+  * Micron MT53E1G32D2 (LPDDR4/LPDDR4X) data sheet Rev F, ball assignment Fig. 6 + package dimensions
   * Rockchip RK3566 Datasheet Rev 1.0, sect. 2.3-2.6 (FCCSP565L, ball table in hardware/rk3566/rk3566_balls.csv)
 
   * Rockchip RK817 Datasheet Rev 1.01, sect. 2.3/2.5 (QFN-68 7x7, 0.35 mm)
 
 Outputs (in hardware/rr_card/):
-  rr.kicad_sym                       symbols  K4B4G1646E, RK3566 (multi-unit), RK817, POCKET_EDGE_32
-  rr.pretty/*.kicad_mod              footprints BGA-96, FCCSP-565, QFN-68
+  rr.kicad_sym                       symbols  MT53E1G32D2 (LPDDR4X), RK3566 (multi-unit), RK817, POCKET_EDGE_32
+  rr.pretty/*.kicad_mod              footprints TFBGA-200, FCCSP-565, QFN-68
 Usage: python3 tools/gen_lib.py
 """
 from pathlib import Path
@@ -67,74 +67,42 @@ def symbol(name, ref, value, footprint, datasheet, desc, left, right, top=(), bo
     return "\n".join(s)
 
 
-# ---- K4B4G1646E-BYMA (Samsung datasheet Rev 1.1, p.6) ---------------------
-ROWS = "ABCDEFGHJKLMNPRT"
-COLS = [1, 2, 3, 7, 8, 9]
-DDR_GRID = {
-    "A": "VDDQ DQU5 DQU7 DQU4 VDDQ VSS",
-    "B": "VSSQ VDD VSS DQSU# DQU6 VSSQ",
-    "C": "VDDQ DQU3 DQU1 DQSU DQU2 VDDQ",
-    "D": "VSSQ VDDQ DMU DQU0 VSSQ VDD",
-    "E": "VSS VSSQ DQL0 DML VSSQ VDDQ",
-    "F": "VDDQ DQL2 DQSL DQL1 DQL3 VSSQ",
-    "G": "VSSQ DQL6 DQSL# VDD VSS VSSQ",
-    "H": "VREFDQ VDDQ DQL4 DQL7 DQL5 VDDQ",
-    "J": "NC VSS RAS# CK VSS NC",
-    "K": "ODT VDD CAS# CK# VDD CKE",
-    "L": "NC CS# WE# A10/AP ZQ NC",
-    "M": "VSS BA0 BA2 NC VREFCA VSS",
-    "N": "VDD A3 A0 A12/BC# BA1 VDD",
-    "P": "VSS A5 A2 A1 A4 VSS",
-    "R": "VDD A7 A9 A11 A6 VDD",
-    "T": "VSS RESET# A13 A14 A8 VSS",
-}
-DDR = {}  # ball -> name
-for r, names in DDR_GRID.items():
-    nm = names.split()
-    assert len(nm) == 6, r
-    for c, n in zip(COLS, nm):
-        DDR[f"{r}{c}"] = n
-assert len(DDR) == 96
+# ---- Micron MT53E1G32D2FW-046 LPDDR4/LPDDR4X, 200-ball, x32 (2 channels x16) ------------------------
+# Ball table: hardware/memory/mt53e1g32d2_balls.csv (tools/extract_lpddr4_balls.py, data sheet Rev F 12/2020 Fig. 6).
+LP_ROWS = "A B C D E F G H J K N P R T U V W Y AA AB".split()   # 20 populated rows (L, M have no balls)
+LP_ROWPOS = "A B C D E F G H J K L M N P R T U V W Y AA AB".split()  # 22 grid rows at 0.65 mm
+LP_COLS = [1, 2, 3, 4, 5, 8, 9, 10, 11, 12]                        # columns 6, 7 are empty; 0.8 mm pitch
 
 
-def ddr_type(n):
-    if n in ("VDD", "VDDQ", "VSS", "VSSQ", "VREFCA", "VREFDQ"):
+def lp_balls():
+    with open(OUT.parent / "memory" / "mt53e1g32d2_balls.csv") as f:
+        return [(r["ball"], r["name"]) for r in csv.DictReader(f)]
+
+
+def lp_type(n):
+    if n in ("VDD1", "VDD2", "VDDQ", "VSS"):
         return "power_in"
-    if n == "NC":
+    if n in ("NC", "DNU"):
         return "no_connect"
-    if n == "ZQ":
+    if n == "ZQ0":
         return "passive"
-    if n.startswith(("DQ", "DQS")) and not n.startswith("DM"):
+    if re.match(r"(DQ\d|DQS|DMI)", n):
         return "bidirectional"
     return "input"
 
 
-def ddr_symbol():
-    byname = {}
-    for ball, n in DDR.items():
-        byname.setdefault(n, []).append(ball)
-
-    def ps(names):
-        out = []
-        for n in names:
-            for b in sorted(byname[n]):
-                out.append((b, n, ddr_type(n)))
-        return out
-    ca = ["A0", "A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10/AP", "A11", "A12/BC#", "A13", "A14",
-          "BA0", "BA1", "BA2", "CK", "CK#", "CKE", "CS#", "RAS#", "CAS#", "WE#", "ODT", "RESET#"]
-    dq = [f"DQL{i}" for i in range(8)] + ["DQSL", "DQSL#", "DML"] + [f"DQU{i}" for i in range(8)] + ["DQSU", "DQSU#", "DMU"]
-    left = ps(ca)
-    right = ps(dq)
-    # power on the bottom, grouped; ZQ/VREF on top
-    pw = []
-    for n in ("VDD", "VDDQ", "VSS", "VSSQ"):
-        pw += ps([n])
-    top = ps(["VREFCA", "VREFDQ", "ZQ"])
-    nc = ps(["NC"])
-    return symbol("K4B4G1646E-BYMA", "U", "K4B4G1646E-BYMA", "rr:BGA-96_7.5x13.3mm_Layout6x16_P0.8mm",
-                  "https://semiconductor.samsung.com/dram/ddr/ddr3/",
-                  "Samsung 4Gb E-die DDR3L SDRAM, x16, 1.35V, 96-FBGA (datasheet Rev 1.1)",
-                  left, right, top=top, bottom=pw + nc, w=40.64 if len(pw + nc) > 14 else None)
+def lp_symbol():
+    balls = lp_balls()
+    key = lambda p: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", p[1])]
+    sig = lambda ch: sorted([(b, n, lp_type(n), []) for b, n in balls if n.endswith("_" + ch)], key=key)
+    top = [(b, n, lp_type(n), []) for b, n in balls if n in ("RESET_n", "ZQ0")]
+    pw = sorted([(b, n, lp_type(n), []) for b, n in balls if n in ("VDD1", "VDD2", "VDDQ", "VSS", "DNU", "NC")], key=key)
+    q4 = (len(pw) + 3) // 4
+    units = [("Channel A / Channel B signals", sig("A"), sig("B"), top, ()),
+             ("POWER / GROUND / DNU / NC", pw[:q4], pw[q4:2 * q4], pw[2 * q4:3 * q4], pw[3 * q4:])]
+    return multi_symbol("MT53E1G32D2FW-046", "U", "MT53E1G32D2FW-046", "rr:TFBGA-200_10x14.5mm_Layout10x20_P0.8x0.65mm",
+                        "https://www.micron.com/products/memory/dram-components/lpddr4",
+                        "Micron 4GB (32Gb) LPDDR4/LPDDR4X, 2x16-bit channels, 200-ball TFBGA 10x14.5 mm (datasheet Rev F)", units)
 
 
 # ---- RK3566 (Rockchip datasheet Rev 1.0; ball table extracted by tools/extract_rk3566_balls.py) ----
@@ -170,12 +138,10 @@ def rk_pin(ball, name):
         alts = [t for t in toks if t != g]
         return ball, g[:-2], "bidirectional", alts
     if cat == "ddr":
-        d3 = [t for t in toks if t.startswith("DDR3_")]
+        d3 = [t for t in toks if t.startswith("LPDDR4_")] or [t for t in toks if t.startswith("DDR3_")]
         base = d3[0] if d3 else toks[0]
         alts = [t for t in toks if t != base and not re.fullmatch(r"AC\d+", t)]
-        et = "bidirectional" if re.search(r"DQ\d|DQS", base) else "passive" if base in ("DDR_RZQ", "DDR_VREFOUT") else "output"
-        if base.startswith("DDR3_") and re.search(r"(DQ\d|DQS)", base):
-            et = "bidirectional"
+        et = "bidirectional" if re.search(r"(DQ\d|DQS)", base) else "passive" if base in ("DDR_RZQ", "DDR_VREFOUT") else "output"
         return ball, base, et, alts
     if cat in ("gnd", "pwr"):
         return ball, name, "power_in", []
@@ -240,7 +206,7 @@ def rk_symbol():
         return items[:h], items[h:]
     units = []
     ddr = sorted(cats["ddr"], key=lambda p: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", p[1])])
-    units.append(("DDR PHY (DDR3L: DDR3_* names)",) + split2(ddr) + ((), ()))
+    units.append(("DDR PHY (LPDDR4X: LPDDR4_* names)",) + split2(ddr) + ((), ()))
     for bank in range(5):
         g = sorted([p for p in cats["gpio"] if p[1].startswith(f"GPIO{bank}_")], key=lambda p: p[1])
         units.append((f"GPIO{bank}",) + split2(g) + ((), ()))
@@ -340,7 +306,7 @@ def edge_symbol():
 
 
 def write_sym():
-    body = "\n".join([ddr_symbol(), rk_symbol(), rk817_symbol(), edge_symbol()])
+    body = "\n".join([lp_symbol(), rk_symbol(), rk817_symbol(), edge_symbol()])
     txt = ('(kicad_symbol_lib\n\t(version 20241209)\n\t(generator "rr_gen_lib")\n\t(generator_version "1.0")\n'
            + body + "\n)\n")
     (OUT / "rr.kicad_sym").write_text(txt)
@@ -364,20 +330,20 @@ def rect(layer, x0, y0, x1, y1, width):
             f'\t\t(stroke\n\t\t\t(width {width})\n\t\t\t(type default)\n\t\t)\n\t\t(fill no)\n\t\t(layer {q(layer)})\n\t)')
 
 
-def write_bga():
-    name = "BGA-96_7.5x13.3mm_Layout6x16_P0.8mm"
-    W, H = 7.5, 13.3
-    s = fp_header(name, "Samsung 96FBGA 7.5x13.3 mm, 0.8 mm pitch, balls 0.37 mm (K4B4G1646E datasheet Rev 1.1 sect. 3.2)", "BGA 96 FBGA DDR3")
-    # pin A1 top-left; columns 1..9 along X, rows A..T along Y (view from top)
-    for ri, r in enumerate(ROWS):
-        for c in COLS:
-            x = -3.2 + (c - 1) * 0.8
-            y = -6.0 + ri * 0.8
-            s += pad_smd(f"{r}{c}", x, y, 0.35, 0.35) + "\n"
+def write_lpddr():
+    name = "TFBGA-200_10x14.5mm_Layout10x20_P0.8x0.65mm"
+    W, H = 10.0, 14.5
+    s = fp_header(name, "200-ball TFBGA 10x14.5 mm, 0.8 mm (columns) x 0.65 mm (rows) pitch, ball 0.40 mm (Micron MT53E1G32D2 data sheet Package Dimensions)", "BGA 200 LPDDR4 LPDDR4X")
+    for ball, _ in lp_balls():
+        m = re.fullmatch(r"([A-Z]+)(\d+)", ball)
+        r, c = LP_ROWPOS.index(m.group(1)), int(m.group(2)) - 1
+        x = -4.4 + c * 0.8          # 12 columns, 11 x 0.8 = 8.8 mm span
+        y = -6.825 + r * 0.65       # 22 rows, 21 x 0.65 = 13.65 mm span
+        s += pad_smd(ball, x, y, 0.35, 0.35) + "\n"
     s += rect("F.SilkS", -W / 2, -H / 2, W / 2, H / 2, 0.12) + "\n"
     s += rect("F.CrtYd", -W / 2 - 0.25, -H / 2 - 0.25, W / 2 + 0.25, H / 2 + 0.25, 0.05) + "\n"
     s += rect("F.Fab", -W / 2, -H / 2, W / 2, H / 2, 0.1) + "\n"
-    s += '\t(fp_circle\n\t\t(center -3.7 -6.5)\n\t\t(end -3.5 -6.5)\n\t\t(stroke\n\t\t\t(width 0.12)\n\t\t\t(type default)\n\t\t)\n\t\t(fill yes)\n\t\t(layer "F.SilkS")\n\t)\n'
+    s += '\t(fp_circle\n\t\t(center -4.8 -7.0)\n\t\t(end -4.6 -7.0)\n\t\t(stroke\n\t\t\t(width 0.12)\n\t\t\t(type default)\n\t\t)\n\t\t(fill yes)\n\t\t(layer "F.SilkS")\n\t)\n'
     (FP / (name + ".kicad_mod")).write_text(s + ")\n")
 
 
@@ -414,7 +380,7 @@ def write_fccsp():
 
 if __name__ == "__main__":
     write_sym()
-    write_bga()
+    write_lpddr()
     write_fccsp()
     write_qfn68()
     print("wrote", OUT)

@@ -1,10 +1,11 @@
 # Roadmap
 
-- [x] v0.0 Concept, logo, memory decision (1 GB, 2× K4B4G1646E-BYMA)
+- [x] v0.0 Concept, logo
 - [x] v0.2 Redesign: no on-card FPGA, use the Pocket's FPGA
 - [x] v0.3 Datasheet validation ([VALIDATION.md](VALIDATION.md))
-- [x] v0.4 **SoC changed to RK3566 + RK817**; KiCad library generated from datasheets (`tools/gen_lib.py`): RK3566 (565 balls, 9 units), RK817, K4B4G1646E, Pocket edge
-- [ ] v0.5 Schematic (KiCad): RK817 rails, DDR3L, RK3566, Pocket connector + level shifters, microSD, USB-C, battery
+- [x] v0.4 **SoC changed to RK3566 + RK817**; KiCad library generated from datasheets (`tools/gen_lib.py`): RK3566 (565 balls, 9 units), RK817, Pocket edge
+- [x] v0.4b **Memory changed to LPDDR4X** (Micron MT53E1G32D2FW-046, 4 GB, 200-ball): symbol, footprint and RK3566↔DRAM signal map generated
+- [ ] v0.5 Schematic (KiCad): RK817 rails, LPDDR4X, RK3566, Pocket connector + level shifters, microSD, USB-C, battery
 - [ ] v0.6 Layout (HDI) + DRC; adapt the generator from Replicant Analog Card
 - [ ] v0.7 `pocket-core/`: BT.1120 capture, I2S RX, UART, scaler
 - [ ] v0.8 `arm/`: minimal Linux image + recompiled-game launcher
