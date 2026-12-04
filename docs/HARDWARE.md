@@ -19,29 +19,31 @@ flowchart LR
     EDGE -- "VCC 3.3/5 V" --> CHG
 ```
 
-## 2. Mapa de pines propuesto (30 señales del cartucho)
+## 2. Mapa de pines (validado con el pinctrl del kernel)
 
-Dirección fija por banco → **no se usa BUS_DIR dinámico**, los traductores tienen DIR cableado.
+Mapa completo en [`hardware/h700_pinmap.csv`](../hardware/h700_pinmap.csv). Dirección fija por banco → **no se usa BUS_DIR dinámico**.
 
-| Pines slot | Señal | Dir. (vista tarjeta) | Función H700 |
+- **Vídeo RGB565** sobre la salida RGB888 `lcd0` del banco PD: B[4:0] = PD3–PD7, G[5:0] = PD10–PD15, R[4:0] = PD19–PD23 (bits altos de cada canal). PCLK = **PD24**, DE = **PD25**, HSYNC = **PD26**, VSYNC = **PD27**.
+- **Audio:** I2S0 maestro en **PI1 (BCLK), PI2 (LRCK), PI3 (DOUT0)**.
+- **Control:** UART0 en **PH0 (TX) / PH1 (RX)**.
+- **Sin conflicto de pinmux:** LCD (PD), I2S0 (PI) y UART0 (PH) están en bancos distintos.
+- ⚠ PD0–PD11 comparten función con el puerto **TS0** (entrada paralela). Si se usa LCD en D3–D11, TS0 queda inutilizable → la entrada Pocket→ARM va por UART (o SPI esclavo en PH5–PH9), no por TS.
+
+| Pines slot | Señal | Dir. (vista tarjeta) | Función |
 |---|---|---|---|
-| 6–13 (bank1[0..7]) | D0–D7 | salida | LCD RGB: R[4:0],G[5:3] |
-| 14–21 (bank2[0..7]) | D8–D15 | salida | LCD RGB: G[2:0],B[4:0] |
-| 22 (bank3[0]) | PCLK | salida | LCD CLK |
-| 23 (bank3[1]) | HS/DE | salida | LCD HSYNC/DE |
-| 24 (bank3[2]) | VS | salida | LCD VSYNC |
-| 25–27 (bank3[3..5]) | I2S BCLK/LRCK/DOUT | salida | I2S maestro |
-| 28 (bank3[6]) | UART TX | salida | UART del H700 |
-| 29 (bank3[7]) | UART RX | **entrada** | UART del H700 |
-| 2 (BUS_CLK) | — | entrada | reservado (reloj de referencia / GPIO) |
-| 3 (BUS_DIR) | — | entrada | GPIO (señal «Pocket listo») |
-| 4 (VSYNC) | — | entrada | GPIO (sync de frame de la Pocket) |
+| 6–13 (bank1) | D0–D7 | salida | B0–B4 (PD3–7), G0–G2 (PD10–12) |
+| 14–21 (bank2) | D8–D15 | salida | G3–G5 (PD13–15), R0–R4 (PD19–23) |
+| 22–25 (bank3[0..3]) | PCLK/DE/HS/VS | salida | PD24/PD25/PD26/PD27 |
+| 26–28 (bank3[4..6]) | I2S | salida | PI1/PI2/PI3 |
+| 29 (bank3[7]) | UART TX | salida | PH0 |
+| 2 (BUS_CLK) | UART RX | **entrada** | PH1 |
+| 3, 4 | GPIO | entrada | «Pocket listo», sync de frame |
 | 5 (SOFT_RST_N) | reset | entrada | reset del H700 |
-| 30 (READY) | — | entrada | GPIO (input crudo / interrupción) |
-| 31 (CART_VALID) | — | salida | «ARM arrancado» (pull-down como en Analog Card) |
+| 30 (READY) | — | — | no usar hasta leer `core_top.v` |
+| 31 (CART_VALID) | — | salida | «ARM arrancado» |
 
-Bank3[7] necesita traductor en sentido contrario → usar el **SN74LVC1T45** extra o un 8T245 con DIR partido.
-Asignación fina de balls y pines multiplexados del H700 **(verificar)**: hay que comprobar que LCD, I2S y UART se puedan sacar a la vez en un TFBGA sin conflictos de pinmux.
+Los 16 bits de datos ocupan bank1+bank2 completos; bank3 queda lleno (sync + I2S + UART TX).
+Las bolas físicas del BGA siguen pendientes (el kernel da pin lógico, no bola): hace falta la tabla de paquete del H700.
 
 ## 3. Ancho de banda
 

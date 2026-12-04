@@ -15,7 +15,7 @@ Sistema híbrido: un core en el FPGA de la Pocket hace de puente (vídeo, audio,
 | [Replicant Analog Card](https://github.com/DanimanX/Replicant-Analog-Card) | Cartucho **con FPGA propia** (Cyclone V) |
 | **Replicant Recompiled Card** (este) | Cartucho **solo ARM**; el FPGA es el de la Pocket |
 
-> Estado: **v0.3 datasheets validados (falta pinmux del H700)** ([docs/VALIDATION.md](docs/VALIDATION.md)). Sin PCB todavía.
+> Estado: **v0.3 datasheets y pinmux lógico validados (faltan bolas BGA del H700)** ([docs/VALIDATION.md](docs/VALIDATION.md)). Sin PCB todavía.
 
 ## Cómo funciona
 
