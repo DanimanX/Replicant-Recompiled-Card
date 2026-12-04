@@ -45,7 +45,8 @@ Detalle en [docs/HARDWARE.md](docs/HARDWARE.md) (mapa de pines, potencia, huella
 ```
 assets/        logo
 docs/          arquitectura, hardware, hoja de ruta
-hardware/      BOM y (pendiente) KiCad
+hardware/      BOM, mapa de pines H700, librería KiCad (rr_card/); esquemático pendiente
+tools/         gen_lib.py: genera símbolos y footprints desde los datasheets
 pocket-core/   (pendiente) core APF para el FPGA de la Pocket
 arm/           (pendiente) imagen Linux mínima y launcher de juegos recompilados
 ```
