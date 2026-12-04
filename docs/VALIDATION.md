@@ -2,17 +2,17 @@
 
 Fuentes consultadas: manual de usuario **H616 V1.0** (copia en el espejo de Stanford; linux-sunxi.org devolvía 521),
 listados de LCSC/JLCPCB, parches del kernel/U-Boot para RG35XX (H700 + AXP717) y la documentación para desarrolladores de Analogue.
-**No** se encontró el datasheet público del H700 ni el PDF oficial de Samsung K4B4G1646E.
+Añadidos el 2026-12-04: **resumen (brief) del H700** de Allwinner (4 páginas), **datasheet AXP717 V1.0** y **datasheet Samsung K4B4G1646E Rev 1.1**. El H700 sigue sin tener datasheet completo con pinmux público.
 
 | # | Punto | Resultado | Fuente |
 |---|---|---|---|
 | 1 | Bus DRAM del H616/H700 | ✅ 32 bits, admite DDR3/DDR3L/DDR4/LPDDR3/LPDDR4, **hasta 4 GB** (manual H616 §1) | manual H616 |
 | 2 | 2× K4B4G1646E = 1 GB | ✅ cuenta correcta (2 × 512 MB, 32 bits) | cálculo + listados LCSC |
-| 3 | K4B4G1646E-BYMA | ✅ DDR3L 4 Gbit x16, FBGA-96 (7.5×13.3 mm), 1.28–1.45 V, −40…95 °C. ⚠ PDF oficial no obtenido; revisar ciclo de vida | LCSC/JLCPCB |
+| 3 | K4B4G1646E-BYMA | ✅ **datasheet oficial Rev 1.1:** DDR3L 4 Gbit E-die x16, 96 FBGA, VDD/VDDQ 1.35 V (1.28–1.45 V; también 1.5 V), DDR3L-1866 (13-13-13), compatible con DDR3L-1600. ⚠ código «BY» = temperatura **comercial** (el listado de LCSC decía industrial; manda el datasheet). Revisión de 2016: comprobar ciclo de vida | PDF Samsung |
 | 4 | Inicialización DRAM en U-Boot | ✅ el soporte original de H616 en U-Boot es **DDR3**. ⚠ los handhelds H700 (RG35XX) usan **LPDDR4**, nadie publica placa H700+DDR3L: hay que validar parámetros DRAM propios | parche U-Boot H616 |
-| 5 | PMIC | ✅ H700 se usa con **AXP717** (RSB o I²C), probado en RG35XX-H/Plus | parches kernel/U-Boot |
-| 6 | Paquete | ⚠ H616 = **TFBGA-284**; el H700 es variante, confirmar paquete/paso | LCSC/JLCPCB (H616) |
-| 7 | **LCD RGB paralelo** | ⚠ el manual H616 **no lo tiene** (solo TCON_TV: HDMI/CVBS). El **H700 sí** expone RGB/LVDS en el banco PD (`tcon_lcd0` @ 0x06511000, RG35XX lo usa con `lcd0_rgb888_pins`). Mapa exacto de pines PD: falta datasheet H700 | parches kernel RG35XX |
+| 5 | PMIC AXP717 | ✅ **datasheet V1.0:** QFN-52 6×6 mm; cargador 3 A; TWSI o RSB; DCDC1 0.5–1.54 V/4 A, DCDC2 0.5–3.4 V/3 A, DCDC3 0.5–1.84 V/1.5 A, DCDC4 1.0–3.7 V/3 A (no disponible en modo cargador); 14 LDO (ALDO/BLDO/CLDO 0.5–3.5 V, 200–400 mA). Probado con H700 en RG35XX-H/Plus | PDF AXP717 + parches kernel |
+| 6 | Paquete H700 | ⚠ el brief no da paquete; H616 = TFBGA-284. Confirmar paquete/paso del H700 | LCSC/JLCPCB (H616) |
+| 7 | **LCD RGB paralelo** | ✅ el **brief del H700 confirma «RGB888, dual-link LVDS, HDMI, CVBS»** y «MIPI CSI y parallel CSI» (el H616 no tenía RGB). ⚠ mapa exacto de pines PD y temporizaciones: falta el datasheet completo (el brief solo da funciones) | brief H700 + parches RG35XX |
 | 8 | I2S | ✅ 3 I2S externos + 1 HDMI; BCLK/LRCK bidireccionales (maestro o esclavo). En H616: I2S0 en PI0–PI4, I2S3 en PH5–PH9 | manual H616 |
 | 9 | **SPI** | ❌ **corrección:** el SPI del H616/H700 **sí** puede ser esclavo (CLK/CS entrada). Mi afirmación anterior de «solo maestro» era incorrecta | manual H616 §9 |
 | 10 | UART | ✅ UART0 (PH0/1), UART2, UART5 disponibles; velocidad máx. a confirmar | manual H616 |
@@ -20,13 +20,20 @@ listados de LCSC/JLCPCB, parches del kernel/U-Boot para RG35XX (H700 + AXP717) y
 | 12 | Pin 30 / estado seguro | ⚠ en modo 5 V el pin 30 está **forzado a bajo** hasta que el core activa un control; el core debe dejar el cartucho en estado seguro al arrancar y no tocar los traductores con alimentación del cartucho activa sin cuidado | docs Analogue |
 | 13 | Frecuencia máxima del bus del cartucho | ❌ no encontrada; hay que leer `core_top.v` y probar en hardware | — |
 
+## Hallazgos nuevos del brief H700
+- Memoria: «32-bit DDR4/DDR3/DDR3L/LPDDR3/LPDDR4, **máx. 4 GB**»; GPU Mali-G31 **MP2**; OpenGL ES 3.2 / Vulkan 1.1.
+- Audio: **3 I²S/PCM** (I2S0, I2S2, I2S3) + OWA out; 8 canales, 32 bit/192 kHz.
+- Entrada de vídeo **parallel CSI / BT1120**: canal H700 ← Pocket posible para enviar datos al ARM (pantalla/entrada).
+- Interfaces: USB2.0, SDIO3.0, EMAC 1000 Mbps, SPI, UART, TSC (entrada TS paralela), SCR, CIR.
+
 ## Consecuencias para el diseño
-- Mantener LCD RGB + I²S + UART, **pero** el vídeo depende de que el pinmux PD del H700 permita RGB565 + I²S + UART a la vez: bloqueante hasta tener el datasheet del H700.
+- Mantener LCD RGB + I²S + UART. RGB888 está confirmado; queda comprobar que el pinmux PD permita RGB565 + I²S + UART a la vez (datasheet completo del H700).
+- DRAM 1.35 V: AXP717 DCDC2 (3 A) o DCDC3 (1.84 V máx., 1.5 A) pueden alimentar el rail DDR3L; DCDC1 (1.54 V máx.) para VDD-CPU/SYS. Reparto final al ver la tabla de arranque del H700.
+- Ruta de datos Pocket → ARM: parallel CSI o TSC (puerto TS paralelo) del H700, opción a evaluar.
 - **Alternativa viable** (corregida): SPI **esclavo** del H700 con la Pocket como maestro para control/entrada.
 - Pin 30 (READY) y pin 31 (CART_VALID) no deben usarse como datos rápidos hasta confirmar su comportamiento en `core_top.v`.
 - Riesgo nuevo: DDR3L en H700 es hardware-compatible pero no hay precedente; reservar tiempo para portar los parámetros DRAM de boot0/U-Boot.
 
-## Pendiente de aportar por ti
-1. Datasheet/manual del **H700** (o el pinmux PD) y del **AXP717**.
-2. PDF oficial de **K4B4G1646E** (Samsung).
-3. `core_top.v` del template openFPGA (cart pins y temporización).
+## Pendiente
+1. Datasheet **completo** / pinmux del H700 (el enlace dado es un brief de 4 páginas, no incluye pines ni paquete).
+2. `core_top.v` del template openFPGA (pines del cartucho y temporización).
