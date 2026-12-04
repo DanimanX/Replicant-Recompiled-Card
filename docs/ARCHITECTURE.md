@@ -1,27 +1,23 @@
-# Arquitectura (borrador)
+# Arquitectura (v0.2)
 
-```
- Analogue Pocket (Cyclone V)
-        │ 32 pines de cartucho (level shifters LVC)
- ┌──────┴─────────────────────────────────────┐
- │ Cyclone V (tarjeta)  ◄── SPI quad / SDIO ──► H700 (ARM64)
- │  · cores retro                              │  · Linux mínimo
- │  · mezcla A/V, input                        │  · juegos recompilados (GLES/Mali)
- │  · SDRAM 2×64 MB                            │  · DDR3L 2× K4B4G1646E (1 GB)
- └─────────────────────────────────────────────┘
-        microSD (boot ARM + ROMs)   LiPo + BQ24075
-```
+La tarjeta es un **coprocesador ARM pasivo respecto al bus**: el **core RR** que corre en el FPGA de la Pocket es el
+maestro del sistema y la tarjeta solo expone el H700 por los pines del cartucho.
 
-## Enlace ARM ↔ FPGA (opciones)
-- **SPI quad @ ~100 MHz** (~50 MB/s): simple; suficiente para 240p/480p con compresión ligera.
-- **SDIO 4-bit** (FPGA como esclavo SD): ~50–100 MB/s, driver estándar.
-- **LCD RGB paralelo del H700 → FPGA**: vídeo sin latencia; pines extra, buen candidato para el vídeo.
-- Audio: I2S; entrada: UART/SPI.
+## Flujo de datos
+| Dirección | Contenido | Interfaz H700 |
+|---|---|---|
+| Cartucho → Pocket | Vídeo RGB565 + PCLK/HS/VS | LCD RGB paralelo del H700 |
+| Cartucho → Pocket | Audio 48 kHz 16 bit | I2S (maestro) |
+| Cartucho ↔ Pocket | Control: input, estado, comandos | UART |
+| Pocket → Cartucho | Reset, input crudo | GPIO / UART RX |
 
-## RAM (decidido)
-2× K4B4G1646E-BYMA (DDR3L-1600, 4 Gbit x16) en paralelo = bus de 32 bits, **1 GB**. Ruteo fly-by/T-topology según guía del H700; mantener longitudes igualadas por byte lane.
+El Pocket captura el vídeo del cartucho en el FPGA, lo escala y lo manda a la pantalla (el core RR hace el escalado/CRT
+como cualquier core de Pocket). El ARM no necesita driver de pantalla: solo configura su LCD controller como salida RGB.
 
-## Siguientes pasos
-1. Elegir enlace ARM↔FPGA y presupuesto de pines del Cyclone V.
-2. Estudio de huella: H700 BGA + RAM + FPGA en 57.5 × 76 mm.
-3. Esquemático KiCad.
+## Por qué no SPI/SDIO/USB
+- SPI del H700 es solo maestro y lento para vídeo; SDIO y USB device requieren PHY/host en el FPGA de la Pocket.
+- LCD RGB + I2S + UART son interfaces **unidireccionales sencillas** que el FPGA de la Pocket captura con lógica trivial.
+
+## Software
+- **ARM:** Linux mínimo (U-Boot + kernel mainline/BSP H700) → launcher → juegos recompilados (GLES sobre Mali, salida por LCD RGB).
+- **Pocket:** core APF `pocket-core/` (captura RGB565, I2S RX, UART, menú de la Pocket).

@@ -1,98 +1,82 @@
-# Replicant Recompiled Card — Hardware (borrador v0.1)
+# Replicant Recompiled Card — Hardware (borrador v0.2)
 
-> Valores marcados **(verificar)** salen de memoria/estimación y deben confirmarse con datasheets antes de fabricar.
-> Base: [Replicant Analog Card Rev C](https://github.com/DanimanX/Replicant-Analog-Card) (Cyclone V 5CEBA5F23C8N, 6 capas, 57.5 × 76 mm).
+> Sin FPGA en la tarjeta. Valores marcados **(verificar)** deben confirmarse con datasheets (H700/H616, PMIC, documentación APF de Analogue).
+> El conector y los traductores se heredan de [Replicant Analog Card Rev C](https://github.com/DanimanX/Replicant-Analog-Card).
 
-## 1. Diagrama de bloques
+## 1. Bloques
 
 ```mermaid
 flowchart LR
-    subgraph POCKET["Analogue Pocket (slot 32 pines)"]
-        EDGE["VCC + 30 señales"]
+    subgraph POCKET["Analogue Pocket"]
+        PF["FPGA Pocket - core RR"]
     end
-    EDGE <--> LVL["Traductores SN74LVC8T245 / 1T45"] <--> FPGA["Cyclone V 5CEBA5F23C8N"]
-    FPGA <--> SDRAM["2× SDR SDRAM 64 MB (cores retro)"]
-    FPGA <-->|"SPI (ctrl) + LCD RGB (vídeo) + I2S (audio) + UART"| H700["Allwinner H700<br/>4× A53 + Mali-G31"]
-    H700 <--> DDR["2× K4B4G1646E-BYMA<br/>DDR3L 1 GB / 32 bit"]
+    PF <--> EDGE["Edge 32 pines"] <--> LVL["SN74LVC8T245 x3 + 1T45<br/>(slot 3.3/5 V ↔ 3.3 V)"] <--> H700["Allwinner H700"]
+    H700 <--> DDR["2x K4B4G1646E-BYMA<br/>DDR3L 1 GB / 32 bit"]
     H700 <--> PMIC["PMIC (AXP717 típico, verificar)"]
-    SD["microSD UHS (ARM boot + ROMs)"] <--> H700
-    FLASH["W25Q64JV (config FPGA)"] --> FPGA
+    SD["microSD"] <--> H700
     USBC["USB-C"] --> CHG["Cargador + power path"] --> PMIC
-    CHG --> FPGA
     BAT["LiPo"] <--> CHG
+    EDGE -- "VCC 3.3/5 V" --> CHG
 ```
 
-## 2. Reparto de funciones
+## 2. Mapa de pines propuesto (30 señales del cartucho)
 
-| Función | Quién | Nota |
-|---|---|---|
-| Bus del cartucho (traductores, protocolo Pocket) | FPGA | Igual que Replicant Card Rev C |
-| Cores retro FPGA | FPGA | SDRAM propia, no comparte con el ARM |
-| Juegos recompilados | H700 | Linux mínimo + launcher, GLES2/3 sobre Mali |
-| Vídeo del ARM → pantalla Pocket | H700 → FPGA → bus cartucho | El FPGA re-empaqueta frames al core de la Pocket |
-| Audio ARM | I2S H700 → FPGA | Mezcla en FPGA |
-| Entrada (pad Pocket) | Pocket → FPGA → H700 (SPI/UART) | El ARM ve un gamepad virtual |
-| Almacenamiento | microSD en el H700 | El FPGA arranca de su flash SPI |
+Dirección fija por banco → **no se usa BUS_DIR dinámico**, los traductores tienen DIR cableado.
 
-## 3. Enlace ARM ↔ FPGA (decisión propuesta)
+| Pines slot | Señal | Dir. (vista tarjeta) | Función H700 |
+|---|---|---|---|
+| 6–13 (bank1[0..7]) | D0–D7 | salida | LCD RGB: R[4:0],G[5:3] |
+| 14–21 (bank2[0..7]) | D8–D15 | salida | LCD RGB: G[2:0],B[4:0] |
+| 22 (bank3[0]) | PCLK | salida | LCD CLK |
+| 23 (bank3[1]) | HS/DE | salida | LCD HSYNC/DE |
+| 24 (bank3[2]) | VS | salida | LCD VSYNC |
+| 25–27 (bank3[3..5]) | I2S BCLK/LRCK/DOUT | salida | I2S maestro |
+| 28 (bank3[6]) | UART TX | salida | UART del H700 |
+| 29 (bank3[7]) | UART RX | **entrada** | UART del H700 |
+| 2 (BUS_CLK) | — | entrada | reservado (reloj de referencia / GPIO) |
+| 3 (BUS_DIR) | — | entrada | GPIO (señal «Pocket listo») |
+| 4 (VSYNC) | — | entrada | GPIO (sync de frame de la Pocket) |
+| 5 (SOFT_RST_N) | reset | entrada | reset del H700 |
+| 30 (READY) | — | entrada | GPIO (input crudo / interrupción) |
+| 31 (CART_VALID) | — | salida | «ARM arrancado» (pull-down como en Analog Card) |
 
-| Canal | Interfaz | Pines FPGA aprox. | Motivo |
-|---|---|---:|---|
-| Vídeo | LCD RGB paralelo del H700 (RGB666 + HS/VS/DE/CLK) | ~22 | Sin driver ni latencia; el FPGA lo captura con el pixel clock |
-| Control / entrada | SPI (4 hilos) | 4–6 | Registros, input, estado, handshake |
-| Audio | I2S | 3–4 | Estándar en el H700 |
-| Debug | UART | 2 | Consola serie de arranque |
-| Reset / alimentación | GPIO | 2–3 | Reset del H700 desde FPGA, power-good |
-| **Total** | | **~35** | El 5CEBA5F23C8N FBGA-484 tiene de sobra (≈ 240 I/O) |
+Bank3[7] necesita traductor en sentido contrario → usar el **SN74LVC1T45** extra o un 8T245 con DIR partido.
+Asignación fina de balls y pines multiplexados del H700 **(verificar)**: hay que comprobar que LCD, I2S y UART se puedan sacar a la vez en un TFBGA sin conflictos de pinmux.
 
-**Límite real:** el cuello de botella es el bus del cartucho (30 señales hacia la Pocket), no el enlace interno.
-Con ~24 líneas de datos a la frecuencia de bus del cartucho **(verificar frecuencia máxima en la documentación de Analogue)** hay que
-calcular qué resolución/fps se puede enviar; probablemente 240p–480p con 16 bpp o compresión ligera (RLE/paleta).
+## 3. Ancho de banda
+
+- RGB565 = 16 bits/píxel. 640×480@60 → PCLK ≈ 25 MHz; 480×360@60 ≈ 13 MHz; 320×240@60 ≈ 6 MHz.
+- LVC8T245 admite estas frecuencias sin problema; el límite real es la integridad de señal por el conector y la captura en el FPGA de la Pocket **(verificar frecuencia máxima del bus del cartucho)**.
+- Audio I2S 48 kHz 16 bit estéreo = 1.5 Mbit/s, trivial.
+- Objetivo realista: **320×240 – 640×480 @ 60 Hz**; resoluciones mayores requieren comprimir o bajar color.
 
 ## 4. Memoria
 
-- 2× **K4B4G1646E-BYMA** (DDR3L-1600, 4 Gbit x16, FBGA-96) = **1 GB, bus de 32 bits**.
-- Topología: ambos chips comparten CA/CK/CKE; cada uno lleva un byte-lane pair (DQ[15:0] y DQ[31:16]). Tipo T-branch o fly-by corto según la guía de layout del H700 **(verificar)**.
-- Impedancia controlada 40 Ω single / 80–90 Ω diff, longitudes igualadas por byte lane (±~0.1 mm en DQ/DQS).
-- Rail DRAM 1.35 V (DDR3L), VREF por divisor 0.675 V o generado por el SoC.
+- 2× **K4B4G1646E-BYMA** (DDR3L-1600, 4 Gbit x16) = **1 GB, 32 bits**.
+- CA/CK/CKE compartidos; DQ[15:0] a un chip y DQ[31:16] al otro; fly-by corto o T según guía del H700 **(verificar)**.
+- 40 Ω single-ended / ~85 Ω diferencial, igualar longitudes por byte lane. Rail 1.35 V.
 
-## 5. Presupuesto de potencia (ESTIMACIÓN)
+## 5. Potencia (ESTIMACIÓN, sin FPGA propia)
 
 | Bloque | Típ. | Pico |
 |---|---:|---:|
-| H700 (carga de juego) | 1.5 W | 3 W |
+| H700 (juego) | 1.5 W | 3 W |
 | 2× DDR3L | 0.4 W | 0.8 W |
-| Cyclone V 5CEBA5 | 0.8 W | 1.5 W |
-| Resto (traductores, SDRAM, LEDs) | 0.3 W | 0.5 W |
-| **Total** | **~3 W** | **~5.8 W** |
+| Traductores, microSD, PMIC | 0.2 W | 0.4 W |
+| **Total** | **~2.1 W** | **~4.2 W** |
 
-**Consecuencias:**
-- La LiPo 503035 (500 mAh ≈ 1.85 Wh) del Rev C daría **~35–40 min**. Hay que subir a ≥ 1500 mAh o alimentar por USB-C; el hueco de la Pocket decide cuál.
-- El slot del cartucho no está especificado para ~1 A sostenido **(verificar)** → alimentar el ARM desde USB-C/batería y usar el slot solo como respaldo.
-- Térmica: ~3 W sin disipador en 57.5 × 76 mm exige spreader de aluminio (ya existe en el Rev C) y *thermal throttling* en el kernel.
+- Una LiPo de 500 mAh (~1.85 Wh) daría ~50 min; objetivo **≥ 1000–1500 mAh** según el hueco de la carcasa.
+- El slot de la Pocket **no está garantizado** para ~1 A sostenido **(verificar)** → alimentar desde batería/USB-C y usar el VCC del slot solo para detectar tensión y cargar.
+- Térmica: ~2 W en 57.5 × 76 mm → spreader de aluminio sobre el H700 + throttling en el kernel.
 
 ## 6. Raíles
+VSYS (cargador+power path) → PMIC: VDD-CPU 0.9–1.1 V, VDD-SYS 0.9 V, VCC-DRAM 1.35 V, VCC-IO 3.3 V/1.8 V **(verificar)**.
+Traductores: lado A = VCC del slot (3.3/5 V), lado B = 3.3 V.
 
-| Raíl | Tensión | Carga | Origen |
-|---|---|---|---|
-| VSYS | 3.0–5.5 V | todo | cargador + power path |
-| VDD-CPU | 0.9–1.1 V DVFS | ~1.5 A | PMIC (AXP717 típico) |
-| VDD-GPU/SYS | 0.9 V | ~1 A | PMIC |
-| VCC-DRAM | 1.35 V | ~0.6 A | PMIC / buck |
-| VCC-IO | 1.8 V / 3.3 V | ~0.3 A | PMIC |
-| FPGA core 1.1 V, aux 2.5 V, IO 3.3 V | | | bucks del Rev C |
+## 7. Huella
+H700 TFBGA (~0.65 mm, verificar) + 2 DDR3L FBGA-96 en 57.5 × 76 mm: HDI probable, 6–8 capas. Sin Cyclone V el espacio es
+mucho más holgado que en la versión híbrida anterior.
 
-## 7. Apilado y huella
-
-- H700: BGA fino (TFBGA, paso 0.65 mm típico **(verificar)**) → **dog-bone + microvías / HDI** probable; 8 capas con vías ciegas es el objetivo realista.
-- Colocar H700 + 2 DDR3L en una cara y el Cyclone V en la otra, o ampliar el PCB al máximo que admite la carcasa de la Pocket.
-- Riesgo principal del proyecto: ruteo DDR3L + BGA 0.65 mm en esa superficie. Hacer estudio de huella antes del esquemático definitivo.
-
-## 8. Lista de comprobación de bring-up
-
-1. Raíles sin carga (1.1 V, 2.5 V, 3.3 V, 1.35 V, VCC-CPU).
-2. FPGA: JTAG + config desde W25Q64JV (como Rev C).
-3. H700: UART de arranque (BROM/FEL), luego U-Boot desde microSD.
-4. Test DDR3L (memtester, 1 GB completos).
-5. Enlace SPI/LCD ARM↔FPGA con patrón de test.
-6. Cartucho en la Pocket: core mínimo que muestre un frame del ARM.
+## 8. Bring-up
+1. Raíles sin carga. 2. UART en modo FEL/BROM del H700. 3. U-Boot desde microSD. 4. memtester 1 GB.
+5. Patrón de test LCD RGB → captura en el core RR. 6. Audio I2S. 7. Juego recompilado de prueba en la Pocket.
