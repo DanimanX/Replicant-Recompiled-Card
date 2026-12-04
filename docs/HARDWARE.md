@@ -1,6 +1,6 @@
 # Replicant Recompiled Card — Hardware (borrador v0.2)
 
-> Sin FPGA en la tarjeta. Valores marcados **(verificar)** deben confirmarse con datasheets (H700/H616, PMIC, documentación APF de Analogue).
+> Sin FPGA en la tarjeta. Estado de validación: ver [VALIDATION.md](VALIDATION.md). Valores marcados **(verificar)** deben confirmarse con datasheets (H700/H616, PMIC, documentación APF de Analogue).
 > El conector y los traductores se heredan de [Replicant Analog Card Rev C](https://github.com/DanimanX/Replicant-Analog-Card).
 
 ## 1. Bloques

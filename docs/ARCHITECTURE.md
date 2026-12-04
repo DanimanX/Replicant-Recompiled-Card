@@ -15,7 +15,7 @@ El Pocket captura el vídeo del cartucho en el FPGA, lo escala y lo manda a la p
 como cualquier core de Pocket). El ARM no necesita driver de pantalla: solo configura su LCD controller como salida RGB.
 
 ## Por qué no SPI/SDIO/USB
-- SPI del H700 es solo maestro y lento para vídeo; SDIO y USB device requieren PHY/host en el FPGA de la Pocket.
+- SPI (maestro o esclavo en el H700) es demasiado lento para vídeo; SDIO y USB device requieren PHY/host en el FPGA de la Pocket. SPI esclavo queda como opción de control (ver VALIDATION.md).
 - LCD RGB + I2S + UART son interfaces **unidireccionales sencillas** que el FPGA de la Pocket captura con lógica trivial.
 
 ## Software
