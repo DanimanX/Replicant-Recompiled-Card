@@ -50,7 +50,7 @@ Full table: [`hardware/rk3566_pinmap.csv`](../hardware/rk3566_pinmap.csv). Direc
 ## 4. Memory — LPDDR4X (recommended for battery life)
 - **Micron MT53E1G32D2FW-046**: 4 GB (32 Gbit), two independent x16 channels = **32-bit bus**, **200-ball TFBGA 10 × 14.5 × 1.1 mm** (pitch 0.8 mm × 0.65 mm, ball Ø0.40), data rate up to 4266 Mb/s.
 - **LPDDR4X mode: VDD1 = 1.8 V, VDD2 = 1.1 V, VDDQ = 0.6 V** (LPDDR4 mode would be VDDQ = 1.1 V). The RK3566 supports LPDDR4X with DDRPHY_VDDQ = 0.54 / 0.6 / 0.66 V (min/typ/max). The 0.6 V I/O swing is what saves energy compared with DDR3L (1.35 V) or LPDDR4 (1.1 V I/O), and one package replaces two DDR3L chips (145 mm² vs ~200 mm²).
-- Single rank: CKE1, CS1 and ODT1 of the SoC stay unused. Complete signal-to-ball map: [`hardware/memory/rk3566_lpddr4_map.csv`](../hardware/memory/rk3566_lpddr4_map.csv) (66 signals, generated and checked by `tools/gen_ddr_map.py`).
+- Single rank: CKE1, CS1 and ODT1 of the SoC stay unused. Complete signal-to-ball map: [`hardware/memory/rk3566_lpddr4_map.csv`](../hardware/memory/rk3566_lpddr4_map.csv) (67 signals, generated and checked by `tools/gen_ddr_map.py`).
 - The ordering code verified in the data sheet is the **automotive** family (AEC-Q100, `AIT`/`AAT`). The 200-ball 10 × 14.5 mm footprint is a common JEDEC-style layout, so a consumer-grade 32 Gbit part can replace it without changing the PCB **(verify ball compatibility of the chosen part)**.
 - Rails: VDD1 1.8 V, VDD2 1.1 V (also DRAM core), VDDQ 0.6 V (also RK3566 DDRPHY_VDDQ): follow the Radxa Zero 3W / CM3 schematics, which use LPDDR4 with the RK817 **(verify when copying the power tree)**.
 - Controlled impedance, length-matched byte lanes per channel, per Rockchip's layout guide **(guide not yet obtained)**.
