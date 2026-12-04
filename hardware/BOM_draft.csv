@@ -1,0 +1,13 @@
+Ref,Part,Value/Package,Qty,Note
+U1,5CEBA5F23C8N,Cyclone V FBGA-484,1,Igual que Replicant Card Rev C
+U2,Allwinner H700,TFBGA (verificar),1,SoC ARM
+U3-U4,K4B4G1646E-BYMA,DDR3L 4Gb x16 FBGA-96,2,1 GB total
+U5-U6,IS42S16320F / AS4C32M16SB,SDR SDRAM TSOP-54,2,SDRAM del FPGA
+U7,W25Q64JV,SOIC-8,1,Config FPGA
+U8,PMIC (AXP717 verificar),QFN,1,Raíles del H700
+U9-U12,SN74LVC8T245,TSSOP-24,4,Traductores del cartucho
+U13,SN74LVC1T45,SOT-23-6,1,CART_VALID
+U14,BQ24075,QFN,1,Cargador + power path
+J1,microSD,push-push,1,Boot ARM + ROMs
+J2,USB-C,power only,1,
+J3,LiPo,JST-SH,1,>=1500 mAh objetivo

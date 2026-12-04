@@ -13,7 +13,7 @@ Sucesor híbrido de [Replicant Analog Card](https://github.com/DanimanX/Replican
 para ejecutar **juegos recompilados** (ports nativos ARM64 con GPU Mali, ya portados en proyectos previos) junto a
 cores FPGA, con el FPGA como puente de vídeo/audio/entrada hacia la Pocket.
 
-> Estado: **concepto / arquitectura**. Sin PCB todavía.
+> Estado: **v0.1 arquitectura**. Sin PCB todavía.
 
 ## Idea
 
@@ -23,13 +23,14 @@ cores FPGA, con el FPGA como puente de vídeo/audio/entrada hacia la Pocket.
 | ARM | H700 + DDR3L | Juegos recompilados (static recomp → ARM64, GLES vía Mali), emulación pesada |
 | Enlace | SPI quad / SDIO / LVDS (a decidir) | Frames, audio e input entre ARM y FPGA |
 
-Ver [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) para el desglose y los puntos abiertos.
+Ver [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/HARDWARE.md](docs/HARDWARE.md) (bloques, potencia, enlace, bring-up) y [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Puntos abiertos importantes
 
 1. **Memoria (decidido):** 1 GB = 2× K4B4G1646E-BYMA (DDR3L 4 Gbit x16) en el bus de 32 bits del H700.
 2. **Espacio:** la tarjeta mide 57.5 × 76 mm; H700 + 2 DDR3L + FPGA + potencia es muy justo en 6–8 capas (HDI probable).
-3. **Vídeo:** la Pocket solo ve el bus del cartucho; el vídeo del ARM debe pasar por el FPGA de la tarjeta y de ahí a un core en la Pocket.
+3. **Batería/potencia:** ~3 W típicos; la LiPo de 500 mAh del Rev C solo da ~35 min. Ver `docs/HARDWARE.md` §5.
+4. **Vídeo:** la Pocket solo ve el bus del cartucho; el vídeo del ARM debe pasar por el FPGA de la tarjeta y de ahí a un core en la Pocket.
 
 ## Estructura
 
