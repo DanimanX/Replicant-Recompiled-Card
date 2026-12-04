@@ -41,11 +41,12 @@ def net(name):
         ni = pcbnew.NETINFO_ITEM(board, name); board.Add(ni); netcache[name] = ni
     return netcache[name]
 
+SDX, SDY, SDROT = 14, 9, 180   # microSD slot opening faces the top (outer) edge
 pos = {}                                # fixed placements: ref -> (x, y, rot, side_back)
-pos["U1"] = (31, 34, 0); pos["U2"] = (31, 17, 90); pos["U8"] = (12, 30, 0); pos["J5"] = (31, 70, 0)
-pos["J4"] = (6, 56, 90); pos["J6"] = (51, 45, 0)
+pos["U1"] = (31, 34, 0); pos["U2"] = (38, 21, 90); pos["U8"] = (12, 30, 0); pos["J5"] = (31, 70, 0)
+pos["J4"] = (6, 56, 90); pos["J6"] = (SDX, SDY, SDROT)
 for i, r in enumerate(("U3", "U4", "U5", "U6", "U7")): pos[r] = (14 + 9 * i, 62, 0) if r != "U7" else (50, 63, 0)
-pos.update({"J1": (8, 4, 0), "J2": (20, 6, 0), "J3": (50, 5, 0), "SW1": (52, 14, 0)})
+pos.update({"J1": (55, 44, 90), "J2": (55, 52, 90), "J3": (55, 33, 90), "SW1": (52, 4, 0)})
 other = sorted([r for r in comps if r not in pos], key=lambda r: (r[0], int(''.join(ch for ch in r if ch.isdigit()) or 0)))
 for i, r in enumerate(other):           # passives on the back side, grid
     pos[r] = (4 + (i % 28) * 2.0, 20 + (i // 28) * 2.4, 0, True)
