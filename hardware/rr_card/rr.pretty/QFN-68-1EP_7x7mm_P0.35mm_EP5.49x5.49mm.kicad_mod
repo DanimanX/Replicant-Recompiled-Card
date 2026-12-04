@@ -469,4 +469,9 @@
 		(fill yes)
 		(layer "F.SilkS")
 	)
+	(model "${KIPRJMOD}/3dmodels/QFN-68-1EP_7x7mm_P0.35mm_EP5.49x5.49mm.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 0.3937 0.3937 0.3937))
+		(rotate (xyz 0 0 0))
+	)
 )

@@ -2881,4 +2881,9 @@
 		(fill yes)
 		(layer "F.SilkS")
 	)
+	(model "${KIPRJMOD}/3dmodels/FCCSP-565_15.5x14.4mm_P0.4-0.65mm.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 0.3937 0.3937 0.3937))
+		(rotate (xyz 0 0 0))
+	)
 )

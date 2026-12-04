@@ -1056,4 +1056,9 @@
 		(fill yes)
 		(layer "F.SilkS")
 	)
+	(model "${KIPRJMOD}/3dmodels/TFBGA-200_10x14.5mm_Layout10x20_P0.8x0.65mm.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 0.3937 0.3937 0.3937))
+		(rotate (xyz 0 0 0))
+	)
 )

@@ -13,3 +13,5 @@
 - [ ] v1.0 Rev A prototype
 
 - [x] v0.6a PCB netlist import + placement-only board (`hardware/rr_card/rr_card.kicad_pcb`, 173 footprints, 404 nets, unrouted) and spin GIF in README
+- [x] v0.6b outline from the Analog Card, 6-layer stackup + rules, GND/3V3 planes, 3D bodies for U1/U2/U8 (`tools/gen_3d.py`)
+- [ ] v0.6c routing: needs an autorouter (Freerouting, requires Java) plus manual BGA fan-out/passive placement; DRC now: ~820 violations, ~500 unconnected

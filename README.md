@@ -66,4 +66,4 @@ GPL-3.0 (see `LICENSE`). Dragon Ball and Mega Man are trademarks of their owners
 
 ![Placement-only 3D render](docs/media/pcb_placement_spin.gif)
 
-Generated with `tools/gen_pcb.py` + `kicad-cli pcb render`. **This is a component placement, not a routed board**: no traces, no HDI stackup, BGA packages have no 3D models, and the outline is a placeholder. An exploded-assembly animation will be added once the real cartridge shell dimensions and the routed PCB exist.
+Generated with `tools/gen_pcb.py` + `kicad-cli pcb render`. **This is still a placement, not a routed board.** What is now in place: the outline and tab of the Replicant Analog Card (57.5 x 76 mm, same Pocket slot), a 6-layer 1.0 mm setup with the Analog Card design rules (0.09 mm class, 0.4/0.2 mm vias, 0.3/0.1 mm microvias), GND (In1) and 3.3 V (In4) planes, and simple 3D bodies for the BGA/QFN parts. Still missing: traces and the HDI fan-out of the RK3566 (DRC currently reports ~500 unconnected nets/pads and overlaps from the provisional passive grid), and the exact cartridge-shell fit. See `docs/ROADMAP.md`.
