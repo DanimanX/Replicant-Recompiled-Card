@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Replicant Recompiled Card logo">
+  <title>Replicant Recompiled Card — RR</title>
+  <defs>
+    <linearGradient id="armor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b6fd8"/><stop offset="1" stop-color="#1b3a8a"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="72" fill="#0d1020"/>
+  <!-- cartridge outline (Analogue Pocket style, notched bottom) -->
+  <path d="M96 56h320a24 24 0 0 1 24 24v312l-28 40H100l-28-40V80a24 24 0 0 1 24-24z" fill="#161b33" stroke="#e4262c" stroke-width="8"/>
+  <!-- original X-style hunter helmet silhouette (visor + crest) -->
+  <path d="M256 96c-62 0-104 46-104 104v42c0 22 14 40 34 46l22 8h96l22-8c20-6 34-24 34-46v-42c0-58-42-104-104-104z" fill="url(#armor)" stroke="#8fb4ff" stroke-width="5"/>
+  <path d="M256 70l22 36h-44z" fill="#e4262c"/>
+  <path d="M184 196h144l-14 52h-116z" fill="#0d1020" stroke="#7df9ff" stroke-width="4"/>
+  <path d="M200 214h112" stroke="#7df9ff" stroke-width="6" stroke-linecap="round"/>
+  <!-- RR (red ribbon style) -->
+  <g fill="#e4262c" font-family="Impact,'Arial Black',sans-serif" font-weight="900">
+    <text x="256" y="372" font-size="108" text-anchor="middle" letter-spacing="-4">RR</text>
+  </g>
+  <path d="M120 392h272" stroke="#7df9ff" stroke-width="4"/>
+  <text x="256" y="424" font-family="Menlo,monospace" font-size="20" fill="#8fb4ff" text-anchor="middle" letter-spacing="3">RECOMPILED CARD</text>
+  <!-- gold fingers -->
+  <g fill="#d4af37"><rect x="140" y="448" width="12" height="20"/><rect x="164" y="448" width="12" height="20"/><rect x="188" y="448" width="12" height="20"/><rect x="212" y="448" width="12" height="20"/><rect x="236" y="448" width="12" height="20"/><rect x="260" y="448" width="12" height="20"/><rect x="284" y="448" width="12" height="20"/><rect x="308" y="448" width="12" height="20"/><rect x="332" y="448" width="12" height="20"/><rect x="356" y="448" width="12" height="20"/></g>
+</svg>

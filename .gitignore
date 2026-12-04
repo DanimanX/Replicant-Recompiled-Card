@@ -1,0 +1,11 @@
+.DS_Store
+*.bak
+*.log
+.token
+.env
+# KiCad / Quartus build noise
+*-backups/
+fp-info-cache
+db/
+incremental_db/
+output_files/
