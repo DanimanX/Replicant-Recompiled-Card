@@ -1,0 +1,31 @@
+Pocket_pin,Pocket_signal,Dir_card,RK3566_gpio,RK3566_ball,Function,Source
+6,bank1[0],out,GPIO3_A1,1U5,VOP_BT1120_D0,datasheet Rev1.0 pin table
+7,bank1[1],out,GPIO3_A2,AR10,VOP_BT1120_D1,datasheet pin table
+8,bank1[2],out,GPIO3_A3,AP10,VOP_BT1120_D2,datasheet pin table
+9,bank1[3],out,GPIO3_A4,AR9,VOP_BT1120_D3,datasheet pin table
+10,bank1[4],out,GPIO3_A5,AP9,VOP_BT1120_D4,datasheet pin table
+11,bank1[5],out,GPIO3_A7,1V3,VOP_BT1120_D5,datasheet pin table
+12,bank1[6],out,GPIO3_B0,AR7,VOP_BT1120_D6,datasheet pin table
+13,bank1[7],out,GPIO3_B1,AP7,VOP_BT1120_D7,datasheet pin table
+14,bank2[0],out,GPIO3_B2,AR6,VOP_BT1120_D8,datasheet pin table
+15,bank2[1],out,GPIO3_B3,AP6,VOP_BT1120_D9,datasheet pin table
+16,bank2[2],out,GPIO3_B4,1U3,VOP_BT1120_D10,datasheet pin table
+17,bank2[3],out,GPIO3_B5,1T4,VOP_BT1120_D11,datasheet pin table
+18,bank2[4],out,GPIO3_B6,1V2,VOP_BT1120_D12,datasheet pin table
+19,bank2[5],out,GPIO3_C1,AP4,VOP_BT1120_D13,datasheet pin table
+20,bank2[6],out,GPIO3_C2,AP3,VOP_BT1120_D14,datasheet pin table
+21,bank2[7],out,GPIO3_C3,AR2,VOP_BT1120_D15,datasheet pin table
+22,bank3[0],out,GPIO3_A6,1U4,VOP_BT1120_CLK (pixel clock),datasheet pin table
+23,bank3[1],out,GPIO4_C3,AP12,I2S3_SCLK_M1,datasheet pin table
+24,bank3[2],out,GPIO4_C4,1V6,I2S3_LRCK_M1,datasheet pin table
+25,bank3[3],out,GPIO4_C5,1U6,I2S3_SDO_M1,datasheet pin table
+26,bank3[4],out,GPIO0_D1,1U18,UART2_TX_M0 (debug/control),datasheet pin table
+27,bank3[5],out,TBD,-,spare (GPIO),-
+28,bank3[6],out,TBD,-,spare (GPIO),-
+29,bank3[7],out,TBD,-,spare (GPIO),-
+2,BUS_CLK,in,GPIO0_D0,1V19,UART2_RX_M0,datasheet pin table
+3,BUS_DIR,in,TBD,-,GPIO: Pocket ready,-
+4,VSYNC,in,TBD,-,GPIO: Pocket frame sync,-
+5,SOFT_RST_N,in,-,-,reset (RK817 PWRON/RESETB path TBD),-
+30,READY,in,-,-,do not use until core_top.v is read,-
+31,CART_VALID,out,TBD,-,GPIO: ARM booted,-

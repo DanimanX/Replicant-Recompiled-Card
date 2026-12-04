@@ -1,84 +1,81 @@
-# Replicant Recompiled Card — Hardware (borrador v0.2)
+# Replicant Recompiled Card — Hardware (draft v0.4)
 
-> Sin FPGA en la tarjeta. Estado de validación: ver [VALIDATION.md](VALIDATION.md). Valores marcados **(verificar)** deben confirmarse con datasheets (H700/H616, PMIC, documentación APF de Analogue).
-> El conector y los traductores se heredan de [Replicant Analog Card Rev C](https://github.com/DanimanX/Replicant-Analog-Card).
+> No FPGA on the card. Items marked **(verify)** are not yet confirmed against a primary document. See [VALIDATION.md](VALIDATION.md).
+> Cartridge connector and level shifters are inherited from [Replicant Analog Card Rev C](https://github.com/DanimanX/Replicant-Analog-Card).
 
-## 1. Bloques
+## 1. Block diagram
 
 ```mermaid
 flowchart LR
     subgraph POCKET["Analogue Pocket"]
-        PF["FPGA Pocket - core RR"]
+        PF["Pocket FPGA - RR core"]
     end
-    PF <--> EDGE["Edge 32 pines"] <--> LVL["SN74LVC8T245 x3 + 1T45<br/>(slot 3.3/5 V ↔ 3.3 V)"] <--> H700["Allwinner H700"]
-    H700 <--> DDR["2x K4B4G1646E-BYMA<br/>DDR3L 1 GB / 32 bit"]
-    H700 <--> PMIC["PMIC (AXP717 típico, verificar)"]
-    SD["microSD"] <--> H700
-    USBC["USB-C"] --> CHG["Cargador + power path"] --> PMIC
-    BAT["LiPo"] <--> CHG
-    EDGE -- "VCC 3.3/5 V" --> CHG
+    PF <--> EDGE["32-pin edge"] <--> LVL["SN74LVC8T245 x3 + 1T45<br/>(slot 3.3/5 V <-> 3.3 V)"] <--> SOC["Rockchip RK3566"]
+    SOC <--> DDR["2x K4B4G1646E-BYMA<br/>DDR3L 1 GB / 32-bit"]
+    SOC <--> PMIC["RK817-5 PMIC (I2C)"]
+    SD["microSD"] <--> SOC
+    USBC["USB-C"] --> PMIC
+    BAT["LiPo"] <--> PMIC
+    EDGE -- "VCC 3.3/5 V (sense/backup)" --> PMIC
 ```
 
-## 2. Mapa de pines (validado con el pinctrl del kernel)
+## 2. Pocket link — pin map (from the datasheet pin table)
 
-Mapa completo en [`hardware/h700_pinmap.csv`](../hardware/h700_pinmap.csv). Dirección fija por banco → **no se usa BUS_DIR dinámico**.
+Full table: [`hardware/rk3566_pinmap.csv`](../hardware/rk3566_pinmap.csv). Direction is fixed per bank, so dynamic BUS_DIR is not used.
 
-- **Vídeo RGB565** sobre la salida RGB888 `lcd0` del banco PD: B[4:0] = PD3–PD7, G[5:0] = PD10–PD15, R[4:0] = PD19–PD23 (bits altos de cada canal). PCLK = **PD24**, DE = **PD25**, HSYNC = **PD26**, VSYNC = **PD27**.
-- **Audio:** I2S0 maestro en **PI1 (BCLK), PI2 (LRCK), PI3 (DOUT0)**.
-- **Control:** UART0 en **PH0 (TX) / PH1 (RX)**.
-- **Sin conflicto de pinmux:** LCD (PD), I2S0 (PI) y UART0 (PH) están en bancos distintos.
-- ⚠ PD0–PD11 comparten función con el puerto **TS0** (entrada paralela). Si se usa LCD en D3–D11, TS0 queda inutilizable → la entrada Pocket→ARM va por UART (o SPI esclavo en PH5–PH9), no por TS.
+- **Video:** 16 data lines = `VOP_BT1120_D0..D15` (GPIO3_A1…C3) + `VOP_BT1120_CLK` (GPIO3_A6). BT.1120 = YCbCr 4:2:2 with embedded sync (SAV/EAV), so **no HS/VS/DE pins are needed**.
+- **Audio:** `I2S3_M1` on GPIO4_C3 (SCLK), GPIO4_C4 (LRCK), GPIO4_C5 (SDO).
+- **Control:** `UART2_M0` on GPIO0_D1 (TX) / GPIO0_D0 (RX) — the RK3566 default debug UART.
+- **No pinmux conflicts:** BT1120 uses GPIO3, I2S3_M1 uses GPIO4_C, UART2_M0 uses GPIO0_D.
+- Pins 30 (READY) and 31 (CART_VALID) stay unused for data until `core_top.v` is read (Analogue clamps pin 30 low in 5 V mode).
 
-| Pines slot | Señal | Dir. (vista tarjeta) | Función |
+| Slot pins | Signal | Card side | RK3566 function |
 |---|---|---|---|
-| 6–13 (bank1) | D0–D7 | salida | B0–B4 (PD3–7), G0–G2 (PD10–12) |
-| 14–21 (bank2) | D8–D15 | salida | G3–G5 (PD13–15), R0–R4 (PD19–23) |
-| 22–25 (bank3[0..3]) | PCLK/DE/HS/VS | salida | PD24/PD25/PD26/PD27 |
-| 26–28 (bank3[4..6]) | I2S | salida | PI1/PI2/PI3 |
-| 29 (bank3[7]) | UART TX | salida | PH0 |
-| 2 (BUS_CLK) | UART RX | **entrada** | PH1 |
-| 3, 4 | GPIO | entrada | «Pocket listo», sync de frame |
-| 5 (SOFT_RST_N) | reset | entrada | reset del H700 |
-| 30 (READY) | — | — | no usar hasta leer `core_top.v` |
-| 31 (CART_VALID) | — | salida | «ARM arrancado» |
+| 6–13 (bank1) | D0–D7 | out | BT1120 D0–D7 |
+| 14–21 (bank2) | D8–D15 | out | BT1120 D8–D15 |
+| 22 (bank3[0]) | PCLK | out | BT1120 CLK |
+| 23–25 (bank3[1..3]) | I2S | out | I2S3 SCLK/LRCK/SDO |
+| 26 (bank3[4]) | UART TX | out | UART2 TX |
+| 27–29 (bank3[5..7]) | spare | out | GPIO |
+| 2 (BUS_CLK) | UART RX | **in** | UART2 RX |
+| 3, 4 | GPIO | in | Pocket ready / frame sync |
+| 5 (SOFT_RST_N) | reset | in | PMIC reset path (TBD per power-up sequence) |
+| 31 (CART_VALID) | — | out | "ARM booted" |
 
-Los 16 bits de datos ocupan bank1+bank2 completos; bank3 queda lleno (sync + I2S + UART TX).
-Las bolas físicas del BGA siguen pendientes (el kernel da pin lógico, no bola): hace falta la tabla de paquete del H700.
+## 3. Bandwidth
+- Video is 16 bit/pixel (YCbCr 4:2:2). 640×480@60 → pixel clock ≈ 25 MHz; 480×360@60 ≈ 13 MHz; 320×240@60 ≈ 6 MHz.
+- The LVC8T245 level shifters handle these rates; the real limit is signal integrity across the connector and capture in the Pocket FPGA **(verify the cartridge bus maximum frequency)**.
+- Audio I2S 48 kHz/16-bit stereo = 1.5 Mbit/s. Realistic target: **320×240 – 640×480 @ 60 Hz**.
 
-## 3. Ancho de banda
+## 4. Memory
+- 2× **K4B4G1646E-BYMA** (DDR3L, 4 Gbit x16, 96-FBGA) = **1 GB on the RK3566's 32-bit DDR bus**; the RK3566 supports DDR3L up to 8 GB.
+- DDR3L IO supply (DDRPHY_VDDQ) = **1.35 V** (datasheet Table 3-x). BUCK3 of the RK817 has an externally set voltage and is the natural DDR rail **(verify against the Radxa/Pine64 reference schematics)**.
+- Controlled impedance, length-matched byte lanes, per Rockchip's layout guide **(verify; guide not yet obtained)**.
+- Ball names for DDR3 mode are the `DDR3_*` entries in the symbol (alternates `DDR4_*`/`LPDDR4_*` shown as pin alternates).
 
-- RGB565 = 16 bits/píxel. 640×480@60 → PCLK ≈ 25 MHz; 480×360@60 ≈ 13 MHz; 320×240@60 ≈ 6 MHz.
-- LVC8T245 admite estas frecuencias sin problema; el límite real es la integridad de señal por el conector y la captura en el FPGA de la Pocket **(verificar frecuencia máxima del bus del cartucho)**.
-- Audio I2S 48 kHz 16 bit estéreo = 1.5 Mbit/s, trivial.
-- Objetivo realista: **320×240 – 640×480 @ 60 Hz**; resoluciones mayores requieren comprimir o bajar color.
-
-## 4. Memoria
-
-- 2× **K4B4G1646E-BYMA** (DDR3L-1600, 4 Gbit x16) = **1 GB, 32 bits**.
-- CA/CK/CKE compartidos; DQ[15:0] a un chip y DQ[31:16] al otro; fly-by corto o T según guía del H700 **(verificar)**.
-- 40 Ω single-ended / ~85 Ω diferencial, igualar longitudes por byte lane. Rail 1.35 V.
-
-## 5. Potencia (ESTIMACIÓN, sin FPGA propia)
-
-| Bloque | Típ. | Pico |
+## 5. Power (ESTIMATE)
+| Block | Typ. | Peak |
 |---|---:|---:|
-| H700 (juego) | 1.5 W | 3 W |
+| RK3566 (gaming load) | 1.5–2 W | 3.5 W |
 | 2× DDR3L | 0.4 W | 0.8 W |
-| Traductores, microSD, PMIC | 0.2 W | 0.4 W |
-| **Total** | **~2.1 W** | **~4.2 W** |
+| Level shifters, microSD, PMIC | 0.2 W | 0.4 W |
+| **Total** | **~2.3 W** | **~4.7 W** |
 
-- Una LiPo de 500 mAh (~1.85 Wh) daría ~50 min; objetivo **≥ 1000–1500 mAh** según el hueco de la carcasa.
-- El slot de la Pocket **no está garantizado** para ~1 A sostenido **(verificar)** → alimentar desde batería/USB-C y usar el VCC del slot solo para detectar tensión y cargar.
-- Térmica: ~2 W en 57.5 × 76 mm → spreader de aluminio sobre el H700 + throttling en el kernel.
+- A 500 mAh LiPo (~1.85 Wh) gives roughly 45 min; target **≥ 1000–1500 mAh** depending on the shell volume.
+- The slot is **not guaranteed** to supply ~1 A **(verify)** → power from battery/USB-C; use slot VCC only for sensing/backup.
+- Thermal: aluminium spreader over the SoC + kernel throttling.
 
-## 6. Raíles
-VSYS (cargador+power path) → PMIC: VDD-CPU 0.9–1.1 V, VDD-SYS 0.9 V, VCC-DRAM 1.35 V, VCC-IO 3.3 V/1.8 V **(verificar)**.
-Traductores: lado A = VCC del slot (3.3/5 V), lado B = 3.3 V.
+## 6. PMIC — RK817-5 (QFN-68 7×7, 0.35 mm)
+3.5 A switch-mode charger with power path, fuel gauge, RTC, codec; 4 synchronous BUCKs (2.5/2.5/1.5/1.5 A), 1 BOOST, 9 LDOs
+(datasheet Rev 1.01). Rail assignment to the RK3566 domains (VDD_CPU, VDD_GPU, VDD_NPU, VDD_LOGIC, VCCIO, DDRPHY_VDDQ…) follows the
+public Radxa Zero 3W / CM3 and PineNote schematics, which use the RK3566 + RK817 pair **(to be copied and checked during schematic capture)**.
 
-## 7. Huella
-H700 TFBGA (~0.65 mm, verificar) + 2 DDR3L FBGA-96 en 57.5 × 76 mm: HDI probable, 6–8 capas. Sin Cyclone V el espacio es
-mucho más holgado que en la versión híbrida anterior.
+## 7. Footprint / layout risk
+- **RK3566 FCCSP-565, body 15.5 × 14.4 mm**: **222 outer-ring balls at 0.4 mm pitch + 343 inner balls at 0.65 mm pitch**, ball Ø0.25 mm. The footprint in `hardware/rr_card/rr.pretty` is generated from the datasheet drawing (inner array centred in the outer 38×35 grid).
+- Needs **HDI** (laser micro-vias / via-in-pad, ≤ 75 µm lines) and likely 8 layers. Check the fab's HDI rules before committing.
+- K4B4G1646E: 96-FBGA 7.5 × 13.3 mm, 0.8 mm pitch — straightforward.
+- RK817: QFN-68 0.35 mm pitch — fine-pitch but standard.
 
-## 8. Bring-up
-1. Raíles sin carga. 2. UART en modo FEL/BROM del H700. 3. U-Boot desde microSD. 4. memtester 1 GB.
-5. Patrón de test LCD RGB → captura en el core RR. 6. Audio I2S. 7. Juego recompilado de prueba en la Pocket.
+## 8. Bring-up checklist
+1. Rails unloaded (RK817 sequencing). 2. RK3566 maskrom/UART2 console. 3. U-Boot from microSD. 4. DDR3L init + memtester over the full 1 GB.
+5. BT.1120 test pattern → Pocket core capture. 6. I2S audio. 7. Recompiled test game on the Pocket.

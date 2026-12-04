@@ -1,13 +1,12 @@
 Ref,Part,Value/Package,Qty,Note
-U1,Allwinner H700,TFBGA (verificar),1,SoC ARM
+U1,Rockchip RK3566,FCCSP-565 15.5x14.4 mm,1,SoC (quad Cortex-A55)
 U2-U3,K4B4G1646E-BYMA,DDR3L 4Gb x16 FBGA-96,2,1 GB total
-U4,PMIC (AXP717 verificar),QFN,1,Raíles del H700
-U5-U7,SN74LVC8T245,TSSOP-24,3,Bus del cartucho (bank1-3)
+U4,Rockchip RK817-5,QFN-68 7x7 mm,1,PMIC: charger + fuel gauge + codec
+U5-U7,SN74LVC8T245,TSSOP-24,3,Cartridge bus (bank1-3)
 U8,SN74LVC1T45,SOT-23-6,1-2,CART_VALID / UART RX
-U9,BQ24075,QFN,1,Cargador + power path
-J1,microSD,push-push,1,Boot ARM + ROMs
+Y1,Crystal 24 MHz,SMD 3.2x2.5,1,RK3566 XIN24M (verify load capacitance)
+Y2,Crystal 32.768 kHz,SMD,1,RK817 RTC/clock
+J1,microSD,push-push,1,ARM boot + ROMs
 J2,USB-C,power only,1,
-J3,LiPo,JST-SH,1,>=1000 mAh objetivo
-J4,Pocket edge 32P,1.5 mm ENIG,1,Footprint de Analog Card
-Y1,Crystal 24 MHz,SMD 3.2x2.5,1,X24M del H700 (verificar carga CL)
-Y2,Crystal 32.768 kHz,SMD,1,X32K del H700 / RTC
+J3,LiPo,JST-SH,1,>=1000 mAh target
+J4,Pocket edge 32P,1.5 mm ENIG,1,Footprint from Replicant Analog Card

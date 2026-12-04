@@ -1,23 +1,23 @@
-# Arquitectura (v0.2)
+# Architecture (v0.4)
 
-La tarjeta es un **coprocesador ARM pasivo respecto al bus**: el **core RR** que corre en el FPGA de la Pocket es el
-maestro del sistema y la tarjeta solo expone el H700 por los pines del cartucho.
+The card is a **passive-bus ARM co-processor**: the **RR core** running in the Pocket's own FPGA is the system master, and
+the card only exposes the RK3566 through the 32 cartridge pins.
 
-## Flujo de datos
-| Dirección | Contenido | Interfaz H700 |
+## Data flow
+| Direction | Content | RK3566 interface |
 |---|---|---|
-| Cartucho → Pocket | Vídeo RGB565 + PCLK/HS/VS | LCD RGB paralelo del H700 |
-| Cartucho → Pocket | Audio 48 kHz 16 bit | I2S (maestro) |
-| Cartucho ↔ Pocket | Control: input, estado, comandos | UART |
-| Pocket → Cartucho | Reset, input crudo | GPIO / UART RX |
+| Card → Pocket | Video: 16-bit YCbCr 4:2:2 + pixel clock (embedded SAV/EAV sync) | VOP BT.1120 output pins |
+| Card → Pocket | Audio 48 kHz 16-bit | I2S3 (master) |
+| Card ↔ Pocket | Control: input, status, commands | UART2 |
+| Pocket → Card | Reset, handshake | GPIO |
 
-El Pocket captura el vídeo del cartucho en el FPGA, lo escala y lo manda a la pantalla (el core RR hace el escalado/CRT
-como cualquier core de Pocket). El ARM no necesita driver de pantalla: solo configura su LCD controller como salida RGB.
+The Pocket's FPGA captures the BT.1120 stream, converts YCbCr→RGB, scales it and drives the screen like any Pocket core.
+The ARM never drives a panel: it only configures its VOP as a BT.1120 output.
 
-## Por qué no SPI/SDIO/USB
-- SPI (maestro o esclavo en el H700) es demasiado lento para vídeo; SDIO y USB device requieren PHY/host en el FPGA de la Pocket. SPI esclavo queda como opción de control (ver VALIDATION.md).
-- LCD RGB + I2S + UART son interfaces **unidireccionales sencillas** que el FPGA de la Pocket captura con lógica trivial.
+## Why not SPI / SDIO / USB for video
+SPI is too slow for video, and SDIO/USB-device would need a host/PHY implemented in the Pocket's FPGA. BT.1120 + I2S + UART
+are simple unidirectional interfaces that the FPGA can capture with trivial logic.
 
 ## Software
-- **ARM:** Linux mínimo (U-Boot + kernel mainline/BSP H700) → launcher → juegos recompilados (GLES sobre Mali, salida por LCD RGB).
-- **Pocket:** core APF `pocket-core/` (captura RGB565, I2S RX, UART, menú de la Pocket).
+- **ARM:** U-Boot + mainline/vendor Linux (RK3566 is mainline-supported) → launcher → recompiled games (GLES/Vulkan on Mali-G52), output via BT.1120.
+- **Pocket:** `pocket-core/` — BT.1120 capture, I2S RX, UART, scaler, openFPGA menu integration.
