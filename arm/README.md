@@ -7,3 +7,6 @@ Plan for the software on the card (nothing here is built or booted yet):
 4. **Protocol (draft):** UART 1 Mbaud 8N1; frame = `0xA5, cmd, len, payload, crc8`; commands: HELLO, INPUT(state), LOAD(game id), STATUS.
 
 Open items: BT.1120 output mode in the kernel (VOP2 driver support for the parallel port), DDR blob/timings for the Zetta LPDDR4X, RK817 regulator tables for the draft power tree.
+
+## Launcher protocol code (host-tested)
+`launcher/rrproto.{h,c}` implements the draft UART frame (`0xA5, cmd, len, payload, crc8`, CRC-8 poly 0x07) with an encoder and a byte-wise parser; `launcher/test_rrproto.c` checks round-trip, CRC-error detection and resync on garbage. Build/run on any host: `cc -o t launcher/test_rrproto.c launcher/rrproto.c && ./t` (passes). The launcher itself (UART port open at 1 Mbaud, game start, input routing) and the matching `uart.v` command decoder on the Pocket side are not written yet.
