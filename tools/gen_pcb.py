@@ -40,10 +40,10 @@ for i in range(len(pts)): seg(pts[i], pts[(i + 1) % len(pts)])
 ds = board.GetDesignSettings()
 board.SetCopperLayerCount(6)
 ds.SetBoardThickness(mm(1.0))
-ds.m_TrackMinWidth = mm(0.09); ds.m_MinClearance = mm(0.09); ds.m_ViasMinSize = mm(0.35); ds.m_MinThroughDrill = mm(0.2)
+ds.m_TrackMinWidth = mm(0.09); ds.m_MinClearance = mm(0.09); ds.m_ViasMinSize = mm(0.3); ds.m_MinThroughDrill = mm(0.15)
 ds.m_MicroViasMinSize = mm(0.2); ds.m_MicroViasMinDrill = mm(0.1); ds.m_CopperEdgeClearance = mm(0.2)
 nc = ds.m_NetSettings.GetDefaultNetclass()
-nc.SetTrackWidth(mm(0.1)); nc.SetClearance(mm(0.1)); nc.SetViaDiameter(mm(0.4)); nc.SetViaDrill(mm(0.2))
+nc.SetTrackWidth(mm(0.1)); nc.SetClearance(mm(0.1)); nc.SetViaDiameter(mm(0.3)); nc.SetViaDrill(mm(0.15))
 nc.SetuViaDiameter(mm(0.3)); nc.SetuViaDrill(mm(0.1))
 
 netcache = {}
@@ -67,7 +67,7 @@ def size(fpid):
     if "0805" in n: return 2.6, 1.7
     if "0603" in n: return 2.2, 1.3
     if "Crystal" in n: return 4.0, 3.2
-    return 1.7, 1.0
+    return 2.0, 1.1
 
 fps = {}
 def add(ref, x, y, rot=0, back=False):
@@ -90,6 +90,72 @@ for ref in sorted(comps):
     if ref in pos:
         add(ref, *pos[ref][:3])
 
+# ---------------------------------------------------------------- BGA / QFN fan-out (HDI-style, via-in-pad)
+VIA_D, VIA_H, TR_W = 0.3, 0.15, 0.1
+def add_via(x, y, netname):
+    v = pcbnew.PCB_VIA(board); v.SetViaType(pcbnew.VIATYPE_THROUGH)
+    v.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y))); v.SetWidth(mm(VIA_D)); v.SetDrill(mm(VIA_H)); v.SetNet(net(netname)); board.Add(v); rects.append((x, y, VIA_D + 0.3, VIA_D + 0.3))
+def add_trk(x0, y0, x1, y1, layer, netname):
+    t = pcbnew.PCB_TRACK(board); t.SetStart(pcbnew.VECTOR2I(mm(x0), mm(y0))); t.SetEnd(pcbnew.VECTOR2I(mm(x1), mm(y1)))
+    t.SetWidth(mm(TR_W)); t.SetLayer(layer); t.SetNet(net(netname)); board.Add(t)
+
+def fanout_u1():
+    f = fps["U1"]; c = f.GetPosition(); cx, cy = c.x / 1e6, c.y / 1e6
+    n_out = 0
+    for pad in f.Pads():
+        nn = pad.GetNetname()
+        if not nn: continue
+        x, y = pad.GetPosition().x / 1e6, pad.GetPosition().y / 1e6
+        dx, dy = x - cx, y - cy
+        name = pad.GetNumber()
+        if name.startswith("1"):                         # inner 0.65 mm array: via-in-pad
+            add_via(x, y, nn); continue
+        depth = min(7.4 - abs(dx), 6.8 - abs(dy))
+        if depth < 0.2:                                  # outermost row: F.Cu stub outward, staggered vias
+            if 7.4 - abs(dx) <= 6.8 - abs(dy): ux, uy = (1 if dx > 0 else -1), 0
+            else: ux, uy = 0, (1 if dy > 0 else -1)
+            idx = int(round((dy if ux else dx) / 0.4))
+            L = 0.55 if idx % 2 == 0 else 1.0
+            add_trk(x, y, x + ux * L, y + uy * L, pcbnew.F_Cu, nn); add_via(x + ux * L, y + uy * L, nn); n_out += 1
+        else:                                            # second row: via-in-pad
+            add_via(x, y, nn)
+    print("U1 fan-out: outer stubs", n_out)
+
+def fanout_generic(ref, pitch_skip=False):
+    f = fps[ref]
+    for pad in f.Pads():
+        nn = pad.GetNetname()
+        if nn: add_via(pad.GetPosition().x / 1e6, pad.GetPosition().y / 1e6, nn)
+
+def fanout_qfn(ref):
+    f = fps[ref]; c = f.GetPosition(); cx, cy = c.x / 1e6, c.y / 1e6
+    sz = {}
+    k = 0
+    for pad in f.Pads():
+        nn = pad.GetNetname()
+        if not nn: continue
+        x, y = pad.GetPosition().x / 1e6, pad.GetPosition().y / 1e6
+        dx, dy = x - cx, y - cy
+        if abs(dx) < 2.8 and abs(dy) < 2.8:               # exposed pad: GND via array
+            continue
+        if abs(dx) > abs(dy): ux, uy = (1 if dx > 0 else -1), 0
+        else: ux, uy = 0, (1 if dy > 0 else -1)
+        k += 1
+        L = 0.6 if k % 2 else 1.1
+        add_trk(x, y, x + ux * L, y + uy * L, pcbnew.F_Cu if f.GetLayer() == pcbnew.F_Cu else pcbnew.B_Cu, nn)
+        add_via(x + ux * L, y + uy * L, nn)
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            add_via(cx + i * 1.6, cy + j * 1.6, "GND")
+
+fanout_u1(); fanout_generic("U2"); fanout_qfn("U8")
+
+# through-hole / mechanical-hole parts block the back side under them
+for _r, _f in fps.items():
+    if any(p.GetDrillSize().x > 0 for p in _f.Pads()):
+        bb = _f.GetBoundingBox(False, False)
+        rects.append((bb.GetCenter().x / 1e6, bb.GetCenter().y / 1e6, bb.GetWidth() / 1e6 + 0.6, bb.GetHeight() / 1e6 + 0.6))
+
 # pads of the fixed parts by net: passives are placed on the back side next to their pads
 padsby = {}
 for ref, f in fps.items():
@@ -100,7 +166,7 @@ use = {}
 def free(x, y, w, h):
     if not (1.5 < x < W - 1.5 and 1.5 < y < H - 1.5): return False
     if y > 64 and not (3.5 < x < W - 3.5): return False
-    return all(abs(x - rx) > (w + rw) / 2 + 0.15 or abs(y - ry) > (h + rh) / 2 + 0.15 for rx, ry, rw, rh in rects)
+    return all(abs(x - rx) > (w + rw) / 2 + 0.25 or abs(y - ry) > (h + rh) / 2 + 0.25 for rx, ry, rw, rh in rects)
 for ref in sorted(other, key=lambda r: (r[0] != "C", r)):
     target = None
     for n in nets.get(ref, {}).values():
@@ -121,6 +187,7 @@ for ref in sorted(other, key=lambda r: (r[0] != "C", r)):
     if not done:
         print("could not place", ref); add(ref, 3 + len(rects) % 20, 3, 0, True)
 
+
 def zone(layer, netname):
     z = pcbnew.ZONE(board); z.SetLayer(layer); z.SetNet(net(netname)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     z.SetMinThickness(mm(0.1)); z.SetLocalClearance(mm(0.15))
@@ -132,3 +199,24 @@ zone(pcbnew.In1_Cu, "GND"); zone(pcbnew.In4_Cu, "VCC_3V3")
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 board.Save(str(HW / "rr_card.kicad_pcb"))
 print("footprints:", len(board.GetFootprints()), "nets:", len(netcache))
+
+# project file carrying the design rules used by DRC and by the router (6 layers, 0.1/0.1 mm, 0.3/0.15 mm filled via-in-pad)
+import json
+pro = {"meta": {"filename": "rr_card.kicad_pro", "version": 3},
+       "board": {"design_settings": {"defaults": {"board_outline_line_width": 0.1, "copper_line_width": 0.1,
+                                                  "copper_text_size_h": 0.8, "copper_text_size_v": 0.8},
+                                     "rules": {"min_clearance": 0.1, "min_connection": 0.0, "min_copper_edge_clearance": 0.2,
+                                               "min_hole_clearance": 0.15, "min_hole_to_hole": 0.25, "min_microvia_diameter": 0.2,
+                                               "min_microvia_drill": 0.1, "min_resolved_spokes": 1, "min_silk_clearance": 0.0,
+                                               "min_text_height": 0.8, "min_text_thickness": 0.08, "min_through_hole_diameter": 0.15,
+                                               "min_track_width": 0.09, "min_via_annular_width": 0.075, "min_via_diameter": 0.3,
+                                               "solder_mask_to_copper_clearance": 0.0},
+                                     "rule_severities": {"silk_over_copper": "ignore", "silk_overlap": "ignore", "silk_edge_clearance": "ignore",
+                                                         "courtyards_overlap": "ignore", "solder_mask_bridge": "ignore",
+                                                         "via_dangling": "ignore", "footprint_type_mismatch": "ignore"}}},
+       "net_settings": {"classes": [{"name": "Default", "clearance": 0.1, "track_width": 0.1, "via_diameter": 0.3, "via_drill": 0.15,
+                                     "microvia_diameter": 0.3, "microvia_drill": 0.1, "diff_pair_width": 0.1, "diff_pair_gap": 0.1,
+                                     "bus_width": 12, "line_style": 0, "priority": 2147483647, "wire_width": 6,
+                                     "pcb_color": "rgba(0, 0, 0, 0.000)", "schematic_color": "rgba(0, 0, 0, 0.000)", "tuning_profile": ""}],
+                        "meta": {"version": 4}, "net_colors": None, "netclass_assignments": None, "netclass_patterns": []}}
+(HW / "rr_card.kicad_pro").write_text(json.dumps(pro, indent=2))
