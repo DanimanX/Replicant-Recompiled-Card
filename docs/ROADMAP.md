@@ -14,4 +14,4 @@
 
 - [x] v0.6a PCB netlist import + placement-only board (`hardware/rr_card/rr_card.kicad_pcb`, 173 footprints, 404 nets, unrouted) and spin GIF in README
 - [x] v0.6b outline from the Analog Card, 6-layer stackup + rules, GND/3V3 planes, 3D bodies for U1/U2/U8 (`tools/gen_3d.py`)
-- [ ] v0.6c routing: needs an autorouter (Freerouting, requires Java) plus manual BGA fan-out/passive placement; DRC now: ~820 violations, ~500 unconnected
+- [ ] v0.6c routing. Passives are now placed next to their pins (shorts removed, DRC ~670 violations / ~500 unconnected). Freerouting 2.6.0 attempt (6 layers, 0.4/0.2 mm through vias, 4 passes, ~55 min): fan-out escaped 61% of SMD pins and 274 of 913 connections stayed unrouted; the optimizer never finished, so the result was discarded. Conclusion: the RK3566 0.4 mm ring needs a manual HDI fan-out (microvias / via-in-pad, finer stackup) before any autorouter pass
