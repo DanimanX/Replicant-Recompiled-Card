@@ -26,6 +26,7 @@ The earlier Allwinner H700 candidate was dropped (no public ball table); see git
 - Layout is **HDI**: the 0.4 mm outer ring is the main manufacturing risk.
 
 ## Still needed
+- (partly resolved) `core_top.v`: cart port names/widths, per-bank `_dir`, pin 30/31 behaviour read from the openFPGA template; see `pocket-core/README.md`. Still open: licence of the template, the 5 V-mode pin 30 clamp, bit order per bank.
 0. **Zetta full data sheet / ball table** to confirm the ball map used for the LPDDR4X footprint and symbol.
 1. RK3566 **TRM Part 1** (VOP output modes) and Rockchip's **hardware design guide / DDR layout guide**.
 2. `core_top.v` from the openFPGA template (cart pins, timing).

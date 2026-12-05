@@ -21,13 +21,12 @@ module i2s_rx #(parameter BITS = 16) (
             if (lr != lr_d) begin                       // word boundary: previous word is complete
                 if (lr_d == 1'b0) begin left  <= sh; valid_l <= 1'b1; end
                 else              begin right <= sh; valid_r <= 1'b1; end
-                cnt <= 0; sh <= 0;
-            end else if (cnt < 6'd1 + BITS) begin
-                // first SCLK after the edge is the I2S delay slot -> skip it
-                if (cnt != 0) sh <= {sh[BITS-2:0], dc[1]};
+                cnt <= 1; sh <= 0;                       // this SCLK edge is the I2S delay slot; the MSB follows
+            end else if (cnt <= BITS) begin
+                sh <= {sh[BITS-2:0], dc[1]};
                 cnt <= cnt + 1'b1;
             end
         end
     end
-    initial begin lr_d = 0; cnt = 0; sh = 0; left = 0; right = 0; end
+    initial begin lr_d = 0; cnt = 63; sh = 0; left = 0; right = 0; end
 endmodule
