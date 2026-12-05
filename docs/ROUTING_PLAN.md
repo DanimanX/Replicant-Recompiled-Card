@@ -1,0 +1,26 @@
+# Routing plan and remaining work (board v0.6c)
+
+> **Do not re-run `tools/gen_pcb.py` on the current board**: it regenerates placement and discards the imported routing. Edit `rr_card.kicad_pcb` in KiCad from here on (or re-run the whole pipeline: gen_pcb -> Freerouting -> `import_ses.py` -> `set_stackup.py`).
+
+## Stack-up (supplied by the project owner; not independently verified against JLCPCB)
+6 layers, 1.0 mm, ENIG, JLC06101H-3313: F.Cu 35 um / prepreg 0.0994 mm (er 4.1) / In1 GND / core 0.27 mm (er 4.6) / In2 / prepreg 0.11 mm / In3 / core 0.27 mm / In4 / prepreg 0.0994 mm / B.Cu.
+Written into the board by `tools/set_stackup.py` (the core/centre prepreg thicknesses are my split to reach 1.0 mm; confirm with the fabricator's calculator).
+POFV via-in-pad (0.15 mm drill / 0.25-0.30 mm pad) and 0.09/0.09 mm track/space are stated as standard in 6 layers; confirm at order time.
+
+## LPDDR4X net classes (in `rr_card.kicad_pro`)
+| Class | Nets | Width | Gap | Note |
+|---|---|---|---|---|
+| DDR_SE | DQ, DM, CA, CKE, CS, ODT | 0.21 mm | - | 40 ohm microstrip on F.Cu/B.Cu over GND (H = 0.0994 mm, er = 4.1) |
+| DDR_DIFF | CLK, DQS0, DQS1 (P/N) | 0.16 mm | 0.14 mm | 80 ohm differential, same assumption |
+
+Length-matching targets (owner-supplied, Rockchip-style): within a byte (DQ0-7 + DM vs its DQS) +/-0.5 mm; DQS and CK pairs intra-pair +/-0.10 mm; CA/CKE/CS/ODT vs CK +/-1.25 mm; byte 0 vs byte 1 +/-2.5 mm; keep >= 2-3x track width between groups and >= 0.25 mm around DQS/CK pairs.
+
+## Open problems found while checking feasibility
+1. **Width vs via grid.** U2 uses via-in-pad on a 0.65 mm pitch: the gap between 0.3 mm vias is 0.35 mm, a 0.21 mm trace needs 0.41 mm with 0.1 mm clearance, so DDR traces cannot pass between U2 vias. Only the outer rows can fan out on the surface; the rest must leave on inner layers, where the 40 ohm width over a 0.27 mm core is ~0.28-0.32 mm (even wider). Options: (a) the thinner-prepreg JLC variant (1080) so inner traces can be ~0.12 mm; (b) dog-bone fan-out on U2 instead of via-in-pad; (c) accept a different impedance target. **Decision needed.**
+2. **Plane layout.** The board currently has GND on In1 and 3.3 V on In4. The owner's plan puts GND on In1 and In4 and signals/power on In2/In3, so every signal layer has a continuous GND reference. Changing it means redoing the pour assignments and a new Freerouting round (~1-2 h).
+3. 43 of the 67 DDR balls on U1 are on the outer rows (stub fan-out), 24 are inner via-in-pad balls; U2 DDR pads span x 30-43 mm, y 17-25 mm, ~8-15 mm from U1.
+
+## Remaining
+- LPDDR4X routing by hand with Tune Length / Tune Skew (~68 unconnected items).
+- ~45 single links (inner-array SD/BT/power balls): move the SD pull-ups next to U1, hand-route or pour the rest.
+- Fix 8 passive clearances + 1 short (passives without a free slot), thermal via array, final DRC = 0, exploded-assembly GIF.
