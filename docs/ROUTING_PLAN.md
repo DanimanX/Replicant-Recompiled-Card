@@ -28,3 +28,10 @@ Length-matching targets (owner-supplied, Rockchip-style): within a byte (DQ0-7 +
 - LPDDR4X routing by hand with Tune Length / Tune Skew (~68 unconnected items).
 - ~45 single links (inner-array SD/BT/power balls): move the SD pull-ups next to U1, hand-route or pour the rest.
 - Fix 8 passive clearances + 1 short (passives without a free slot), thermal via array, final DRC = 0, exploded-assembly GIF.
+
+## Hand-off: finish in KiCad (decision: no custom router; interactive Push & Shove)
+Open `hardware/rr_card/rr_card.kicad_pro` -> PCB. Order of work:
+1. **8 clearance overlaps + 1 short** (DRC panel, click each). Move the passives with `D` (drag keeps tracks attached) or switch them to 0201. Target: both counts 0.
+2. **~45 loose links** (SD pull-ups next to U1; BT_D, I2S/UART, PMIC; VDD_CPU / VDD_LOGIC with local pours on In3/B.Cu). Target: unrouted = only the ~68 LPDDR4X items.
+3. **LPDDR4X**: differential pairs first (CLK, DQS0, DQS1; key 6) with the 0.10-0.12 mm neck-down out of the U1/U2 via fields, then DQ/DM, then CA/CKE/CS/ODT. Prefer F.Cu and In2 (GND reference In1); use In3 only if it does not fit. Tune Length / Tune Skew (7 / 8-9): +/-0.5 mm per byte, +/-0.10 mm per pair, +/-1.25 mm CA vs CK, +/-2.5 mm byte 0 vs byte 1. Add 4-6 x 100 nF 3.3 V/GND in the U1-U2 gap.
+4. Final DRC = 0 errors / 0 unconnected, then thermal via array under U1, then render the exploded-assembly GIF (v0.9).
