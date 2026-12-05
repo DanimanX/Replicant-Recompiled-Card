@@ -15,7 +15,11 @@ POFV via-in-pad (0.15 mm drill / 0.25-0.30 mm pad) and 0.09/0.09 mm track/space 
 
 Length-matching targets (owner-supplied, Rockchip-style): within a byte (DQ0-7 + DM vs its DQS) +/-0.5 mm; DQS and CK pairs intra-pair +/-0.10 mm; CA/CKE/CS/ODT vs CK +/-1.25 mm; byte 0 vs byte 1 +/-2.5 mm; keep >= 2-3x track width between groups and >= 0.25 mm around DQS/CK pairs.
 
-## Open problems found while checking feasibility
+## Decisions taken (project owner)
+- **Stack-up variant JLC06101H-1080** (outer prepreg 0.0764 mm): DDR_SE 0.14 mm, DDR_DIFF 0.12 mm / 0.13 mm gap, with a 0.10-0.12 mm neck-down for the first 1.0-1.5 mm out of the U1/U2 via fields. (Core thicknesses re-split to 0.28 mm.) Verify with the KiCad transmission-line calculator and the fabricator's tool.
+- **Planes unchanged** (In1 GND, In4 3.3 V; no new Freerouting round). Plan: F.Cu and In2 reference GND (In1); In3 and B.Cu reference In4 (3.3 V) with 4-6 x 100 nF between 3.3 V and GND around the U1-U2 gap. **Risk, my note:** a 3.3 V plane is a weak return path for LPDDR4X signals (0.6 V I/O, ~3732 Mb/s); a GND reference on every signal layer is the usual practice. Re-evaluate if the memory test fails.
+
+## Open problems found while checking feasibility (superseded by the decisions above where noted)
 1. **Width vs via grid.** U2 uses via-in-pad on a 0.65 mm pitch: the gap between 0.3 mm vias is 0.35 mm, a 0.21 mm trace needs 0.41 mm with 0.1 mm clearance, so DDR traces cannot pass between U2 vias. Only the outer rows can fan out on the surface; the rest must leave on inner layers, where the 40 ohm width over a 0.27 mm core is ~0.28-0.32 mm (even wider). Options: (a) the thinner-prepreg JLC variant (1080) so inner traces can be ~0.12 mm; (b) dog-bone fan-out on U2 instead of via-in-pad; (c) accept a different impedance target. **Decision needed.**
 2. **Plane layout.** The board currently has GND on In1 and 3.3 V on In4. The owner's plan puts GND on In1 and In4 and signals/power on In2/In3, so every signal layer has a continuous GND reference. Changing it means redoing the pour assignments and a new Freerouting round (~1-2 h).
 3. 43 of the 67 DDR balls on U1 are on the outer rows (stub fan-out), 24 are inner via-in-pad balls; U2 DDR pads span x 30-43 mm, y 17-25 mm, ~8-15 mm from U1.
