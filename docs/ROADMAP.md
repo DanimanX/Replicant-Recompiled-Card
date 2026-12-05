@@ -7,8 +7,8 @@
 - [x] v0.4b **Memory changed to LPDDR4X**; final choice **Zetta ZD512M32Z42MD1DNQ-053BT (2 GB, ≈$8.46)**: symbol, footprint and RK3566↔DRAM signal map generated
 - [x] v0.5 (done: 5 sheets, ERC 4 benign warnings, 404 nets) - Schematic (KiCad): RK817 rails, LPDDR4X, RK3566, Pocket connector + level shifters, microSD, USB-C, battery
 - [ ] v0.6 Layout (HDI) + DRC; adapt the generator from Replicant Analog Card
-- [ ] v0.7 `pocket-core/`: BT.1120 capture, I2S RX, UART, scaler
-- [ ] v0.8 `arm/`: minimal Linux image + recompiled-game launcher
+- [~] v0.7 `pocket-core/`: BT.1120 capture, YCbCr->RGB, I2S RX, UART written + testbench (not simulated yet); scaler and openFPGA integration pending
+- [~] v0.8 `arm/`: boot/kernel plan, device-tree overlay sketch and UART protocol draft; no image built yet
 - [ ] v0.9 **README media: animated 3D PCB render and exploded-assembly GIFs, like the Replicant Analog Card repo** (kicad-cli 3D renders + ffmpeg)
 - [ ] v1.0 Rev A prototype
 

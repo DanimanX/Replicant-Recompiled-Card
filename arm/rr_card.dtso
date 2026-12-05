@@ -1,0 +1,29 @@
+/* Device-tree overlay sketch for the Replicant Recompiled Card (RK3566).
+ * Pins from hardware/rk3566_pinmap.csv.  NOT built or booted yet; node names/pinctrl groups must be matched to the
+ * mainline rk356x dtsi (BT1120 VOP output and the I2S3_M1 / UART2_M0 pinctrl groups) when a kernel tree is available. */
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "rockchip,rk3566";
+
+	fragment@0 {
+		target-path = "/soc";
+		__overlay__ {
+			/* Video: VOP2 BT.1120 output, 16 data lines GPIO3_A1..C3 + clock GPIO3_A6 (cart pins 6-22) */
+			/* TODO: vop2 bt1120 port + pinctrl "vop-bt1120" once confirmed in the TRM / vendor kernel */
+		};
+	};
+	fragment@1 {
+		target = <&i2s3_2ch>;           /* audio to the Pocket: GPIO4_C3 SCLK, C4 LRCK, C5 SDO (I2S3_M1) */
+		__overlay__ { status = "okay"; };
+	};
+	fragment@2 {
+		target = <&uart2>;              /* control link: GPIO0_D1 TX, GPIO0_D0 RX (UART2_M0) */
+		__overlay__ { status = "okay"; };
+	};
+	fragment@3 {
+		target = <&sdmmc0>;             /* microSD */
+		__overlay__ { status = "okay"; };
+	};
+};
