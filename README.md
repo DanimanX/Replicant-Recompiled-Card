@@ -62,8 +62,8 @@ arm/           (pending) minimal Linux image + recompiled-game launcher
 
 GPL-3.0 (see `LICENSE`). Dragon Ball and Mega Man are trademarks of their owners; the logo is an original tribute and is not affiliated.
 
-## Board preview (placement only)
+## Board preview (partially routed)
 
-![Placement-only 3D render](docs/media/pcb_placement_spin.gif)
+![3D render of the partially routed board](docs/media/pcb_spin.gif)
 
-Generated with `tools/gen_pcb.py` + `kicad-cli pcb render`. **This is still a placement, not a routed board.** What is now in place: the outline and tab of the Replicant Analog Card (57.5 x 76 mm, same Pocket slot), a 6-layer 1.0 mm setup with the Analog Card design rules (0.09 mm class, 0.4/0.2 mm vias, 0.3/0.1 mm microvias), GND (In1) and 3.3 V (In4) planes, and simple 3D bodies for the BGA/QFN parts. Still missing: traces and the HDI fan-out of the RK3566 (DRC: ~670 violations, ~500 unconnected; passives are now placed on the back side next to their pins), and the exact cartridge-shell fit. See `docs/ROADMAP.md`.
+Generated with `tools/gen_pcb.py` (placement + via-in-pad fan-out), Freerouting 2.6.0 and `tools/import_ses.py`, rendered with `kicad-cli pcb render`. **The board is not finished.** 6 layers / 1.0 mm, 0.1/0.1 mm traces, 0.3/0.15 mm filled via-in-pad, GND (In1) and 3.3 V (In4) planes, 3D bodies for the BGA/QFN parts. Left to do by hand in KiCad: all LPDDR4X nets (length-matched, controlled impedance; ~68 unconnected items) and ~45 other single links (inner-array SD/BT/power balls). DRC with the project rules: no hole-to-hole or via faults, 8 passive overlap clearances, 1 short, 32 expected edge-finger warnings on J5. Fabricator support for via-in-pad (POFV) in 6 layers must be confirmed. See `docs/ROADMAP.md`.
