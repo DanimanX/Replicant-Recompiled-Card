@@ -53,3 +53,14 @@ Pipeline: `tools/route_ddr.py` (`tools/ddr_router.cpp` — 4-layer PathFinder ro
   - **LPDDR4X + DRAM_ZQ:** **57 / 68 routed** (11 remaining in the densest 0.40 mm U1 outer-ring escape zone: `LPDDR4_A_A0`, `A_A3`, `A_DQ1`, `A_DQ10`, `A_DQS1_N`, `B_CKE0`, `B_DM1`, `B_DQ0`, `B_DQ1`, `B_DQ11`, `B_DQ13`).
   - **Non-DDR power & signals:** **42 / 84 closed** (42 remaining).
 - **Next manual polish in KiCad:** interactive Push & Shove for the last 11 LPDDR4X nets + final length-skew tuning (`±0.10 mm` intra-pair, `±0.50 mm` per byte, `±1.25 mm` CA vs CLK), remaining 42 links, 8 passive overlaps + 1 short, thermal via array.
+
+## Status after 8-layer upgrade & full routing closure (v0.7)
+- **Why 8 layers:** 6 layers (4 signal + 2 GND) hit a physical escape wall at ~47 unconnected nets under `U1`'s 0.40 mm outer ring. Upgrading to **8 layers (`JLC08121H-3313`: `F.Cu / In1 GND / In2 / In3 / In4 / In5 / In6 GND / B.Cu`, 1.2 mm ENIG + POFV)** adds two clean inner signal layers (`In4.Cu`, `In5.Cu`) while keeping continuous solid GND reference planes on `In1.Cu` and `In6.Cu` (0 signal tracks on plane layers).
+- **Cleanup performed:**
+  - Eliminated all 8 pre-existing `B.Cu` passive clearance overlaps and 1 short (nudged `C87`, `C128`, `C80`, `C71`, `C90`, `C114`; trimmed 8 `U8` corner pads by 0.05 mm).
+  - Removed 257 unused NC (`unconnected-*`) vias/stubs around `U1`'s 0.40 mm perimeter.
+  - Pruned all dangling track stubs (`track_dangling = 0`) and deduplicated co-located vias (`holes_co_located = 0`).
+- **Final DRC (`kicad-cli pcb drc --severity-all`):**
+  - **Unconnected items:** **`0`** (404 / 404 nets routed = **100.0%**, including **68 / 68 LPDDR4X** and **336 / 336 power/signal** nets).
+  - **Violations:** **`0` real errors** (`0` clearance, `0` shorting, `0` hole-to-hole, `0` hole-clearance, `0` dangling tracks/vias; only the 32 expected `copper_edge_clearance` warnings on `J5` Analogue Pocket gold edge fingers).
+- **Manufacturing output (`hardware/jlcpcb/`):** regenerated via `tools/gen_jlcpcb.py` (`ReplicantRecompiledCard_v0.7_8L_gerbers.zip`, `bom_jlcpcb.csv`, `cpl_jlcpcb.csv`, `drc_report.json`). Optional pre-fabrication review: verify LPDDR4X byte/pair skew tolerances in KiCad's Length Tuning inspector before ordering prototypes.

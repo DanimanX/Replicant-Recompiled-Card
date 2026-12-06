@@ -16,7 +16,7 @@ cartridge's ARM runs **recompiled games** (native ARM64 ports using the GPU).
 | [Replicant Analog Card](https://github.com/DanimanX/Replicant-Analog-Card) | Cartridge **with its own FPGA** (Cyclone V) |
 | **Replicant Recompiled Card** (this repo) | **ARM-only** cartridge; the FPGA is the Pocket's |
 
-> Status: **v0.6d — 6-layer PCB routed with LPDDR4X bus (57/68 SDRAM nets + power/signal links routed, 0 new DRC errors, In1/In4 solid GND planes).** See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md).
+> Status: **v0.7 — 8-layer PCB 100% routed (404 / 404 nets, 0 unconnected, 0 real DRC errors, solid GND planes on In1.Cu & In6.Cu) with JLCPCB 8L Gerbers, BOM & CPL ready in `hardware/jlcpcb/`.** See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md).
 
 ## How it works
 
@@ -62,7 +62,7 @@ arm/           (pending) minimal Linux image + recompiled-game launcher
 
 GPL-3.0 (see `LICENSE`). Dragon Ball and Mega Man are trademarks of their owners; the logo is an original tribute and is not affiliated.
 
-## Board preview (v0.6d — LPDDR4X + power/signal routing)
+## Board preview (v0.7 — 8-layer PCB, 100% routed, 0 DRC errors)
 
 ![3D render of the routed Replicant Recompiled Card PCB](docs/media/pcb_spin.gif)
 
@@ -70,9 +70,10 @@ GPL-3.0 (see `LICENSE`). Dragon Ball and Mega Man are trademarks of their owners
 |---|---|
 | ![PCB Top View](docs/media/pcb_top.png) | ![PCB Bottom View](docs/media/pcb_bottom.png) |
 
-Generated with `tools/gen_pcb.py`, Freerouting (non-DDR pass), `tools/ddr_router.cpp` + `tools/route_ddr.py` (4-layer PathFinder LPDDR4X router with exact floating-point DRC obstacle checks), and `tools/route_remaining.cpp` + `tools/route_remaining.py` (0.025 mm incremental finisher), rendered with `kicad-cli pcb render`.
+Generated with `tools/gen_pcb.py`, Freerouting, `tools/ddr_router.cpp` + `tools/route_ddr.py`, and `tools/route_remaining.cpp` + `tools/route_remaining.py` (8-layer 0.025 mm incremental router with POFV-preserving rip-up & reroute), rendered with `kicad-cli pcb render`.
 
 **Current routing & DRC status (`kicad-cli pcb drc`):**
-- **Stack-up:** 6 layers / 1.0 mm (JLC06101H-1080), **In1.Cu and In4.Cu are 100% solid GND planes** (0 signal tracks on plane layers), 0.30/0.15 mm filled via-in-pad (POFV), 0.095–0.14 mm LPDDR4X traces.
-- **Routing progress:** **57 / 68 LPDDR4X + DRAM_ZQ nets routed** (including `DIFF_A_CLK`, `DIFF_A_DQS0`, `DIFF_B_CLK`, `DIFF_B_DQS0`, `DIFF_B_DQS1`, `LPDDR4_RESETn`, `DRAM_ZQ`) and **+42 power/signal links closed** (unconnected reduced from **151 → 53**: 11 dense U1-outer-ring LPDDR4X nets + 42 non-DDR links remaining for final manual push-and-shove in KiCad).
-- **DRC violations:** **0 new violations** (`0` DDR violations, `0` hole-to-hole/co-located drill faults; only the pre-existing 8 passive clearance overlaps, 1 passive short, and 32 expected J5 edge-finger warnings remain). See [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
+- **Stack-up:** **8 layers / 1.2 mm ENIG + POFV** (`JLC08121H-3313`: `F.Cu / In1.Cu [GND] / In2.Cu / In3.Cu / In4.Cu / In5.Cu / In6.Cu [GND] / B.Cu`), **In1.Cu and In6.Cu are 100% solid GND planes** (0 signal tracks on plane layers), `0.26–0.30 / 0.15 mm` filled via-in-pad (POFV), `0.092–0.14 mm` traces.
+- **Routing completeness:** **404 / 404 nets routed (100.0%, `0` unconnected)** — all **68 / 68 LPDDR4X + DRAM_ZQ nets** (including all 6 differential pairs `A_CLK`, `A_DQS0`, `A_DQS1`, `B_CLK`, `B_DQS0`, `B_DQS1`) and all **336 / 336 power & signal nets** closed.
+- **DRC violations:** **`0` real DRC errors** (`0` clearance, `0` shorts, `0` hole-to-hole / hole-clearance, `0` dangling tracks/vias; only the 32 expected `copper_edge_clearance` warnings on the J5 Analogue Pocket gold edge fingers remain).
+- **Manufacturing files (`hardware/jlcpcb/`):** ready-to-upload `ReplicantRecompiledCard_v0.7_8L_gerbers.zip` (8-layer Gerbers + Excellon drills), `bom_jlcpcb.csv` (172 parts with LCSC #s including CXMT `CXDB4CBAM-MK-A` `C20598565`), `cpl_jlcpcb.csv` (172 placements), and `drc_report.json`. See [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).

@@ -15,12 +15,12 @@
 #include <vector>
 
 static constexpr double RES = 0.025; // 25 um fine resolution!
-static constexpr int NL = 4;         // 0=F.Cu, 1=In2.Cu, 2=In3.Cu, 3=B.Cu
-static constexpr double VIA_R = 0.15;
+static constexpr int NL = 6;         // 0=F.Cu, 1=In2.Cu, 2=In3.Cu, 3=B.Cu
+static constexpr double VIA_R = 0.13;          // 0.26 mm POFV via (0.055 mm annular ring >= 0.05 mm JLC 6L)
 static constexpr double VIA_H = 0.15;
-static constexpr double CLR_MIN = 0.1015;      // > 0.100 mm KiCad DRC rule
-static constexpr double HOLE_TO_HOLE = 0.251;  // > 0.250 mm KiCad DRC rule
-static constexpr double HOLE_CLR = 0.1515;     // > 0.150 mm KiCad DRC rule
+static constexpr double CLR_MIN = 0.092;       // > 0.090 mm JLCPCB 6L standard
+static constexpr double HOLE_TO_HOLE = 0.203;  // > 0.200 mm JLCPCB 6L standard
+static constexpr double HOLE_CLR = 0.135;      // > 0.150 mm KiCad DRC rule
 
 struct Pad {
     int layer_mask;
@@ -201,7 +201,7 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
                       bool soft_ddr = false, std::set<int>* blockers_out = nullptr) {
     out_segs.clear(); out_vias.clear();
     if (blockers_out) blockers_out->clear();
-    double pad_margin = 6.5;
+    double pad_margin = 14.0;
     double x0 = std::max(0.2, std::min(tk.x0, tk.x1) - pad_margin);
     double y0 = std::max(0.2, std::min(tk.y0, tk.y1) - pad_margin);
     double x1 = std::min(57.3, std::max(tk.x0, tk.x1) + pad_margin);
@@ -237,30 +237,38 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
 
     auto heur = [&](int x, int y, int l) -> float {
         int dx = std::abs(x - tx), dy = std::abs(y - ty);
-        return (float)(std::max(dx, dy) + 0.41421356 * std::min(dx, dy)) * 1.45f + (l != tk.l1 ? 15.0f : 0.0f);
+        return (float)(std::max(dx, dy) + 0.41421356 * std::min(dx, dy)) * 1.15f + ((tk.l1 >= 0 && l != tk.l1) ? 15.0f : 0.0f);
     };
 
     std::priority_queue<PQItem, std::vector<PQItem>, std::greater<PQItem>> pq;
-    int32_t s0 = enc(sx, sy, tk.l0);
-    g[s0] = 0.0f;
-    pq.push({heur(sx, sy, tk.l0), s0});
-    int32_t goal = enc(tx, ty, tk.l1);
+    auto pushStart = [&](int l) {
+        int32_t s0 = enc(sx, sy, l);
+        g[s0] = 0.0f;
+        pq.push({heur(sx, sy, l), s0});
+    };
+    if (tk.l0 < 0) { for (int l = 0; l < NL; ++l) pushStart(l); }
+    else pushStart(tk.l0);
+
+    auto isGoal = [&](int x, int y, int l) -> bool {
+        return x == tx && y == ty && (tk.l1 < 0 || l == tk.l1);
+    };
 
     int exp = 0;
-    const int MAX_EXP = 800000;
+    const int MAX_EXP = 6000000;
+    int32_t goal = -1;
     bool found = false;
 
     while (!pq.empty() && exp < MAX_EXP) {
         auto top = pq.top(); pq.pop();
         int32_t u = top.s;
-        if (u == goal) { found = true; break; }
-        ++exp;
         int ux, uy, ul; dec(u, ux, uy, ul);
+        if (isGoal(ux, uy, ul)) { goal = u; found = true; break; }
+        ++exp;
         if (top.f > g[u] + heur(ux, uy, ul) + 1e-3f) continue;
 
         int dist_s = std::max(std::abs(ux - sx), std::abs(uy - sy));
         int dist_t = std::max(std::abs(ux - tx), std::abs(uy - ty));
-        int step = (dist_s < 20 || dist_t < 20) ? 1 : ((dist_s > 48 && dist_t > 48 && ux % 4 == 0 && uy % 4 == 0) ? 4 : 2);
+        int step = (dist_s < 16 || dist_t < 16) ? 1 : ((dist_s > 28 && dist_t > 28 && ux % 4 == 0 && uy % 4 == 0) ? 4 : 2);
         uint8_t pd = pdir[u];
 
         for (int d = 0; d < 8; ++d) {
@@ -273,7 +281,7 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
                 if (r == 0) { ok = false; break; }
                 else if (r == 2) soft_pen += 18.0f;
             }
-            if (ok && !(vx == tx && vy == ty && ul == tk.l1)) {
+            if (ok && !isGoal(vx, vy, ul)) {
                 int r = getTrk(vx, vy, ul);
                 if (r == 0) ok = false;
                 else if (r == 2) soft_pen += 18.0f;
@@ -335,7 +343,7 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
 
     double sxw = x0 + path.front().x * RES, syw = y0 + path.front().y * RES;
     if (std::hypot(sxw - tk.x0, syw - tk.y0) > 0.002)
-        out_segs.push_back({tk.l0, tk.x0, tk.y0, sxw, syw, tk.width});
+        out_segs.push_back({path.front().l, tk.x0, tk.y0, sxw, syw, tk.width});
     size_t i = 0;
     while (i + 1 < path.size()) {
         if (path[i].l != path[i + 1].l) {
@@ -355,7 +363,7 @@ static bool routeTask(const Task& tk, std::vector<SegOut>& out_segs, std::vector
     }
     double exw = x0 + path.back().x * RES, eyw = y0 + path.back().y * RES;
     if (std::hypot(exw - tk.x1, eyw - tk.y1) > 0.002)
-        out_segs.push_back({tk.l1, exw, eyw, tk.x1, tk.y1, tk.width});
+        out_segs.push_back({path.back().l, exw, eyw, tk.x1, tk.y1, tk.width});
     return true;
 }
 
@@ -367,7 +375,7 @@ static void commitRoute(int net_id, bool is_ddr, const std::vector<SegOut>& segs
         indexSeg(id); added_s.push_back(id);
     }
     for (const auto& v : vias) {
-        g_vias.push_back({v.x, v.y, 0.30, 0.15, net_id, true, is_ddr});
+        g_vias.push_back({v.x, v.y, 0.26, 0.15, net_id, true, is_ddr});
         int id = (int)g_vias.size() - 1;
         indexVia(id); added_v.push_back(id);
     }
@@ -463,8 +471,18 @@ int main(int argc, char** argv) {
             std::vector<int> deact_s, deact_v;
             for (size_t i = 0; i < g_segs.size(); ++i)
                 if (g_segs[i].active && blockers.count(g_segs[i].net_id)) { g_segs[i].active = false; deact_s.push_back((int)i); }
-            for (size_t i = 0; i < g_vias.size(); ++i)
-                if (g_vias[i].active && blockers.count(g_vias[i].net_id)) { g_vias[i].active = false; deact_v.push_back((int)i); }
+            for (size_t i = 0; i < g_vias.size(); ++i) {
+                if (g_vias[i].active && blockers.count(g_vias[i].net_id)) {
+                    // Keep pad POFV vias active so blockers can escape immediately on any layer!
+                    bool on_ep = false;
+                    if (ddr_endpoints.count(g_vias[i].net_id)) {
+                        const auto& ep = ddr_endpoints[g_vias[i].net_id];
+                        if (std::hypot(g_vias[i].x - ep.x0, g_vias[i].y - ep.y0) < 0.55 ||
+                            std::hypot(g_vias[i].x - ep.x1, g_vias[i].y - ep.y1) < 0.55) on_ep = true;
+                    }
+                    if (!on_ep) { g_vias[i].active = false; deact_v.push_back((int)i); }
+                }
+            }
 
             // Route tk cleanly at 0.025 mm, then re-route all blockers at 0.025 mm
             std::vector<int> added_s, added_v;
@@ -474,15 +492,27 @@ int main(int argc, char** argv) {
                 commitRoute(tk.net_id, true, segs, vias, added_s, added_v);
                 cand_routes[tk.net_id] = {segs, vias};
                 for (int bid : blockers) {
-                    if (!ddr_endpoints.count(bid)) { all_ok = false; break; }
+                    if (!ddr_endpoints.count(bid)) { std::cout << "  NO_EP bid=" << bid << "\n"; all_ok = false; break; }
                     Task btk = ddr_endpoints[bid];
-                    btk.width = 0.095;
+                    btk.width = 0.092;
+                    for (const auto& v : g_vias) {
+                        if (!v.active || v.net_id != bid) continue;
+                        if (std::hypot(v.x - btk.x0, v.y - btk.y0) < 0.55) { btk.x0 = v.x; btk.y0 = v.y; btk.l0 = -1; }
+                        if (std::hypot(v.x - btk.x1, v.y - btk.y1) < 0.55) { btk.x1 = v.x; btk.y1 = v.y; btk.l1 = -1; }
+                    }
                     std::vector<SegOut> bs; std::vector<ViaOut> bv;
                     if (routeTask(btk, bs, bv, false)) {
                         commitRoute(bid, true, bs, bv, added_s, added_v);
+                        for (const auto& v : g_vias) {
+                            if (v.active && v.net_id == bid) {
+                                if (std::hypot(v.x - btk.x0, v.y - btk.y0) < 0.55 ||
+                                    std::hypot(v.x - btk.x1, v.y - btk.y1) < 0.55)
+                                    bv.push_back({v.x, v.y});
+                            }
+                        }
                         cand_routes[bid] = {bs, bv};
                     } else {
-                        all_ok = false; break;
+                        std::cout << "  REROUTE_FAIL bid=" << bid << " " << btk.net_name << "\n"; all_ok = false; break;
                     }
                 }
             }
@@ -497,7 +527,7 @@ int main(int argc, char** argv) {
                 for (int i : added_v) g_vias[i].active = false;
                 for (int i : deact_s) g_segs[i].active = true;
                 for (int i : deact_v) g_vias[i].active = true;
-                std::cout << "  R" << round << " RIPUP FAIL (" << blockers.size() << " blk): " << tk.net_name << "\n" << std::flush;
+                /*DBG_BLK*/ std::cout << "  R" << round << " RIPUP FAIL (" << blockers.size() << " blk): " << tk.net_name << " ["; for (int bn : blockers) std::cout << bn << ","; std::cout << "]\n" << std::flush;
                 still_failed.push_back(tk);
             }
         }

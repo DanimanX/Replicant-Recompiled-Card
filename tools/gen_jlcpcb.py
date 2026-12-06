@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate JLCPCB manufacturing package into hardware/jlcpcb/:
-  - ReplicantRecompiledCard_v0.6d_gerbers.zip (6-layer Gerbers + PTH/NPTH Excellon drills)
+  - ReplicantRecompiledCard_v0.7_8L_gerbers.zip (8-layer Gerbers + PTH/NPTH Excellon drills)
   - bom_jlcpcb.csv  (JLCPCB PCBA BOM with LCSC part numbers)
   - cpl_jlcpcb.csv  (JLCPCB Pick & Place / CPL from kicad-cli export pos)
   - drc_report.json (KiCad DRC snapshot)
@@ -77,8 +77,8 @@ def main():
     shutil.rmtree(gerb_dir, ignore_errors=True)
     gerb_dir.mkdir(parents=True)
 
-    # 1. Export 6-layer Gerbers (JLCPCB-compatible Protel naming)
-    layers = "F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
+    # 1. Export 8-layer Gerbers (JLCPCB-compatible Protel naming)
+    layers = "F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,In5.Cu,In6.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
     subprocess.run([
         CLI, "pcb", "export", "gerbers",
         "--layers", layers,
@@ -102,7 +102,9 @@ def main():
     ], check=True)
 
     # Zip Gerbers + Drills
-    zip_path = OUT / "ReplicantRecompiledCard_v0.6d_gerbers.zip"
+    for old_zip in OUT.glob("*_gerbers.zip"):
+        old_zip.unlink()
+    zip_path = OUT / "ReplicantRecompiledCard_v0.7_8L_gerbers.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(gerb_dir.iterdir()):
             if f.is_file():

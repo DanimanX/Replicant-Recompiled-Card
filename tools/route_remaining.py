@@ -13,15 +13,15 @@ import pcbnew
 
 ROOT = Path(__file__).resolve().parent.parent
 HW = ROOT / "hardware" / "rr_card"
-PCB_PATH = HW / "rr_card.kicad_pcb"
-CPP_PATH = ROOT / "tools" / "route_remaining.cpp"
+PCB_PATH = Path(__file__).resolve().parent.parent / "hardware" / "rr_card" / "rr_card.kicad_pcb"
+CPP_PATH = Path(__file__).resolve().parent / "route_remaining.cpp"
 BIN_PATH = Path("/tmp/route_remaining")
 SCENE_PATH = Path("/tmp/rem_scene.txt")
 OUT_PATH = Path("/tmp/rem_out.txt")
 DRC_PATH = Path("/tmp/rem_drc.json")
 KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 
-LAYERS = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.B_Cu]
+LAYERS = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.In5_Cu, pcbnew.B_Cu]
 LAYER_MAP = {l: i for i, l in enumerate(LAYERS)}
 
 def is_ddr_net(nn: str) -> bool:
@@ -48,7 +48,22 @@ def main():
             net_ids[name] = len(net_ids) + 1
         return net_ids[name]
 
-    def find_layer_at(netname, x, y):
+    via_locs = defaultdict(list)
+    for t in b.GetTracks():
+        if t.GetClass() == "PCB_VIA":
+            vp = t.GetPosition()
+            via_locs[t.GetNetname()].append((toMM(vp.x), toMM(vp.y)))
+
+    def find_layer_at(netname, x, y, desc=""):
+        # If a via of this net sits right on (x, y), it connects ALL 6 signal layers (-1)!
+        for vx, vy in via_locs.get(netname, ()):
+            if math.hypot(vx - x, vy - y) < 0.06:
+                return -1
+        if "Vía " in desc or "Via " in desc or "Pad PTH" in desc or "Zona " in desc:
+            return -1
+        for lname, idx in (("F.Cu", 0), ("In2.Cu", 1), ("In3.Cu", 2), ("In4.Cu", 3), ("In5.Cu", 4), ("B.Cu", 5)):
+            if f"({lname})" in desc or f"en {lname}" in desc:
+                return idx
         best_l, best_d = 0, 1e9
         for fp in b.GetFootprints():
             for p in fp.Pads():
@@ -58,21 +73,7 @@ def main():
                 d = math.hypot(toMM(pos.x) - x, toMM(pos.y) - y)
                 if d < best_d:
                     best_d = d
-                    best_l = 0 if p.IsOnLayer(pcbnew.F_Cu) else (3 if p.IsOnLayer(pcbnew.B_Cu) else 0)
-        for t in b.GetTracks():
-            if t.GetNetname() != netname:
-                continue
-            if t.GetClass() == "PCB_VIA":
-                pos = t.GetPosition()
-                d = math.hypot(toMM(pos.x) - x, toMM(pos.y) - y)
-                if d < best_d:
-                    best_d = d; best_l = 1
-            else:
-                l = LAYER_MAP.get(t.GetLayer(), 0)
-                for pt in (t.GetStart(), t.GetEnd()):
-                    d = math.hypot(toMM(pt.x) - x, toMM(pt.y) - y)
-                    if d < best_d:
-                        best_d = d; best_l = l
+                    best_l = -1 if p.GetDrillSize().x > 0 else (0 if p.IsOnLayer(pcbnew.F_Cu) else (5 if p.IsOnLayer(pcbnew.B_Cu) else 0))
         return best_l
 
     # Collect DDR pad pairs for DDRINFO (needed to re-route ripped DDR blockers)
@@ -81,7 +82,7 @@ def main():
         for p in fp.Pads():
             nn = p.GetNetname()
             if is_ddr_net(nn):
-                l = 0 if p.IsOnLayer(pcbnew.F_Cu) else (3 if p.IsOnLayer(pcbnew.B_Cu) else 0)
+                l = 0 if p.IsOnLayer(pcbnew.F_Cu) else (5 if p.IsOnLayer(pcbnew.B_Cu) else 0)
                 pos = p.GetPosition()
                 ddr_pads[nn].append((l, toMM(pos.x), toMM(pos.y)))
 
@@ -101,13 +102,21 @@ def main():
         p0, p1 = items[0]["pos"], items[1]["pos"]
         x0, y0 = float(p0["x"]), float(p0["y"])
         x1, y1 = float(p1["x"]), float(p1["y"])
-        l0 = find_layer_at(nn, x0, y0)
-        l1 = find_layer_at(nn, x1, y1)
-        w = 0.095 if is_ddr else (0.12 if nn.startswith(("VCC", "VDD", "VSYS", "VBAT")) else 0.10)
+        # Snap to a nearby via of the same net (within 0.70 mm) if one exists, so dogboned POFV vias are used!
+        for vx, vy in via_locs.get(nn, ()):
+            if math.hypot(vx - x0, vy - y0) < 0.70:
+                x0, y0 = vx, vy; break
+        for vx, vy in via_locs.get(nn, ()):
+            if math.hypot(vx - x1, vy - y1) < 0.70:
+                x1, y1 = vx, vy; break
+        l0 = find_layer_at(nn, x0, y0, items[0].get("description", ""))
+        l1 = find_layer_at(nn, x1, y1, items[1].get("description", ""))
+        w = 0.092 if is_ddr else (0.11 if nn.startswith(("VCC", "VDD", "VSYS", "VBAT")) else 0.092)
         dist = math.hypot(x1 - x0, y1 - y0)
         tasks.append((0 if is_ddr else 1, dist, get_nid(nn), nn, w, l0, x0, y0, l1, x1, y1, 1 if is_ddr else 0))
 
-    tasks.sort(key=lambda t: (t[0], t[1]))
+    first_net = sys.argv[sys.argv.index("--first")+1] if "--first" in sys.argv else ""
+    tasks.sort(key=lambda t: (-1 if t[3]==first_net else t[0], t[1]))
     print(f"Prepared {len(tasks)} routing tasks ({sum(1 for t in tasks if t[0]==0)} DDR, {sum(1 for t in tasks if t[0]==1)} non-DDR).")
 
     lines = []
@@ -192,7 +201,7 @@ def main():
             v = pcbnew.PCB_VIA(b)
             v.SetViaType(pcbnew.VIATYPE_THROUGH)
             v.SetPosition(pcbnew.VECTOR2I(fromMM(x), fromMM(y)))
-            v.SetWidth(fromMM(0.30))
+            v.SetWidth(fromMM(0.26))
             v.SetDrill(fromMM(0.15))
             v.SetNet(cur_net)
             b.Add(v)
