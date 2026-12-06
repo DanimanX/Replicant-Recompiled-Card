@@ -45,3 +45,11 @@ Open `hardware/rr_card/rr_card.kicad_pro` -> PCB. Order of work:
 ## Status after the third Freerouting run (planes protected, LPDDR4X excluded)
 Pipeline: `rename_ddr_nets.py --apply` -> `gen_pcb.py` (In1 and In4 = GND planes) -> `export_dsn_nonddr.py` (DDR nets netless, U1-U2 corridor keep-out *only in the temporary DSN copy*, In1/In4 exported as power layers) -> Freerouting 2.6.0 (3 passes + optimiser, ~50 min) -> import -> `set_stackup.py` (JLC 1080 variant, net classes DDR_SE / DDR_DIFF / Power).
 DRC (project rules): clearance 8, shorting 1, copper-edge 32 (J5 fingers, expected). **Unconnected: 151 = 68 LPDDR4X (by hand) + 83 others**: power rails now that In4 no longer carries 3.3 V (VCCA_1V8 8, VCC_3V3 7, VCC_1V1 7, VCC_1V8 6, VCCA_0V9 6, VDD_LOGIC 5, VDDQ_0V6 4 ...) and ~35 single signal links (PK_*, BT_CLK, I2S3_*, PMIC_INT, BAT_N ...). No signal tracks on In1/In4. Still to do by hand: the power trunks (3.3 V 0.3-0.5 mm or local pours on In3/B.Cu), the 8 overlaps + 1 short, the LPDDR4X, thermal vias, final DRC.
+
+## Status after automated LPDDR4X + 0.025 mm incremental pass (v0.6d)
+Pipeline: `tools/route_ddr.py` (`tools/ddr_router.cpp` — 4-layer PathFinder router with exact floating-point DRC obstacle checks + detour shortening + meander tuning) -> `tools/route_remaining.py` (`tools/route_remaining.cpp` — 0.025 mm fine-grid incremental finisher with same-net via reuse) -> `ZONE_FILLER` refill of In1/In4 GND planes.
+- **DRC (`kicad-cli pcb drc`):** **0 new DRC violations** (clearance 8, shorting 1, copper-edge 32 — identical to pre-DDR baseline; 0 DDR violations, 0 hole-to-hole or co-located drill errors, 0 signal tracks on In1.Cu/In4.Cu).
+- **Unconnected reduced 151 → 53 (-65%):**
+  - **LPDDR4X + DRAM_ZQ:** **57 / 68 routed** (11 remaining in the densest 0.40 mm U1 outer-ring escape zone: `LPDDR4_A_A0`, `A_A3`, `A_DQ1`, `A_DQ10`, `A_DQS1_N`, `B_CKE0`, `B_DM1`, `B_DQ0`, `B_DQ1`, `B_DQ11`, `B_DQ13`).
+  - **Non-DDR power & signals:** **42 / 84 closed** (42 remaining).
+- **Next manual polish in KiCad:** interactive Push & Shove for the last 11 LPDDR4X nets + final length-skew tuning (`±0.10 mm` intra-pair, `±0.50 mm` per byte, `±1.25 mm` CA vs CLK), remaining 42 links, 8 passive overlaps + 1 short, thermal via array.

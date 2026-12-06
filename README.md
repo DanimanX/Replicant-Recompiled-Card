@@ -16,7 +16,7 @@ cartridge's ARM runs **recompiled games** (native ARM64 ports using the GPU).
 | [Replicant Analog Card](https://github.com/DanimanX/Replicant-Analog-Card) | Cartridge **with its own FPGA** (Cyclone V) |
 | **Replicant Recompiled Card** (this repo) | **ARM-only** cartridge; the FPGA is the Pocket's |
 
-> Status: **v0.4 — architecture + KiCad libraries generated from datasheets.** No schematic or PCB yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
+> Status: **v0.6d — 6-layer PCB routed with LPDDR4X bus (57/68 SDRAM nets + power/signal links routed, 0 new DRC errors, In1/In4 solid GND planes).** See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md).
 
 ## How it works
 
@@ -62,8 +62,17 @@ arm/           (pending) minimal Linux image + recompiled-game launcher
 
 GPL-3.0 (see `LICENSE`). Dragon Ball and Mega Man are trademarks of their owners; the logo is an original tribute and is not affiliated.
 
-## Board preview (partially routed)
+## Board preview (v0.6d — LPDDR4X + power/signal routing)
 
-![3D render of the partially routed board](docs/media/pcb_spin.gif)
+![3D render of the routed Replicant Recompiled Card PCB](docs/media/pcb_spin.gif)
 
-Generated with `tools/gen_pcb.py` (placement + via-in-pad fan-out), Freerouting 2.6.0 and `tools/import_ses.py`, rendered with `kicad-cli pcb render`. **The board is not finished.** 6 layers / 1.0 mm, 0.1/0.1 mm traces, 0.3/0.15 mm filled via-in-pad, GND (In1) and 3.3 V (In4) planes, 3D bodies for the BGA/QFN parts. Left to do by hand in KiCad: all LPDDR4X nets (length-matched, controlled impedance; ~68 unconnected items) and ~45 other single links (inner-array SD/BT/power balls). DRC with the project rules: no hole-to-hole or via faults, 8 passive overlap clearances, 1 short, 32 expected edge-finger warnings on J5. Fabricator support for via-in-pad (POFV) in 6 layers must be confirmed. See `docs/ROADMAP.md`.
+| Top (`F.Cu`) | Bottom (`B.Cu`) |
+|---|---|
+| ![PCB Top View](docs/media/pcb_top.png) | ![PCB Bottom View](docs/media/pcb_bottom.png) |
+
+Generated with `tools/gen_pcb.py`, Freerouting (non-DDR pass), `tools/ddr_router.cpp` + `tools/route_ddr.py` (4-layer PathFinder LPDDR4X router with exact floating-point DRC obstacle checks), and `tools/route_remaining.cpp` + `tools/route_remaining.py` (0.025 mm incremental finisher), rendered with `kicad-cli pcb render`.
+
+**Current routing & DRC status (`kicad-cli pcb drc`):**
+- **Stack-up:** 6 layers / 1.0 mm (JLC06101H-1080), **In1.Cu and In4.Cu are 100% solid GND planes** (0 signal tracks on plane layers), 0.30/0.15 mm filled via-in-pad (POFV), 0.095–0.14 mm LPDDR4X traces.
+- **Routing progress:** **57 / 68 LPDDR4X + DRAM_ZQ nets routed** (including `DIFF_A_CLK`, `DIFF_A_DQS0`, `DIFF_B_CLK`, `DIFF_B_DQS0`, `DIFF_B_DQS1`, `LPDDR4_RESETn`, `DRAM_ZQ`) and **+42 power/signal links closed** (unconnected reduced from **151 → 53**: 11 dense U1-outer-ring LPDDR4X nets + 42 non-DDR links remaining for final manual push-and-shove in KiCad).
+- **DRC violations:** **0 new violations** (`0` DDR violations, `0` hole-to-hole/co-located drill faults; only the pre-existing 8 passive clearance overlaps, 1 passive short, and 32 expected J5 edge-finger warnings remain). See [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
