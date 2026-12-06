@@ -39,13 +39,14 @@ Details: [docs/HARDWARE.md](docs/HARDWARE.md) (pin map, power, footprint, bring-
 Fully documented and widely used: public datasheet, public RK817/RK809 PMIC datasheets, mainline Linux support, and public
 reference schematics (Radxa Zero 3W, Radxa CM3, Pine64 SOQuartz/PineNote). LPDDR4/LPDDR4X is supported and is what the public RK3566 boards use, so the memory wiring has direct references.
 
-## Open issues
+## Design status & remaining bring-up items
 
-1. **Memory (decided):** one **LPDDR4X** package, **CXMT `CXDB4CBAM-MK-A`** (compatible alternative: **`CXDB4ABAM-MK`**) — 2 GB (16 Gbit, 512M × 32 = two x16 channels, 1-rank), 200-ball FBGA 10 × 14.5 mm, VDDQ 0.6 V, 3732 Mb/s, LCSC `C20598565` (~$5.50–$11 on Taobao / ~$12–$15 via JLCPCB Global Sourcing). LPDDR4X keeps I/O power low and one package replaces two DDR3L chips; uses the standard JEDEC 200-ball x32 ball map (Micron MT53E1G32D2 reference). Alternatives and prices: [docs/MEMORY_OPTIONS.md](docs/MEMORY_OPTIONS.md).
-2. **Package:** FCCSP-565, 15.5 × 14.4 mm, **0.4 mm outer ring + 0.65 mm inner array** → HDI (laser micro-vias, fine lines). This is the hardest part of the PCB.
-3. **Video format:** the RK3566 exposes **BT.656/BT.1120** parallel output pins (YCbCr 4:2:2, embedded sync), not RGB888 pins. The core in the Pocket converts to RGB. Confirm the VOP output mode in the TRM.
-4. **Power:** the RK3566 + LPDDR4X is a ~2–4 W load; the slot is not guaranteed to supply that → own battery + USB-C.
-5. **Pocket core:** the RR core (openFPGA/APF) still has to be written.
+- [x] **Memory:** One **LPDDR4X** package, **CXMT `CXDB4CBAM-MK-A`** (alt: **`CXDB4ABAM-MK`**, 2 GB 1-rank, 200-ball FBGA, LCSC `C20598565`), 68/68 DRAM nets routed with differential pairs on 8L stackup. Details: [docs/MEMORY_OPTIONS.md](docs/MEMORY_OPTIONS.md).
+- [x] **FCCSP-565 HDI PCB:** 15.5 × 14.4 mm RK3566 (0.4 mm outer / 0.65 mm inner pitch) **100% routed (404 / 404 nets, 0 DRC errors)** on 8-layer ENIG + POFV (`JLC08121H-3313`); JLCPCB Gerbers, BOM & CPL ready in `hardware/jlcpcb/`.
+- [x] **Power:** Dedicated **503035 LiPo + USB-C + RK817 PMIC** (charger + fuel gauge + buck/LDO rails) integrated in schematic, PCB, and 3D-printable shell (`hardware/shell/`).
+- [x] **Pocket openFPGA core:** Written and compiled in Quartus Prime 25.1 (`5CEBA4F23C8`, **6% ALMs**, 0 timing errors) with BT.1120 capture, YCbCr→RGB (runtime BT.601/BT.709 & Y-byte-order toggles in `interact.json`), 4-line M10K CDC video bridge, I2S3→DAC audio, and 1 Mbaud UART input/control (`pocket-core/dist/`).
+- [x] **Minimal RK3566 Linux image & launcher:** Buildroot 2024.11 LTS image (`sdcard.img`: U-Boot + `rkbin` + Linux 6.11.8 + Mesa Panfrost + SDL2 KMSDRM + ALSA) + `rr-launcher` 640×480 menu & PortMaster-style `/ports/*.sh` runner with `/dev/uinput` gamepad bridge.
+- [ ] **Rev A hardware bring-up (pending physical PCB):** Confirm on real silicon the RK3566 VOP2 BT.1120 byte lane (`Y_ON_HIGH`, toggleable in `interact.json`), Pocket cartridge bank bit order, pin 30 clamp behavior, and LPDDR4X timing calibration with `rk3566_ddr_1056MHz_v1.18.bin`.
 
 ## How to use (openFPGA Core + Minimal Linux Image)
 
