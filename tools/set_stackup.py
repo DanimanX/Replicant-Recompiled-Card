@@ -27,9 +27,10 @@ def cls(name, w, gap=None):
     c = dict(base); c["name"] = name; c["track_width"] = w; c["clearance"] = 0.1
     if gap: c["diff_pair_width"] = w; c["diff_pair_gap"] = gap
     return c
-d["net_settings"]["classes"] = [base, cls("DDR_SE", 0.14), cls("DDR_DIFF", 0.12, 0.13)]
-d["net_settings"]["netclass_patterns"] = [
-    {"netclass": "DDR_DIFF", "pattern": "/^LPDDR4_(CLK[PN]|DQS[01][PN])_[AB]$/"},
-    {"netclass": "DDR_SE", "pattern": "/^LPDDR4_(DQ|DM|A|CKE|CS|ODT)[0-9_A-Za-z]*$/"}]
+d["net_settings"]["classes"] = [base, cls("DDR_SE", 0.14), cls("DDR_DIFF", 0.12, 0.13), cls("Power", 0.15)]
+pats = [("DDR_DIFF", "LPDDR4_*_CLK_*"), ("DDR_DIFF", "LPDDR4_*_DQS*"), ("DDR_SE", "LPDDR4_*_DQ*"), ("DDR_SE", "LPDDR4_*_DM*"),
+        ("DDR_SE", "LPDDR4_*_A*"), ("DDR_SE", "LPDDR4_*_CKE*"), ("DDR_SE", "LPDDR4_*_CS*"), ("DDR_SE", "LPDDR4_*_ODT*")] + \
+       [("Power", n) for n in ("VCC_3V3", "VCC_1V1", "VCC_1V8", "VDDQ_0V6", "VCCA_0V9", "VCCA_1V8", "VSYS", "VBAT", "VDD_CPU", "VDD_LOGIC", "USB_VBUS", "VCC_SD")]
+d["net_settings"]["netclass_patterns"] = [{"netclass": c, "pattern": q} for c, q in pats]
 pro.write_text(json.dumps(d, indent=2))
 print("stack-up + DDR net classes written")

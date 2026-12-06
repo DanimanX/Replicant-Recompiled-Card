@@ -2665,7 +2665,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A0_A"
+	(global_label "LPDDR4_A_A0"
 		(shape bidirectional)
 		(at 20.32 25.40 180)
 		(fields_autoplaced yes)
@@ -2686,7 +2686,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A1_A"
+	(global_label "LPDDR4_A_A1"
 		(shape bidirectional)
 		(at 20.32 27.94 180)
 		(fields_autoplaced yes)
@@ -2707,7 +2707,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A2_A"
+	(global_label "LPDDR4_A_A2"
 		(shape bidirectional)
 		(at 20.32 30.48 180)
 		(fields_autoplaced yes)
@@ -2728,7 +2728,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A3_A"
+	(global_label "LPDDR4_A_A3"
 		(shape bidirectional)
 		(at 20.32 33.02 180)
 		(fields_autoplaced yes)
@@ -2749,7 +2749,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A4_A"
+	(global_label "LPDDR4_A_A4"
 		(shape bidirectional)
 		(at 20.32 35.56 180)
 		(fields_autoplaced yes)
@@ -2770,7 +2770,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A5_A"
+	(global_label "LPDDR4_A_A5"
 		(shape bidirectional)
 		(at 20.32 38.10 180)
 		(fields_autoplaced yes)
@@ -2791,7 +2791,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_CKE0_A"
+	(global_label "LPDDR4_A_CKE0"
 		(shape bidirectional)
 		(at 20.32 40.64 180)
 		(fields_autoplaced yes)
@@ -2812,7 +2812,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_CLKN_A"
+	(global_label "LPDDR4_A_CLK_N"
 		(shape bidirectional)
 		(at 20.32 43.18 180)
 		(fields_autoplaced yes)
@@ -2833,7 +2833,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_CLKP_A"
+	(global_label "LPDDR4_A_CLK_P"
 		(shape bidirectional)
 		(at 20.32 45.72 180)
 		(fields_autoplaced yes)
@@ -2854,7 +2854,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_CS0n_A"
+	(global_label "LPDDR4_A_CS0n"
 		(shape bidirectional)
 		(at 20.32 48.26 180)
 		(fields_autoplaced yes)
@@ -2875,7 +2875,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DM0_A"
+	(global_label "LPDDR4_A_DM0"
 		(shape bidirectional)
 		(at 20.32 50.80 180)
 		(fields_autoplaced yes)
@@ -2896,7 +2896,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DM1_A"
+	(global_label "LPDDR4_A_DM1"
 		(shape bidirectional)
 		(at 20.32 53.34 180)
 		(fields_autoplaced yes)
@@ -2917,7 +2917,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ0_A"
+	(global_label "LPDDR4_A_DQ0"
 		(shape bidirectional)
 		(at 20.32 55.88 180)
 		(fields_autoplaced yes)
@@ -2938,7 +2938,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ1_A"
+	(global_label "LPDDR4_A_DQ1"
 		(shape bidirectional)
 		(at 20.32 58.42 180)
 		(fields_autoplaced yes)
@@ -2959,7 +2959,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ2_A"
+	(global_label "LPDDR4_A_DQ2"
 		(shape bidirectional)
 		(at 20.32 60.96 180)
 		(fields_autoplaced yes)
@@ -2980,7 +2980,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ3_A"
+	(global_label "LPDDR4_A_DQ3"
 		(shape bidirectional)
 		(at 20.32 63.50 180)
 		(fields_autoplaced yes)
@@ -3001,7 +3001,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ4_A"
+	(global_label "LPDDR4_A_DQ4"
 		(shape bidirectional)
 		(at 20.32 66.04 180)
 		(fields_autoplaced yes)
@@ -3022,7 +3022,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ5_A"
+	(global_label "LPDDR4_A_DQ5"
 		(shape bidirectional)
 		(at 20.32 68.58 180)
 		(fields_autoplaced yes)
@@ -3043,7 +3043,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ6_A"
+	(global_label "LPDDR4_A_DQ6"
 		(shape bidirectional)
 		(at 20.32 71.12 180)
 		(fields_autoplaced yes)
@@ -3064,7 +3064,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ7_A"
+	(global_label "LPDDR4_A_DQ7"
 		(shape bidirectional)
 		(at 20.32 73.66 180)
 		(fields_autoplaced yes)
@@ -3085,7 +3085,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ8_A"
+	(global_label "LPDDR4_A_DQ8"
 		(shape bidirectional)
 		(at 20.32 76.20 180)
 		(fields_autoplaced yes)
@@ -3106,7 +3106,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ9_A"
+	(global_label "LPDDR4_A_DQ9"
 		(shape bidirectional)
 		(at 20.32 78.74 180)
 		(fields_autoplaced yes)
@@ -3127,7 +3127,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ10_A"
+	(global_label "LPDDR4_A_DQ10"
 		(shape bidirectional)
 		(at 20.32 81.28 180)
 		(fields_autoplaced yes)
@@ -3148,7 +3148,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ11_A"
+	(global_label "LPDDR4_A_DQ11"
 		(shape bidirectional)
 		(at 20.32 83.82 180)
 		(fields_autoplaced yes)
@@ -3169,7 +3169,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ12_A"
+	(global_label "LPDDR4_A_DQ12"
 		(shape bidirectional)
 		(at 20.32 86.36 180)
 		(fields_autoplaced yes)
@@ -3190,7 +3190,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ13_A"
+	(global_label "LPDDR4_A_DQ13"
 		(shape bidirectional)
 		(at 20.32 88.90 180)
 		(fields_autoplaced yes)
@@ -3211,7 +3211,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ14_A"
+	(global_label "LPDDR4_A_DQ14"
 		(shape bidirectional)
 		(at 20.32 91.44 180)
 		(fields_autoplaced yes)
@@ -3232,7 +3232,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ15_A"
+	(global_label "LPDDR4_A_DQ15"
 		(shape bidirectional)
 		(at 20.32 93.98 180)
 		(fields_autoplaced yes)
@@ -3253,7 +3253,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQS0N_A"
+	(global_label "LPDDR4_A_DQS0_N"
 		(shape bidirectional)
 		(at 20.32 96.52 180)
 		(fields_autoplaced yes)
@@ -3274,7 +3274,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQS0P_A"
+	(global_label "LPDDR4_A_DQS0_P"
 		(shape bidirectional)
 		(at 20.32 99.06 180)
 		(fields_autoplaced yes)
@@ -3295,7 +3295,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQS1N_A"
+	(global_label "LPDDR4_A_DQS1_N"
 		(shape bidirectional)
 		(at 20.32 101.60 180)
 		(fields_autoplaced yes)
@@ -3316,7 +3316,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQS1P_A"
+	(global_label "LPDDR4_A_DQS1_P"
 		(shape bidirectional)
 		(at 20.32 104.14 180)
 		(fields_autoplaced yes)
@@ -3337,7 +3337,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_ODT0_CA_A"
+	(global_label "LPDDR4_A_ODT0_CA"
 		(shape bidirectional)
 		(at 20.32 106.68 180)
 		(fields_autoplaced yes)
@@ -3358,7 +3358,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A0_B"
+	(global_label "LPDDR4_B_A0"
 		(shape bidirectional)
 		(at 66.04 25.40 0)
 		(fields_autoplaced yes)
@@ -3379,7 +3379,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A1_B"
+	(global_label "LPDDR4_B_A1"
 		(shape bidirectional)
 		(at 66.04 27.94 0)
 		(fields_autoplaced yes)
@@ -3400,7 +3400,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A2_B"
+	(global_label "LPDDR4_B_A2"
 		(shape bidirectional)
 		(at 66.04 30.48 0)
 		(fields_autoplaced yes)
@@ -3421,7 +3421,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A3_B"
+	(global_label "LPDDR4_B_A3"
 		(shape bidirectional)
 		(at 66.04 33.02 0)
 		(fields_autoplaced yes)
@@ -3442,7 +3442,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A4_B"
+	(global_label "LPDDR4_B_A4"
 		(shape bidirectional)
 		(at 66.04 35.56 0)
 		(fields_autoplaced yes)
@@ -3463,7 +3463,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_A5_B"
+	(global_label "LPDDR4_B_A5"
 		(shape bidirectional)
 		(at 66.04 38.10 0)
 		(fields_autoplaced yes)
@@ -3484,7 +3484,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_CKE0_B"
+	(global_label "LPDDR4_B_CKE0"
 		(shape bidirectional)
 		(at 66.04 40.64 0)
 		(fields_autoplaced yes)
@@ -3505,7 +3505,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_CLKN_B"
+	(global_label "LPDDR4_B_CLK_N"
 		(shape bidirectional)
 		(at 66.04 43.18 0)
 		(fields_autoplaced yes)
@@ -3526,7 +3526,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_CLKP_B"
+	(global_label "LPDDR4_B_CLK_P"
 		(shape bidirectional)
 		(at 66.04 45.72 0)
 		(fields_autoplaced yes)
@@ -3547,7 +3547,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_CS0n_B"
+	(global_label "LPDDR4_B_CS0n"
 		(shape bidirectional)
 		(at 66.04 48.26 0)
 		(fields_autoplaced yes)
@@ -3568,7 +3568,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DM0_B"
+	(global_label "LPDDR4_B_DM0"
 		(shape bidirectional)
 		(at 66.04 50.80 0)
 		(fields_autoplaced yes)
@@ -3589,7 +3589,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DM1_B"
+	(global_label "LPDDR4_B_DM1"
 		(shape bidirectional)
 		(at 66.04 53.34 0)
 		(fields_autoplaced yes)
@@ -3610,7 +3610,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ0_B"
+	(global_label "LPDDR4_B_DQ0"
 		(shape bidirectional)
 		(at 66.04 55.88 0)
 		(fields_autoplaced yes)
@@ -3631,7 +3631,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ1_B"
+	(global_label "LPDDR4_B_DQ1"
 		(shape bidirectional)
 		(at 66.04 58.42 0)
 		(fields_autoplaced yes)
@@ -3652,7 +3652,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ2_B"
+	(global_label "LPDDR4_B_DQ2"
 		(shape bidirectional)
 		(at 66.04 60.96 0)
 		(fields_autoplaced yes)
@@ -3673,7 +3673,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ3_B"
+	(global_label "LPDDR4_B_DQ3"
 		(shape bidirectional)
 		(at 66.04 63.50 0)
 		(fields_autoplaced yes)
@@ -3694,7 +3694,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ4_B"
+	(global_label "LPDDR4_B_DQ4"
 		(shape bidirectional)
 		(at 66.04 66.04 0)
 		(fields_autoplaced yes)
@@ -3715,7 +3715,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ5_B"
+	(global_label "LPDDR4_B_DQ5"
 		(shape bidirectional)
 		(at 66.04 68.58 0)
 		(fields_autoplaced yes)
@@ -3736,7 +3736,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ6_B"
+	(global_label "LPDDR4_B_DQ6"
 		(shape bidirectional)
 		(at 66.04 71.12 0)
 		(fields_autoplaced yes)
@@ -3757,7 +3757,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ7_B"
+	(global_label "LPDDR4_B_DQ7"
 		(shape bidirectional)
 		(at 66.04 73.66 0)
 		(fields_autoplaced yes)
@@ -3778,7 +3778,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ8_B"
+	(global_label "LPDDR4_B_DQ8"
 		(shape bidirectional)
 		(at 66.04 76.20 0)
 		(fields_autoplaced yes)
@@ -3799,7 +3799,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ9_B"
+	(global_label "LPDDR4_B_DQ9"
 		(shape bidirectional)
 		(at 66.04 78.74 0)
 		(fields_autoplaced yes)
@@ -3820,7 +3820,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ10_B"
+	(global_label "LPDDR4_B_DQ10"
 		(shape bidirectional)
 		(at 66.04 81.28 0)
 		(fields_autoplaced yes)
@@ -3841,7 +3841,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ11_B"
+	(global_label "LPDDR4_B_DQ11"
 		(shape bidirectional)
 		(at 66.04 83.82 0)
 		(fields_autoplaced yes)
@@ -3862,7 +3862,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ12_B"
+	(global_label "LPDDR4_B_DQ12"
 		(shape bidirectional)
 		(at 66.04 86.36 0)
 		(fields_autoplaced yes)
@@ -3883,7 +3883,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ13_B"
+	(global_label "LPDDR4_B_DQ13"
 		(shape bidirectional)
 		(at 66.04 88.90 0)
 		(fields_autoplaced yes)
@@ -3904,7 +3904,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ14_B"
+	(global_label "LPDDR4_B_DQ14"
 		(shape bidirectional)
 		(at 66.04 91.44 0)
 		(fields_autoplaced yes)
@@ -3925,7 +3925,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQ15_B"
+	(global_label "LPDDR4_B_DQ15"
 		(shape bidirectional)
 		(at 66.04 93.98 0)
 		(fields_autoplaced yes)
@@ -3946,7 +3946,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQS0N_B"
+	(global_label "LPDDR4_B_DQS0_N"
 		(shape bidirectional)
 		(at 66.04 96.52 0)
 		(fields_autoplaced yes)
@@ -3967,7 +3967,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQS0P_B"
+	(global_label "LPDDR4_B_DQS0_P"
 		(shape bidirectional)
 		(at 66.04 99.06 0)
 		(fields_autoplaced yes)
@@ -3988,7 +3988,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQS1N_B"
+	(global_label "LPDDR4_B_DQS1_N"
 		(shape bidirectional)
 		(at 66.04 101.60 0)
 		(fields_autoplaced yes)
@@ -4009,7 +4009,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_DQS1P_B"
+	(global_label "LPDDR4_B_DQS1_P"
 		(shape bidirectional)
 		(at 66.04 104.14 0)
 		(fields_autoplaced yes)
@@ -4030,7 +4030,7 @@
 			)
 		)
 	)
-	(global_label "LPDDR4_ODT0_CA_B"
+	(global_label "LPDDR4_B_ODT0_CA"
 		(shape bidirectional)
 		(at 66.04 106.68 0)
 		(fields_autoplaced yes)

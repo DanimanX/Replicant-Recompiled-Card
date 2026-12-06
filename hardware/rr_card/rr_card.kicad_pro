@@ -325,6 +325,24 @@
         "via_diameter": 0.3,
         "via_drill": 0.15,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.1,
+        "diff_pair_width": 0.1,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Power",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.15,
+        "tuning_profile": "",
+        "via_diameter": 0.3,
+        "via_drill": 0.15,
+        "wire_width": 6
       }
     ],
     "meta": {
@@ -335,11 +353,83 @@
     "netclass_patterns": [
       {
         "netclass": "DDR_DIFF",
-        "pattern": "/^LPDDR4_(CLK[PN]|DQS[01][PN])_[AB]$/"
+        "pattern": "LPDDR4_*_CLK_*"
+      },
+      {
+        "netclass": "DDR_DIFF",
+        "pattern": "LPDDR4_*_DQS*"
       },
       {
         "netclass": "DDR_SE",
-        "pattern": "/^LPDDR4_(DQ|DM|A|CKE|CS|ODT)[0-9_A-Za-z]*$/"
+        "pattern": "LPDDR4_*_DQ*"
+      },
+      {
+        "netclass": "DDR_SE",
+        "pattern": "LPDDR4_*_DM*"
+      },
+      {
+        "netclass": "DDR_SE",
+        "pattern": "LPDDR4_*_A*"
+      },
+      {
+        "netclass": "DDR_SE",
+        "pattern": "LPDDR4_*_CKE*"
+      },
+      {
+        "netclass": "DDR_SE",
+        "pattern": "LPDDR4_*_CS*"
+      },
+      {
+        "netclass": "DDR_SE",
+        "pattern": "LPDDR4_*_ODT*"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC_3V3"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC_1V1"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC_1V8"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDDQ_0V6"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCA_0V9"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCCA_1V8"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VSYS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VBAT"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDD_CPU"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VDD_LOGIC"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "USB_VBUS"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "VCC_SD"
       }
     ]
   },

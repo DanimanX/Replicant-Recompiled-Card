@@ -41,3 +41,7 @@ Open `hardware/rr_card/rr_card.kicad_pro` -> PCB. Order of work:
 - **Zones for VDD_CPU / VDD_LOGIC pours:** set clearance 0.12-0.15 mm and solid connection to vias; the 0.5 mm defaults will not fill between BGA vias.
 - **Pre-defined sizes** (Board Setup): add 0.11 mm (neck-down) and 0.14 mm (DDR_SE); `min_hole_to_hole` can go from 0.25 to 0.20 mm if it gives false warnings (JLCPCB limit).
 - `courtyards_overlap` is set to ignore, so check the 3D viewer after moving capacitors.
+
+## Status after the third Freerouting run (planes protected, LPDDR4X excluded)
+Pipeline: `rename_ddr_nets.py --apply` -> `gen_pcb.py` (In1 and In4 = GND planes) -> `export_dsn_nonddr.py` (DDR nets netless, U1-U2 corridor keep-out *only in the temporary DSN copy*, In1/In4 exported as power layers) -> Freerouting 2.6.0 (3 passes + optimiser, ~50 min) -> import -> `set_stackup.py` (JLC 1080 variant, net classes DDR_SE / DDR_DIFF / Power).
+DRC (project rules): clearance 8, shorting 1, copper-edge 32 (J5 fingers, expected). **Unconnected: 151 = 68 LPDDR4X (by hand) + 83 others**: power rails now that In4 no longer carries 3.3 V (VCCA_1V8 8, VCC_3V3 7, VCC_1V1 7, VCC_1V8 6, VCCA_0V9 6, VDD_LOGIC 5, VDDQ_0V6 4 ...) and ~35 single signal links (PK_*, BT_CLK, I2S3_*, PMIC_INT, BAT_N ...). No signal tracks on In1/In4. Still to do by hand: the power trunks (3.3 V 0.3-0.5 mm or local pours on In3/B.Cu), the 8 overlaps + 1 short, the LPDDR4X, thermal vias, final DRC.

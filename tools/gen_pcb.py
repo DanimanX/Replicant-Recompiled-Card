@@ -195,7 +195,7 @@ def zone(layer, netname):
     for x, y in [(0.4, 0.4), (W - 0.4, 0.4), (W - 0.4, 63.8), (54.35, 63.8), (54.35, H - 0.4), (3.15, H - 0.4), (3.15, 63.8), (0.4, 63.8)]:
         ol.Append(mm(x), mm(y))
     board.Add(z)
-zone(pcbnew.In1_Cu, "GND"); zone(pcbnew.In4_Cu, "VCC_3V3")
+zone(pcbnew.In1_Cu, "GND"); zone(pcbnew.In4_Cu, "GND")      # In1/In4: pure GND planes; 3.3 V is routed as tracks
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 board.Save(str(HW / "rr_card.kicad_pcb"))
 print("footprints:", len(board.GetFootprints()), "nets:", len(netcache))
