@@ -9,7 +9,7 @@
 		(company "DanimanX")
 	)
 	(lib_symbols
-(symbol "rr:ZD512M32Z42MD1DNQ-053BT"
+(symbol "rr:CXDB4CBAM-MK-A"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -21,7 +21,7 @@
 				)
 			)
 		)
-		(property "Value" "ZD512M32Z42MD1DNQ-053BT"
+		(property "Value" "CXDB4CBAM-MK-A"
 			(at 0 0 0)
 			(effects
 				(font
@@ -38,7 +38,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C5140060.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C20598565.html"
 			(at 0 0 0)
 			(effects
 				(font
@@ -47,7 +47,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Zetta 2GB (16Gb) LPDDR4X, 512Mx32 (2x16-bit channels), 200-ball VFBGA 10x14.5 mm; ball map = standard 200-ball x32 map taken from the Micron MT53E1G32D2 data sheet Fig. 6 (to be confirmed with Zetta)"
+		(property "Description" "CXMT 2GB (16Gb) LPDDR4X CXDB4CBAM-MK-A (alt: CXDB4ABAM-MK), 512Mx32 (2x16-bit channels, 1-rank), 200-ball FBGA 10x14.5 mm; ball map = standard JEDEC 200-ball x32 (Micron MT53E1G32D2 Fig. 6)"
 			(at 0 0 0)
 			(effects
 				(font
@@ -56,7 +56,7 @@
 				(hide yes)
 			)
 		)
-		(symbol "ZD512M32Z42MD1DNQ-053BT_1_1"
+		(symbol "CXDB4CBAM-MK-A_1_1"
 			(rectangle
 				(start -20.32 45.72)
 				(end 20.32 -45.72)
@@ -758,7 +758,7 @@
 				)
 			)
 		)
-		(symbol "ZD512M32Z42MD1DNQ-053BT_2_1"
+		(symbol "CXDB4CBAM-MK-A_2_1"
 			(rectangle
 				(start -50.80 45.72)
 				(end 50.80 -45.72)
@@ -2398,7 +2398,7 @@
 		(embedded_fonts no)
 	)
 	)
-	(text "Zetta ZD512M32Z42MD1DNQ-053BT, ball map assumed = standard 200-ball x32 (confirm with Zetta)"
+	(text "CXMT CXDB4CBAM-MK-A (alt: CXDB4ABAM-MK), 2GB LPDDR4X 1-rank, standard JEDEC 200-ball x32"
 		(exclude_from_sim no)
 		(at 10.00 8.00 0)
 		(effects
@@ -2410,7 +2410,7 @@
 		(uuid "33701dce-13e0-543d-af07-9dcc3b153513")
 	)
 	(symbol
-		(lib_id "rr:ZD512M32Z42MD1DNQ-053BT")
+		(lib_id "rr:CXDB4CBAM-MK-A")
 		(at 43.18 68.58 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2426,7 +2426,7 @@
 				)
 			)
 		)
-		(property "Value" "ZD512M32Z42MD1DNQ-053BT"
+		(property "Value" "CXDB4CBAM-MK-A"
 			(at 43.18 72.39 0)
 			(effects
 				(font
@@ -2443,7 +2443,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C5140060.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C20598565.html"
 			(at 43.18 68.58 0)
 			(effects
 				(font
@@ -4094,7 +4094,7 @@
 		)
 	)
 	(symbol
-		(lib_id "rr:ZD512M32Z42MD1DNQ-053BT")
+		(lib_id "rr:CXDB4CBAM-MK-A")
 		(at 182.88 68.58 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -4110,7 +4110,7 @@
 				)
 			)
 		)
-		(property "Value" "ZD512M32Z42MD1DNQ-053BT"
+		(property "Value" "CXDB4CBAM-MK-A"
 			(at 182.88 72.39 0)
 			(effects
 				(font
@@ -4127,7 +4127,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/product-detail/C5140060.html"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C20598565.html"
 			(at 182.88 68.58 0)
 			(effects
 				(font

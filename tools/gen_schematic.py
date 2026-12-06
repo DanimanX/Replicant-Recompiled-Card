@@ -150,8 +150,8 @@ def sheet_soc():
 # --------------------------------------------------------------------- sheet: memory
 def sheet_mem():
     pg = Page("memory", "LPDDR4X 2 GB", "A1")
-    pg.text("Zetta ZD512M32Z42MD1DNQ-053BT, ball map assumed = standard 200-ball x32 (confirm with Zetta)", 10, 8)
-    D = RR.pinsets("ZD512M32Z42MD1DNQ-053BT")
+    pg.text("CXMT CXDB4CBAM-MK-A (alt: CXDB4ABAM-MK), 2GB LPDDR4X 1-rank, standard JEDEC 200-ball x32", 10, 8)
+    D = RR.pinsets("CXDB4CBAM-MK-A")
     for unit in (1, 2):
         lab, nc = {}, []
         for num, nm, *_ in D[unit]:
@@ -163,9 +163,9 @@ def sheet_mem():
             else:
                 lab[num] = {"VDD1": "VCC_1V8", "VDD2": "VCC_1V1", "VDDQ": "VDDQ_0V6", "VSS": "GND"}.get(nm)
                 if not lab[num]: nc.append(num)
-        pg.put("rr:ZD512M32Z42MD1DNQ-053BT", "U2", "ZD512M32Z42MD1DNQ-053BT",
+        pg.put("rr:CXDB4CBAM-MK-A", "U2", "CXDB4CBAM-MK-A",
                "rr:TFBGA-200_10x14.5mm_Layout10x20_P0.8x0.65mm", 20 + 110 * (unit - 1), 20, unit, lab, nc,
-               "https://www.lcsc.com/product-detail/C5140060.html")
+               "https://www.lcsc.com/product-detail/C20598565.html")
     pg.R("240R 1%", "DRAM_ZQ", "VDDQ_0V6", 20, 230)
     caps_row(pg, [("1uF", "VCC_1V8", "GND")] * 3 + [("100nF", "VCC_1V8", "GND")] * 3 + [("1uF", "VCC_1V1", "GND")] * 4 +
              [("100nF", "VCC_1V1", "GND")] * 6 + [("4.7uF", "VCC_1V1", "GND")] * 2 + [("1uF", "VDDQ_0V6", "GND")] * 4 +

@@ -5,7 +5,7 @@
 ### RR — By DanimanX
 
 An open-hardware **ARM co-processor cartridge for the Analogue Pocket**. It carries a **Rockchip RK3566** SoC
-(4× Cortex-A55, Mali-G52 2EE) with **2 GB of LPDDR4X** (one Zetta ZD512M32Z42MD1DNQ-053BT, 32-bit, 0.6 V I/O for low power and low cost), an **RK817** PMIC
+(4× Cortex-A55, Mali-G52 2EE) with **2 GB of LPDDR4X** (one CXMT `CXDB4CBAM-MK-A` / alt `CXDB4ABAM-MK`, 32-bit, 0.6 V I/O for low power and low cost), an **RK817** PMIC
 (charger + fuel gauge) and a microSD slot. **There is no FPGA on the card**: it uses the **Cyclone V FPGA inside the Pocket itself**.
 
 The result is a hybrid system. A core running in the Pocket's FPGA acts as the bridge (video, audio, input) while the
@@ -41,7 +41,7 @@ reference schematics (Radxa Zero 3W, Radxa CM3, Pine64 SOQuartz/PineNote). LPDDR
 
 ## Open issues
 
-1. **Memory (decided):** one **LPDDR4X** package, **Zetta ZD512M32Z42MD1DNQ-053BT** — 2 GB (16 Gbit, 512M × 32 = two x16 channels), 200-ball VFBGA 10 × 14.5 mm, VDDQ 0.6 V, 3732 Mb/s, about **$8.5** on LCSC at 30 pcs. LPDDR4X keeps I/O power low and one package replaces two DDR3L chips. Its data sheet is a one-page addendum without a ball map, so the ball map is assumed to be the standard 200-ball x32 map (as printed in the Micron MT53E1G32D2 data sheet) and **must be confirmed with Zetta before fabrication**. Operating range is 0–70 °C. Alternatives and prices: [docs/MEMORY_OPTIONS.md](docs/MEMORY_OPTIONS.md).
+1. **Memory (decided):** one **LPDDR4X** package, **CXMT `CXDB4CBAM-MK-A`** (compatible alternative: **`CXDB4ABAM-MK`**) — 2 GB (16 Gbit, 512M × 32 = two x16 channels, 1-rank), 200-ball FBGA 10 × 14.5 mm, VDDQ 0.6 V, 3732 Mb/s, LCSC `C20598565` (~$5.50–$11 on Taobao / ~$12–$15 via JLCPCB Global Sourcing). LPDDR4X keeps I/O power low and one package replaces two DDR3L chips; uses the standard JEDEC 200-ball x32 ball map (Micron MT53E1G32D2 reference). Alternatives and prices: [docs/MEMORY_OPTIONS.md](docs/MEMORY_OPTIONS.md).
 2. **Package:** FCCSP-565, 15.5 × 14.4 mm, **0.4 mm outer ring + 0.65 mm inner array** → HDI (laser micro-vias, fine lines). This is the hardest part of the PCB.
 3. **Video format:** the RK3566 exposes **BT.656/BT.1120** parallel output pins (YCbCr 4:2:2, embedded sync), not RGB888 pins. The core in the Pocket converts to RGB. Confirm the VOP output mode in the TRM.
 4. **Power:** the RK3566 + LPDDR4X is a ~2–4 W load; the slot is not guaranteed to supply that → own battery + USB-C.

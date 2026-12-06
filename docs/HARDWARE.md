@@ -11,7 +11,7 @@ flowchart LR
         PF["Pocket FPGA - RR core"]
     end
     PF <--> EDGE["32-pin edge"] <--> LVL["SN74LVC8T245 x3 + 1T45<br/>(slot 3.3/5 V <-> 3.3 V)"] <--> SOC["Rockchip RK3566"]
-    SOC <--> DDR["Zetta ZD512M32Z42MD1DNQ-053BT<br/>LPDDR4X 2 GB / 32-bit"]
+    SOC <--> DDR["CXMT CXDB4CBAM-MK-A<br/>(alt: CXDB4ABAM-MK)<br/>LPDDR4X 2 GB / 32-bit"]
     SOC <--> PMIC["RK817-5 PMIC (I2C)"]
     SD["microSD"] <--> SOC
     USBC["USB-C"] --> PMIC
@@ -47,11 +47,11 @@ Full table: [`hardware/rk3566_pinmap.csv`](../hardware/rk3566_pinmap.csv). Direc
 - The LVC8T245 level shifters handle these rates; the real limit is signal integrity across the connector and capture in the Pocket FPGA **(verify the cartridge bus maximum frequency)**.
 - Audio I2S 48 kHz/16-bit stereo = 1.5 Mbit/s. Realistic target: **320×240 – 640×480 @ 60 Hz**.
 
-## 4. Memory — LPDDR4X, Zetta ZD512M32Z42MD1DNQ-053BT
-- **2 GB (16 Gbit), 512M × 32 = two x16 channels = 32-bit bus**, one die, **200-ball VFBGA 10 × 14.5 mm (seated height ≤ 0.95 mm)**, 1866 MHz / 3732 Mb/s, **0 to +70 °C** (Zetta data sheet addendum). Price ≈ $8.46 at 30 pcs on LCSC (C5140060, snapshot 2026-12-04).
+## 4. Memory — LPDDR4X, CXMT CXDB4CBAM-MK-A (alt: CXDB4ABAM-MK)
+- **2 GB (16 Gbit), 512M × 32 = two x16 channels = 32-bit bus**, single-rank (1 die), **200-ball FBGA 10 × 14.5 mm**, 1866 MHz / 3732 Mb/s. LCSC `C20598565` (~$5.50–$11 on Taobao / ~$12–$15 via JLCPCB Global Sourcing); **`CXDB4ABAM-MK`** is a pin-compatible 2 GB alternative from CXMT.
 - **LPDDR4X: VDD1 = 1.8 V, VDD2 = 1.1 V, VDDQ = 0.6 V** (LPDDR4 mode would use VDDQ = 1.1 V). The RK3566 supports LPDDR4X with DDRPHY_VDDQ = 0.54 / 0.6 / 0.66 V (min/typ/max). The 0.6 V I/O swing is what saves energy versus DDR3L (1.35 V) or LPDDR4 (1.1 V I/O), and one package replaces two DDR3L chips.
 - Single rank: CKE1, CS1 and ODT1 of the SoC stay unused. Signal-to-ball map: [`hardware/memory/rk3566_lpddr4_map.csv`](../hardware/memory/rk3566_lpddr4_map.csv) (67 signals, generated and checked by `tools/gen_ddr_map.py`).
-- **Ball map caveat:** the Zetta document found is a one-page addendum with no ball table. The symbol and footprint use the standard 200-ball x32 dual-channel assignment printed in the Micron MT53E1G32D2 data sheet (Fig. 6, the same 10 × 14.5 mm / 0.8 × 0.65 mm grid). **Confirm with Zetta (full data sheet or supplier) before fabricating.**
+- **Ball map:** uses the standard JEDEC 200-ball x32 dual-channel assignment (Micron MT53E1G32D2 data sheet Fig. 6, 10 × 14.5 mm / 0.8 × 0.65 mm grid), matching CXMT `CXDB4CBAM-MK-A` / `CXDB4ABAM-MK` (verify final datasheet/lot with vendor before assembly).
 - Rails: VDD1 1.8 V, VDD2 1.1 V, VDDQ 0.6 V (also RK3566 DDRPHY_VDDQ): follow the Radxa Zero 3W / CM3 schematics, which use LPDDR4 with the RK817 **(verify when copying the power tree)**.
 - Commercial temperature only (0–70 °C): fine for a handheld cartridge, but keep it away from the SoC hot spot.
 - Controlled impedance, length-matched byte lanes per channel, per Rockchip's layout guide **(guide not yet obtained)**.

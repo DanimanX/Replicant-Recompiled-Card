@@ -67,7 +67,7 @@ def symbol(name, ref, value, footprint, datasheet, desc, left, right, top=(), bo
     return "\n".join(s)
 
 
-# ---- Zetta ZD512M32Z42MD1DNQ-053BT LPDDR4X, 200-ball, x32 (2 channels x16) ------------------------
+# ---- CXMT CXDB4CBAM-MK-A (alt: CXDB4ABAM-MK) LPDDR4X, 200-ball, x32 (2 channels x16, 1-rank) -----
 # Ball map used: standard 200-ball dual-channel x32 map as printed in the Micron MT53E1G32D2 data sheet (Fig. 6).
 # Ball table: hardware/memory/mt53e1g32d2_balls.csv (tools/extract_lpddr4_balls.py, data sheet Rev F 12/2020 Fig. 6).
 LP_ROWS = "A B C D E F G H J K N P R T U V W Y AA AB".split()   # 20 populated rows (L, M have no balls)
@@ -101,9 +101,9 @@ def lp_symbol():
     q4 = (len(pw) + 3) // 4
     units = [("Channel A / Channel B signals", sig("A"), sig("B"), top, ()),
              ("POWER / GROUND / DNU / NC", pw[:q4], pw[q4:2 * q4], pw[2 * q4:3 * q4], pw[3 * q4:])]
-    return multi_symbol("ZD512M32Z42MD1DNQ-053BT", "U", "ZD512M32Z42MD1DNQ-053BT", "rr:TFBGA-200_10x14.5mm_Layout10x20_P0.8x0.65mm",
-                        "https://www.lcsc.com/product-detail/C5140060.html",
-                        "Zetta 2GB (16Gb) LPDDR4X, 512Mx32 (2x16-bit channels), 200-ball VFBGA 10x14.5 mm; ball map = standard 200-ball x32 map taken from the Micron MT53E1G32D2 data sheet Fig. 6 (to be confirmed with Zetta)", units)
+    return multi_symbol("CXDB4CBAM-MK-A", "U", "CXDB4CBAM-MK-A", "rr:TFBGA-200_10x14.5mm_Layout10x20_P0.8x0.65mm",
+                        "https://www.lcsc.com/product-detail/C20598565.html",
+                        "CXMT 2GB (16Gb) LPDDR4X CXDB4CBAM-MK-A (alt: CXDB4ABAM-MK), 512Mx32 (2x16-bit channels, 1-rank), 200-ball FBGA 10x14.5 mm; ball map = standard JEDEC 200-ball x32 (Micron MT53E1G32D2 Fig. 6)", units)
 
 
 # ---- RK3566 (Rockchip datasheet Rev 1.0; ball table extracted by tools/extract_rk3566_balls.py) ----
