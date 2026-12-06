@@ -103,21 +103,31 @@ def half_shell(is_front=True):
     mate_z   = half_low if is_front else back_t
 
     if is_front:
-        body = box(0, 0, 0, CART_W, CART_LOWER_H + 1.0, half_low) + \
-               box(-SIDE_WING, CART_LOWER_H - 1.0, 0, UPPER_W, CART_UPPER_H + 1.0, half_low)
+        # Front half stays 60.5 mm wide so it slides cleanly inside the Analogue Pocket's 61 mm slot rails!
+        body = box(0, 0, 0, CART_W, CART_TOTAL_H, half_low)
     else:
-        # Rear half: mating plane at z = back_t (15.7 mm); lower tongue is 3.9 mm thick,
-        # upper electronics + 705068 LiPo bay (73 mm wide) extends rearward.
-        body = box(0, 0, step_z, CART_W, CART_LOWER_H + 1.0, half_low) + \
-               box(-SIDE_WING, CART_LOWER_H - 1.0, 0, UPPER_W, CART_UPPER_H + 1.0, back_t)
+        # Rear half: mating plane at z = back_t (15.7 mm).
+        #   - Inner 60.5 mm core (z = step_z..back_t) mates flush with front half inside the 61 mm slot rails.
+        #   - Rear 73.0 mm upper battery bay (z = 0..step_z, strictly BEHIND the Pocket's back face!)
+        #     has solid closed side wings so it never collides with the Pocket's 61 mm slot walls!
+        body = box(0, 0, step_z, CART_W, CART_TOTAL_H, half_low) + \
+               box(-SIDE_WING, CART_LOWER_H - 1.0, 0, UPPER_W, CART_UPPER_H + 1.0, step_z + 0.5)
 
     # Cavity & cutout floor Z (leaves FLOOR_T wall on outer face)
     cav_low_z = FLOOR_T if is_front else (step_z + FLOOR_T)
     cav_up_z  = FLOOR_T
 
-    upper_cav = box(-SIDE_WING + WALL, CART_LOWER_H - 1.0, cav_up_z, UPPER_W - 2 * WALL, CART_TOTAL_H - (CART_LOWER_H - 1.0) - FLOOR_T, 18.0)
-
-    sw1_cut = box(CART_W + SIDE_WING - WALL - 1.0, 47.5, mate_z - 4.2, WALL + 2.5, 8.0, 4.6)
+    if is_front:
+        upper_cav = box(WALL, CART_LOWER_H - 1.0, cav_up_z, CART_W - 2 * WALL, CART_TOTAL_H - (CART_LOWER_H - 1.0) - FLOOR_T, 18.0)
+        sw1_cut   = box(CART_W - WALL - 1.0, 47.5, mate_z - 3.6, WALL + 2.0, 8.0, 4.0)
+    else:
+        # Wide 70.3 mm battery cavity in z = FLOOR_T .. step_z - FLOOR_T (closed front wing walls!),
+        # plus 57.8 mm PCB cavity all the way up to mate_z.
+        upper_cav = (
+            box(-SIDE_WING + WALL, CART_LOWER_H - 1.0, FLOOR_T, UPPER_W - 2 * WALL, CART_TOTAL_H - (CART_LOWER_H - 1.0) - FLOOR_T, step_z - 2 * FLOOR_T) +
+            box(WALL, CART_LOWER_H - 1.0, FLOOR_T, CART_W - 2 * WALL, CART_TOTAL_H - (CART_LOWER_H - 1.0) - FLOOR_T, 18.0)
+        )
+        sw1_cut = box(CART_W - WALL - 1.0, 47.5, mate_z - 4.2, SIDE_WING + WALL + 2.5, 8.0, 4.6)
 
     cuts = [
         # Inner PCB cavity (lower portion inside tongue + full deep upper cavity)

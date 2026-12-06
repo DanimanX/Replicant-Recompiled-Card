@@ -57,16 +57,29 @@ module half_shell(is_front = true) {
             // Lower slot tongue (standard GB/GBC 5V geometry - NO GBA notch!)
             translate([0, 0, step_z])
                 cube([cart_w, cart_lower_h + 1.0, half_low]);
-            // Upper electronics + 705068 battery housing (both halves share 73 mm upper width so wings are fully enclosed!)
-            translate([-side_wing, cart_lower_h - 1.0, 0])
-                cube([upper_w, cart_upper_h + 1.0, mate_z]);
+            // Upper electronics + 705068 battery housing:
+            //   - Front half stays 60.5 mm wide to clear Analogue Pocket's 61 mm slot rails!
+            //   - Rear 73 mm upper battery bay sits strictly behind the Pocket's rear face with closed front wing walls.
+            if (is_front) {
+                translate([0, cart_lower_h - 1.0, 0])
+                    cube([cart_w, cart_upper_h + 1.0, mate_z]);
+            } else {
+                translate([0, cart_lower_h - 1.0, step_z])
+                    cube([cart_w, cart_upper_h + 1.0, half_low]);
+                translate([-side_wing, cart_lower_h - 1.0, 0])
+                    cube([upper_w, cart_upper_h + 1.0, step_z + 0.5]);
+            }
         }
         // Inner PCB cavity (lower tongue)
         translate([wall, 12.0, cav_low])
             cube([cart_w - 2*wall, cart_lower_h - 12.0 + 1.0, 18.0]);
-        // Inner upper cavity (70.3 mm inner width to fit 68 mm 705068 LiPo horizontally)
-        translate([-side_wing + wall, cart_lower_h - 1.0, floor_t])
-            cube([upper_w - 2*wall, cart_total_h - (cart_lower_h - 1.0) - floor_t, 18.0]);
+        // Inner upper cavity (57.8 mm PCB core + 70.3 mm closed rear battery bay for 68 mm 705068 LiPo)
+        translate([wall, cart_lower_h - 1.0, floor_t])
+            cube([cart_w - 2*wall, cart_total_h - (cart_lower_h - 1.0) - floor_t, 18.0]);
+        if (!is_front) {
+            translate([-side_wing + wall, cart_lower_h - 1.0, floor_t])
+                cube([upper_w - 2*wall, cart_total_h - (cart_lower_h - 1.0) - floor_t, step_z - 2*floor_t]);
+        }
         // Bottom 32-pin gold edge finger opening (J5)
         translate([3.5, -0.5, cav_low])
             cube([cart_w - 7.0, 13.0, 12.0]);

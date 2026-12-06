@@ -37,31 +37,50 @@ def cyl(x, y, z, d, h, segs=24):
     return m3d.Manifold.cylinder(h, d / 2.0, d / 2.0, segs, False).translate([x, y, z])
 
 
+def rounded_box_xy(w, h, t, r=5.0, segs=12):
+    """Extrude a 2D rounded rectangle [0..w] x [0..h] along Z = 0..t."""
+    pts = []
+    corners = [(w - r, h - r, 0), (r, h - r, 90), (r, r, 180), (w - r, r, 270)]
+    for cx, cy, a0 in corners:
+        for k in range(segs + 1):
+            ang = math.radians(a0 + 90.0 * k / segs)
+            pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
+    cs = m3d.CrossSection([np.array(pts, dtype=np.float64)])
+    return m3d.Manifold.extrude(cs, t)
+
+
 def build_pocket_parts():
     """Accurate Analogue Pocket dimensions: 88.0 x 149.0 x 22.0 mm (centered in X around 44.0).
     Coordinate frame:
       X: 0 .. 88.0 mm (left to right looking at front screen)
       Y: 0 .. 149.0 mm (bottom to top)
-      Z: 0 .. 22.0 mm (back = 0, front screen = +22.0 mm)
-    Rear cartridge slot bay: X = 13.5 .. 74.5 (61 mm wide), Y = 110.0 .. 149.0 (open back above Y=110),
-    recessed 8.5 mm into the back face (Z = 0 .. 8.5 mm).
+      Z: 0 .. 22.0 mm (back face = 0, front screen = +22.0 mm)
+    Rear cartridge slot bay: X = 13.5 .. 74.5 (61 mm wide), Y = 110.0 .. 149.0 (open back),
+    recessed 8.0 mm into the back face (Z = 0 .. 8.0 mm), plus lower enclosed slot Y = 85..112.
     """
     PW, PH, PT = 88.0, 149.0, 22.0
 
-    # Main matte-black Pocket body with recessed rear cartridge bay + lower rear lip (26 mm)
-    body = box(0, 0, 0, PW, PH, PT)
-    # Recessed cartridge bay on rear (Z = 0..8.5, Y = 110..149.5, X = 13.5..74.5)
-    bay_cut = box(13.5, 110.0, -0.5, 61.0, 40.0, 9.0)
-    # Inner deeper slot pocket behind lower rear lip (Y = 85..112, Z = 2.0..10.5)
-    slot_cut = box(13.5, 84.0, 2.0, 61.0, 28.0, 8.5)
-    # Subtle front screen bezel recess
+    # Rounded matte-black Analogue Pocket body
+    body = rounded_box_xy(PW, PH, PT, r=5.5, segs=10)
+    # Recessed cartridge bay on rear (Z = 0..8.0, Y = 110..150, X = 13.5..74.5)
+    bay_cut = box(13.5, 110.0, -0.5, 61.0, 40.5, 8.5)
+    # Inner enclosed lower slot behind rear lip (Y = 84..112, Z = 1.6..9.6)
+    slot_cut = box(13.5, 84.0, 1.6, 61.0, 28.0, 8.0)
+    # Subtle front screen glass bezel recess
     scr_cut = box(6.0, 68.0, PT - 0.6, 76.0, 72.0, 1.0)
-    body = body - (bay_cut + slot_cut + scr_cut)
+    # Rear case screw holes (4 corners on back face Z=0)
+    screws = m3d.Manifold.batch_boolean([
+        cyl(7.0, 10.0, -0.5, 3.0, 2.0, 16),
+        cyl(PW - 7.0, 10.0, -0.5, 3.0, 2.0, 16),
+        cyl(7.0, 80.0, -0.5, 3.0, 2.0, 16),
+        cyl(PW - 7.0, 80.0, -0.5, 3.0, 2.0, 16),
+    ], m3d.OpType.Add)
+    body = body - (bay_cut + slot_cut + scr_cut + screws)
 
-    # Active 3.5" LCD glass panel (glowing retro cyberpunk teal/dark)
+    # Active 3.5" LCD glass panel (glowing retro cyberpunk teal)
     screen = box(9.5, 72.5, PT - 0.55, 69.0, 62.0, 0.45)
 
-    # Controls on front face (+Z = 22.0): D-Pad, 4 ABXY buttons, Start/Select/Home
+    # Controls on front face (+Z = 22.0) + L/R triggers on upper corners
     ctrl = []
     # D-Pad (left, centered at X=21, Y=41)
     ctrl.append(box(17.5, 31.0, PT - 0.2, 7.0, 20.0, 2.2))
@@ -73,15 +92,17 @@ def build_pocket_parts():
     ctrl.append(cyl(44.0, 16.0, PT - 0.2, 6.2, 1.4, 24))
     ctrl.append(cyl(33.5, 16.0, PT - 0.2, 3.8, 1.3, 20))
     ctrl.append(cyl(54.5, 16.0, PT - 0.2, 3.8, 1.3, 20))
-    # Shoulder L/R triggers on upper rear corners
-    ctrl.append(box(0.5, 136.0, 2.5, 12.0, 12.5, 8.0))
-    ctrl.append(box(PW - 12.5, 136.0, 2.5, 12.0, 12.5, 8.0))
+    # Shoulder L/R triggers cleanly framing the cartridge slot
+    ctrl.append(box(1.5, 134.0, 2.0, 10.5, 13.0, 9.0))
+    ctrl.append(box(PW - 12.0, 134.0, 2.0, 10.5, 13.0, 9.0))
+    # Side power + volume buttons (left side)
+    ctrl.append(box(-0.8, 62.0, 9.0, 1.5, 14.0, 4.0))
     controls = m3d.Manifold.batch_boolean(ctrl, m3d.OpType.Add)
 
     return [
-        (manifold_to_tris(body),     (26, 28, 34),   0.18),  # Matte black Pocket shell
-        (manifold_to_tris(controls), (42, 46, 56),   0.25),  # Dark graphite buttons
-        (manifold_to_tris(screen),   (16, 175, 195), 0.55),  # Lit 3.5" LCD screen
+        (manifold_to_tris(body),     (30, 33, 42),   0.20),  # Matte dark Analogue Pocket shell
+        (manifold_to_tris(controls), (50, 55, 68),   0.28),  # Graphite buttons & L/R triggers
+        (manifold_to_tris(screen),   (16, 185, 205), 0.55),  # Lit 3.5" LCD screen
     ]
 
 
@@ -183,21 +204,18 @@ def main():
     back_asm[:, :, 2] = back_asm[:, :, 2] - 15.7
     cart = np.concatenate([front_asm, back_asm], axis=0)
 
-    # Position cartridge inside Analogue Pocket rear slot:
-    #   X centered on Pocket X=44.0 (cart width 60.5 -> offset +13.75 mm)
-    #   Y bottom inserted at Y=86.0 (lower 26mm tongue inside rear lip, upper 53mm bay rises to Y=165.0 -> +16mm above Pocket top!)
-    #   Z front face of cart sits against slot inner wall Z=8.5 (cart front_z=3.9 -> offset +4.6 mm, rear bulge protrudes cleanly behind Z=0!)
+    # Position cartridge cleanly inside Analogue Pocket rear slot:
+    #   X centered on Pocket X=44.0 (cart core width 60.5 -> offset +13.75 mm)
+    #   Y bottom inserted at Y=86.0 (lower 26mm tongue inside rear lip, upper bay rises to Y=165.0)
+    #   Z front face of cart sits flush at Z=7.9 inside the 8.0mm deep slot (offset +4.0 mm),
+    #     so the 73mm rear battery bay starts at Z = -0.0 mm (flush against Pocket's flat rear face, ZERO clipping!)
     cart[:, :, 0] += (88.0 - 60.5) / 2.0
     cart[:, :, 1] += 86.0
-    cart[:, :, 2] += 4.6
+    cart[:, :, 2] += 4.0
 
-    # Also add the 2 protruding 3.5mm TRS MIDI jack collars + USB-C metal rim on top of the cartridge for visual clarity!
-    jacks = m3d.Manifold.batch_boolean([
-        cyl(13.75 + 43.3, 86.0 + 79.0, 4.6 - 2.5, 5.2, 2.2, 24).rotate([-90, 0, 0]).translate([0, 0, 0]),
-    ], m3d.OpType.Add)
-    # Proper Y-oriented cylinders at top edge Y = 165.0:
-    j1_c = m3d.Manifold.cylinder(2.2, 2.6, 2.6, 24, False).rotate([-90, 0, 0]).translate([13.75 + 60.5 - 43.3, 164.5, 4.6 - 2.5])
-    j2_c = m3d.Manifold.cylinder(2.2, 2.6, 2.6, 24, False).rotate([-90, 0, 0]).translate([13.75 + 60.5 - 53.8, 164.5, 4.6 - 2.5])
+    # Highlighted 3.5mm TRS MIDI jack collars protruding on top of the cartridge at Y = 165.0
+    j1_c = m3d.Manifold.cylinder(2.2, 2.6, 2.6, 24, False).rotate([-90, 0, 0]).translate([13.75 + 60.5 - 43.3, 164.5, 4.0 - 2.5])
+    j2_c = m3d.Manifold.cylinder(2.2, 2.6, 2.6, 24, False).rotate([-90, 0, 0]).translate([13.75 + 60.5 - 53.8, 164.5, 4.0 - 2.5])
     jacks_tris = manifold_to_tris(j1_c + j2_c)
 
     parts.append((cart, (82, 58, 142), 0.30))         # Cyberpunk purple/indigo RR Card shell

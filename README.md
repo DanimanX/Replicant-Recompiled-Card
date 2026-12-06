@@ -84,18 +84,18 @@ GPL-3.0 (see `LICENSE`).
 | <img src="docs/media/shell_spin.gif" width="360" alt="3D spin of the RR Card cartridge shell"> | <img src="docs/media/pocket_inserted.gif" width="360" alt="3D spin of the RR Card inserted into the Analogue Pocket"> |
 
 Parametric 2-part enclosure sized for the **Analogue Pocket** cartridge bay (`60.5 mm` lower slot tongue × `73.0 mm` upper bay × `79.0 mm` total height, `7.8 mm` lower tongue preserving the 5 V sense shoulder, `19.6 mm` rear upper bay for RK3566 + Al spreader + **705068 2500–2800 mAh LiPo** mounted horizontally), with exact cutouts for `J6` (microSD + finger crescent), `J4` (USB-C), **`J7` / `J8` (2× 3.5 mm TRS MIDI IN/OUT)**, side-edge `SW1` (POWER), `J5` (32-pin gold edge fingers), RK3566/LPDDR4X cooling vents, M2.5 screw bosses, and **RR Card + Replicant Star** engraving on the front face:
-- [rr_card_shell_front.stl](hardware/shell/rr_card_shell_front.stl) — Front half (9.07 cm³, watertight manifold)
-- [rr_card_shell_back.stl](hardware/shell/rr_card_shell_back.stl) — Rear half with horizontal 705068 LiPo retention ribs & vents (11.82 cm³, watertight manifold)
+- [rr_card_shell_front.stl](hardware/shell/rr_card_shell_front.stl) — Front half (7.95 cm³, watertight manifold; 60.5 mm width clears Pocket 61 mm slot rails)
+- [rr_card_shell_back.stl](hardware/shell/rr_card_shell_back.stl) — Rear half with closed 73 mm horizontal 705068 LiPo bay, retention ribs & vents (13.10 cm³, watertight manifold)
 - [rr_card_shell_pair.stl](hardware/shell/rr_card_shell_pair.stl) — Both halves side-by-side ready for slicing (PLA/PETG/Resin, 0.16 mm layer height, no supports)
 - [rr_card_shell.scad](hardware/shell/rr_card_shell.scad) — Parametric OpenSCAD source (also reproducible via `tools/gen_shell.py`)
 
 ## Board preview (v0.9 — 8-layer PCB, 100% routed, 0 DRC errors, MIDI TRS IN/OUT)
 
-![3D render of the routed Replicant Recompiled Card PCB](docs/media/pcb_spin.gif)
+![3D render of the routed Replicant Recompiled Card PCB](docs/media/pcb_spin.gif?v=0.9)
 
 | Top (`F.Cu`) | Bottom (`B.Cu`) |
 |---|---|
-| ![PCB Top View](docs/media/pcb_top.png) | ![PCB Bottom View](docs/media/pcb_bottom.png) |
+| ![PCB Top View](docs/media/pcb_top.png?v=0.9) | ![PCB Bottom View](docs/media/pcb_bottom.png?v=0.9) |
 
 Generated with `tools/gen_pcb.py`, `tools/patch_pcb_midi.py`, Freerouting, `tools/ddr_router.cpp` + `tools/route_ddr.py`, and `tools/route_remaining.cpp` + `tools/route_remaining.py` (8-layer 0.025 mm incremental router with POFV-preserving rip-up & reroute), rendered with `kicad-cli pcb render`.
 
