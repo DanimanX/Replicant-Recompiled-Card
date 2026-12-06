@@ -63,14 +63,14 @@ module half_shell(is_front = true) {
         // Bottom 32-pin gold edge finger opening (J5)
         translate([3.5, -0.5, cav_low])
             cube([cart_w - 7.0, 13.0, 10.0]);
-        // Left side USB-C charging/debug port (J4: pcb_y = 52.0 -> shell_y = 25.5)
-        translate([-1.0, 20.5, cav_low])
-            cube([wall + 2.0, 10.0, 4.2]);
         // Top edge microSD slot (J6: pcb_x = 14.0 -> shell_x = 15.5, width 16.0 mm) + finger crescent
         translate([7.5, cart_total_h - floor_t - 1.0, mate_z - 3.0])
             cube([16.0, floor_t + 2.0, 3.5]);
         translate([15.5, cart_total_h - 0.3, mate_z - 1.5])
             rotate([90, 0, 0]) cylinder(r = 4.5, h = 3.0, center = true, $fn = 24);
+        // Top edge USB-C charging/debug port (J4: pcb_x = 33.5 -> shell_x = 35.0, accessible while playing!)
+        translate([29.8, cart_total_h - floor_t - 1.0, mate_z - 4.4])
+            cube([10.4, floor_t + 2.0, 4.8]);
         // Top edge POWER button opening (SW1: pcb_x = 50.0 -> shell_x = 51.5)
         translate([48.0, cart_total_h - floor_t - 1.0, mate_z - 3.8])
             cube([7.0, floor_t + 2.0, 4.2]);
@@ -83,14 +83,17 @@ module half_shell(is_front = true) {
             translate([cart_w / 2, 41.0, -0.01]) mirror([1, 0, 0])
                 linear_extrude(0.55) text("BY DANIMANX", size = 2.6, halign = "center", font = "Liberation Sans");
         }
-        // Rear half: top edge vent slots + rear cooling vents over RK3566/LPDDR4X
+        // Rear half: rear cooling vents over RK3566/LPDDR4X + upper side vents (clears top USB-C)
         if (!is_front) {
-            for (i = [0:3])
-                translate([27.5 + i*4.5, cart_total_h - floor_t - 0.5, floor_t + 1.2])
-                    cube([2.0, floor_t + 1.0, back_t - floor_t - 2.4]);
             for (i = [0:4])
                 translate([15.25 + i*7.0, 46.0, -0.5])
                     cube([2.2, 22.0, floor_t + 1.0]);
+            for (i = [0:2]) {
+                translate([-0.5, 50.0 + i*6.0, floor_t + 1.2])
+                    cube([wall + 1.2, 2.4, back_t - floor_t - 2.6]);
+                translate([cart_w - wall - 0.7, 50.0 + i*6.0, floor_t + 1.2])
+                    cube([wall + 1.2, 2.4, back_t - floor_t - 2.6]);
+            }
         }
         // M2.5 screw bosses through-holes
         for (mx = [7.0, cart_w - 7.0]) {

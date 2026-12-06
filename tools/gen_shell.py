@@ -117,11 +117,11 @@ def half_shell(is_front=True):
         box(WALL, CART_LOWER_H - 1.0, cav_up_z, CART_W - 2 * WALL, CART_TOTAL_H - (CART_LOWER_H - 1.0) - FLOOR_T, 14.0),
         # Bottom 32-pin gold edge finger opening (J5)
         box(3.5, -0.5, cav_low_z, CART_W - 7.0, 13.0, 10.0),
-        # Left side USB-C cutout (J4: pcb_y = 52.0 -> shell_y = 25.5)
-        box(-1.0, 20.5, cav_low_z, WALL + 2.0, 10.0, 4.2),
         # Top edge microSD slot (J6: pcb_x = 14.0 -> shell_x = 15.5) + finger crescent
         box(7.5, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.0, 16.0, FLOOR_T + 2.0, 3.5),
         cyl(0, 0, 0, 9.0, 3.0, 24).rotate([90, 0, 0]).translate([15.5, CART_TOTAL_H + 1.2, mate_z - 1.5]),
+        # Top edge USB-C charging/debug port (J4: pcb_x = 33.5 -> shell_x = 35.0, accessible while playing!)
+        box(29.8, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 4.4, 10.4, FLOOR_T + 2.0, 4.8),
         # Top edge POWER button opening (SW1: pcb_x = 50.0 -> shell_x = 51.5)
         box(48.0, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.8, 7.0, FLOOR_T + 2.0, 4.2),
         # M2.5 screw bosses through-holes
@@ -136,11 +136,12 @@ def half_shell(is_front=True):
         for gy in (18.0, 21.0, 24.0):
             cuts.append(box(12.0, gy, -0.05, CART_W - 24.0, 1.1, 0.60))
     else:
-        # Rear half: top edge vent slots + rear cooling vents over RK3566/LPDDR4X
-        for i in range(4):
-            cuts.append(box(27.5 + i * 4.5, CART_TOTAL_H - FLOOR_T - 0.5, FLOOR_T + 1.2, 2.0, FLOOR_T + 1.0, back_t - FLOOR_T - 2.4))
+        # Rear half: rear cooling vents over RK3566/LPDDR4X + upper side vents (clears top USB-C)
         for i in range(5):
             cuts.append(box(15.25 + i * 7.0, 46.0, -0.5, 2.2, 22.0, FLOOR_T + 1.0))
+        for i in range(3):
+            cuts.append(box(-0.5, 50.0 + i * 6.0, FLOOR_T + 1.2, WALL + 1.2, 2.4, back_t - FLOOR_T - 2.6))
+            cuts.append(box(CART_W - WALL - 0.7, 50.0 + i * 6.0, FLOOR_T + 1.2, WALL + 1.2, 2.4, back_t - FLOOR_T - 2.6))
 
     shell = body - m3d.Manifold.batch_boolean(cuts, m3d.OpType.Add)
 
