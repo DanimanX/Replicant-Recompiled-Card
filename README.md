@@ -91,11 +91,11 @@ Parametric 2-part enclosure sized for the **Analogue Pocket** cartridge bay (`60
 
 ## Board preview (v0.9 — 8-layer PCB, 100% routed, 0 DRC errors, MIDI TRS IN/OUT)
 
-![3D render of the routed Replicant Recompiled Card PCB](docs/media/pcb_spin.gif?v=0.9)
+![3D render of the routed Replicant Recompiled Card PCB](docs/media/pcb_spin.gif?v=0.91)
 
 | Top (`F.Cu`) | Bottom (`B.Cu`) |
 |---|---|
-| ![PCB Top View](docs/media/pcb_top.png?v=0.9) | ![PCB Bottom View](docs/media/pcb_bottom.png?v=0.9) |
+| ![PCB Top View](docs/media/pcb_top.png?v=0.91) | ![PCB Bottom View](docs/media/pcb_bottom.png?v=0.91) |
 
 Generated with `tools/gen_pcb.py`, `tools/patch_pcb_midi.py`, Freerouting, `tools/ddr_router.cpp` + `tools/route_ddr.py`, and `tools/route_remaining.cpp` + `tools/route_remaining.py` (8-layer 0.025 mm incremental router with POFV-preserving rip-up & reroute), rendered with `kicad-cli pcb render`.
 
@@ -103,4 +103,4 @@ Generated with `tools/gen_pcb.py`, `tools/patch_pcb_midi.py`, Freerouting, `tool
 - **Stack-up:** **8 layers / 1.2 mm ENIG + POFV** (`JLC08121H-3313`: `F.Cu / In1.Cu [GND] / In2.Cu / In3.Cu / In4.Cu / In5.Cu / In6.Cu [GND] / B.Cu`), **In1.Cu and In6.Cu are 100% solid GND planes** (0 signal tracks on plane layers), `0.26–0.30 / 0.15 mm` filled via-in-pad (POFV), `0.092–0.14 mm` traces.
 - **Routing completeness:** **416 / 416 nets routed (100.0%, `0` unconnected)** — all **68 / 68 LPDDR4X + DRAM_ZQ nets** (including all 6 differential pairs `A_CLK`, `A_DQS0`, `A_DQS1`, `B_CLK`, `B_DQS0`, `B_DQS1`), **MIDI IN/OUT (`UART8_M0`)**, and all **348 / 348 power & signal nets** closed.
 - **DRC violations:** **`0` real DRC errors** (`0` clearance, `0` shorts, `0` hole-to-hole / hole-clearance, `0` dangling tracks/vias; only the expected `copper_edge_clearance` warnings on the J5 Analogue Pocket gold edge fingers remain).
-- **Manufacturing files (`hardware/jlcpcb/`):** ready-to-upload `ReplicantRecompiledCard_v0.7_8L_gerbers.zip` (8-layer Gerbers + Excellon drills), `bom_jlcpcb.csv` (187 parts with LCSC #s including CXMT `CXDB4CBAM-MK-A` `C20598565`, dual 3.5 mm TRS MIDI jacks, and auto-power-on `BSS138` circuit; 705068 LiPo battery excluded from BOM), `cpl_jlcpcb.csv` (187 placements), and `drc_report.json`. See [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
+- **Manufacturing files (`hardware/jlcpcb/`):** ready-to-upload `ReplicantRecompiledCard_v0.7_8L_gerbers.zip` (8-layer Gerbers + Excellon drills), `bom_jlcpcb.csv` (186 parts with LCSC #s including CXMT `CXDB4CBAM-MK-A` `C20598565`, dual 3.5 mm TRS MIDI jacks, and auto-power-on `BSS138` circuit; 705068 LiPo battery excluded from BOM), `cpl_jlcpcb.csv` (186 placements), and `drc_report.json`. See [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).

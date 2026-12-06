@@ -190,10 +190,10 @@ def sheet_pmic():
            "24": "VSYS", "25": "SW3", "26": "VCC_1V1", "27": "FB3", "66": "VSYS", "65": "SW4", "64": "VCC_3V3",
            "22": "VSYS", "23": "VCCA_0V9", "21": "VCCA_1V8", "20": "VDDQ_0V6", "28": "VCC_1V8", "29": "VCC_SD",
            "30": "VSYS", "31": "LDO6_OUT", "4": "VSYS", "3": "LDO7_OUT", "5": "LDO8_OUT", "6": "LDO9_OUT",
-           "33": "VSYS", "32": "SPKP", "34": "SPKN", "35": "CPVSS", "36": "CPN", "37": "CPP", "38": "CPVDD",
+           "33": "VSYS", "35": "CPVSS", "36": "CPN", "37": "CPP", "38": "CPVDD",
            "39": "HP_L", "40": "HP_SNS", "41": "HP_R", "14": "I2S1_LRCK", "15": "I2S1_SCLK", "16": "I2S1_MCLK",
            "17": "I2S1_SDO", "18": "I2S1_SDI", "48": "VCC_1P8D", "44": "VCC_1P8A", "69": "GND"}
-    nc = ["60", "42", "43", "19"]
+    nc = ["60", "42", "43", "19", "32", "34"]
     pg.put("rr:RK817-5", "U8", "RK817-5", "rr:QFN-68-1EP_7x7mm_P0.35mm_EP5.49x5.49mm", 20, 20, 1, lab, nc,
            "https://www.rock-chips.com")
     y = 190
@@ -225,7 +225,6 @@ def sheet_pmic():
            labels={"1": "WAKE_GATE", "2": "GND", "3": "PMIC_PWRON"})
     pg.put("Connector_Generic:Conn_01x02", "J1", "JST-PH 2P (BAT +/-)", FP["jst2"], 300, 190,
            labels={"1": "VBAT", "2": "BAT_N"})
-    pg.put("Connector_Generic:Conn_01x02", "J2", "SPEAKER", FP["jst2"], 320, 190, labels={"1": "SPKP", "2": "SPKN"})
     pg.put("Connector_Generic:Conn_01x04", "J3", "HEADPHONE L/R/SNS/GND",
            "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical", 340, 190,
            labels={"1": "HP_L", "2": "HP_R", "3": "HP_SNS", "4": "GND"})
