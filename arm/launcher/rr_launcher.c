@@ -90,14 +90,18 @@ int main(int argc, char **argv) {
     const char *fb_dev    = "/dev/fb0";
     const char *ports_dir = "/ports";
     const char *dump_ppm  = NULL;
+    int         dump_sel  = 0;
+    const char *dump_msg  = NULL;
 
     for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "--uart") == 0 && i + 1 < argc)      uart_dev  = argv[++i];
-        else if (strcmp(argv[i], "--fb") == 0 && i + 1 < argc)   fb_dev    = argv[++i];
-        else if (strcmp(argv[i], "--ports") == 0 && i + 1 < argc) ports_dir = argv[++i];
+        if (strcmp(argv[i], "--uart") == 0 && i + 1 < argc)        uart_dev  = argv[++i];
+        else if (strcmp(argv[i], "--fb") == 0 && i + 1 < argc)     fb_dev    = argv[++i];
+        else if (strcmp(argv[i], "--ports") == 0 && i + 1 < argc)  ports_dir = argv[++i];
         else if (strcmp(argv[i], "--dump-ppm") == 0 && i + 1 < argc) dump_ppm = argv[++i];
+        else if (strcmp(argv[i], "--select") == 0 && i + 1 < argc) dump_sel  = atoi(argv[++i]);
+        else if (strcmp(argv[i], "--status") == 0 && i + 1 < argc) dump_msg  = argv[++i];
         else if (strcmp(argv[i], "--help") == 0) {
-            printf("Usage: %s [--uart /dev/ttyS2|none] [--fb /dev/fb0] [--ports /ports] [--dump-ppm out.ppm]\n", argv[0]);
+            printf("Usage: %s [--uart /dev/ttyS2|none] [--fb /dev/fb0] [--ports /ports] [--dump-ppm out.ppm] [--select N] [--status MSG]\n", argv[0]);
             return 0;
         }
     }
@@ -112,7 +116,8 @@ int main(int argc, char **argv) {
     rr_fb_open(&fb, fb_dev);
 
     if (dump_ppm) {
-        rr_fb_render_menu(&fb, &ports, 0, 0, 1, NULL);
+        if (dump_sel < 0 || dump_sel >= ports.count) dump_sel = 0;
+        rr_fb_render_menu(&fb, &ports, dump_sel, 0, 1, dump_msg);
         int rc = rr_fb_dump_ppm(&fb, dump_ppm);
         rr_fb_close(&fb);
         return rc == 0 ? 0 : 1;
