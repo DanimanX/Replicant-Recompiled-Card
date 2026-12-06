@@ -3,6 +3,7 @@ RR_LAUNCHER_SITE_METHOD = local
 RR_LAUNCHER_LICENSE = GPL-3.0-or-later
 
 define RR_LAUNCHER_BUILD_CMDS
+	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) clean
 	$(TARGET_MAKE_ENV) $(MAKE) -C $(@D) CC="$(TARGET_CC)" CFLAGS="$(TARGET_CFLAGS) -std=c11" rr-launcher
 endef
 
