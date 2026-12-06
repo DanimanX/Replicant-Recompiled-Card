@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/logo.svg" width="220" alt="Replicant Recompiled Card"></p>
+<p align="center"><img src="assets/logo.svg" width="220" alt="RR Card — Replicant Recompiled Card"></p>
 
-# Replicant Recompiled Card
+# RR Card — Replicant Recompiled Card
 
-### RR — By DanimanX
+### By DanimanX
 
 An open-hardware **ARM co-processor cartridge for the Analogue Pocket**. It carries a **Rockchip RK3566** SoC
 (4× Cortex-A55, Mali-G52 2EE) with **2 GB of LPDDR4X** (one CXMT `CXDB4CBAM-MK-A` / alt `CXDB4ABAM-MK`, 32-bit, 0.6 V I/O for low power and low cost), an **RK817** PMIC
@@ -60,7 +60,19 @@ arm/           (pending) minimal Linux image + recompiled-game launcher
 
 ## License
 
-GPL-3.0 (see `LICENSE`). Dragon Ball and Mega Man are trademarks of their owners; the logo is an original tribute and is not affiliated.
+GPL-3.0 (see `LICENSE`).
+
+## 3D-Printable Cartridge Shell (`hardware/shell/`)
+
+![3D Cartridge Shell Preview](docs/media/shell_preview.png)
+
+<p align="center"><img src="docs/media/shell_spin.gif" width="420" alt="3D spin of the RR Card cartridge shell"></p>
+
+Parametric 2-part enclosure sized for the **Analogue Pocket** cartridge bay (`60.5 × 79.0 mm`, `7.8 mm` lower slot tongue preserving the 5 V sense shoulder, `14.6 mm` rear upper bay for RK3566 + Al spreader + 503035 LiPo), with exact cutouts for `J4` (USB-C), `J6` (microSD + finger crescent), `SW1` (POWER), `J5` (32-pin gold edge fingers), RK3566/LPDDR4X cooling vents, M2.5 screw bosses, and **RR Card + Replicant Star** engraving on the front face:
+- [rr_card_shell_front.stl](hardware/shell/rr_card_shell_front.stl) — Front half (8.07 cm³, watertight manifold)
+- [rr_card_shell_back.stl](hardware/shell/rr_card_shell_back.stl) — Rear half with LiPo 503035 retention ribs & vents (9.32 cm³, watertight manifold)
+- [rr_card_shell_pair.stl](hardware/shell/rr_card_shell_pair.stl) — Both halves side-by-side ready for slicing (PLA/PETG/Resin, 0.16 mm layer height, no supports)
+- [rr_card_shell.scad](hardware/shell/rr_card_shell.scad) — Parametric OpenSCAD source (also reproducible via `tools/gen_shell.py`)
 
 ## Board preview (v0.7 — 8-layer PCB, 100% routed, 0 DRC errors)
 

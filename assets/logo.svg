@@ -1,24 +1,115 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Replicant Recompiled Card logo">
-  <title>Replicant Recompiled Card — RR</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="RR Card — Replicant Recompiled Card logo">
+  <title>RR Card — Replicant Star Logo</title>
   <defs>
-    <linearGradient id="armor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#3b6fd8"/><stop offset="1" stop-color="#1b3a8a"/>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05020B"/>
+      <stop offset="55%" stop-color="#0A0614"/>
+      <stop offset="100%" stop-color="#140724"/>
     </linearGradient>
+    <linearGradient id="cartStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00F5FF"/>
+      <stop offset="50%" stop-color="#A846FF"/>
+      <stop offset="100%" stop-color="#FF1080"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#00F5FF"/>
+      <stop offset="52%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#FF1080"/>
+    </linearGradient>
+    <linearGradient id="starInner" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF1080"/>
+      <stop offset="100%" stop-color="#A846FF"/>
+    </linearGradient>
+    <linearGradient id="rrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00F5FF"/>
+      <stop offset="50%" stop-color="#E6FCFF"/>
+      <stop offset="100%" stop-color="#FF1080"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="100%" stop-color="#FFAE24"/>
+    </linearGradient>
+    <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00F5FF" stop-opacity="0.45"/>
+      <stop offset="45%" stop-color="#A846FF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#05020B" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="neonGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="scanlines" width="4" height="6" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1" fill="#00F5FF" fill-opacity="0.05"/>
+    </pattern>
   </defs>
-  <rect width="512" height="512" rx="72" fill="#0d1020"/>
-  <!-- cartridge outline (Analogue Pocket style, notched bottom) -->
-  <path d="M96 56h320a24 24 0 0 1 24 24v312l-28 40H100l-28-40V80a24 24 0 0 1 24-24z" fill="#161b33" stroke="#e4262c" stroke-width="8"/>
-  <!-- original X-style hunter helmet silhouette (visor + crest) -->
-  <path d="M256 96c-62 0-104 46-104 104v42c0 22 14 40 34 46l22 8h96l22-8c20-6 34-24 34-46v-42c0-58-42-104-104-104z" fill="url(#armor)" stroke="#8fb4ff" stroke-width="5"/>
-  <path d="M256 70l22 36h-44z" fill="#e4262c"/>
-  <path d="M184 196h144l-14 52h-116z" fill="#0d1020" stroke="#7df9ff" stroke-width="4"/>
-  <path d="M200 214h112" stroke="#7df9ff" stroke-width="6" stroke-linecap="round"/>
-  <!-- RR (red ribbon style) -->
-  <g fill="#e4262c" font-family="Impact,'Arial Black',sans-serif" font-weight="900">
-    <text x="256" y="372" font-size="108" text-anchor="middle" letter-spacing="-4">RR</text>
+
+  <!-- Outer rounded badge -->
+  <rect width="512" height="512" rx="76" fill="url(#bgGrad)"/>
+  <rect width="512" height="512" rx="76" fill="url(#scanlines)"/>
+
+  <!-- Cartridge body outline (Analogue Pocket silhouette) -->
+  <path d="M98 48 H414 A22 22 0 0 1 436 70 V394 L406 436 H106 L76 394 V70 A22 22 0 0 1 98 48 Z"
+        fill="#0A0614" stroke="url(#cartStroke)" stroke-width="7"/>
+  <!-- Inner tech bevel -->
+  <path d="M110 64 H402 A12 12 0 0 1 414 76 V386 L392 418 H120 L98 386 V76 A12 12 0 0 1 110 64 Z"
+        fill="none" stroke="#00F5FF" stroke-opacity="0.25" stroke-width="2"/>
+
+  <!-- Top grip ribs (cartridge aesthetic) -->
+  <g stroke="#A846FF" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round">
+    <line x1="142" y1="84" x2="370" y2="84"/>
+    <line x1="166" y1="94" x2="346" y2="94"/>
   </g>
-  <path d="M120 392h272" stroke="#7df9ff" stroke-width="4"/>
-  <text x="256" y="424" font-family="Menlo,monospace" font-size="20" fill="#8fb4ff" text-anchor="middle" letter-spacing="3">RECOMPILED CARD</text>
-  <!-- gold fingers -->
-  <g fill="#d4af37"><rect x="140" y="448" width="12" height="20"/><rect x="164" y="448" width="12" height="20"/><rect x="188" y="448" width="12" height="20"/><rect x="212" y="448" width="12" height="20"/><rect x="236" y="448" width="12" height="20"/><rect x="260" y="448" width="12" height="20"/><rect x="284" y="448" width="12" height="20"/><rect x="308" y="448" width="12" height="20"/><rect x="332" y="448" width="12" height="20"/><rect x="356" y="448" width="12" height="20"/></g>
+
+  <!-- Replicant Star Halo -->
+  <circle cx="256" cy="196" r="108" fill="url(#starHalo)"/>
+
+  <!-- Replicant Star (cyberpunk 8-point geometric star + orbital ring) -->
+  <g transform="translate(256, 196)">
+    <!-- Subtle tech orbital ring -->
+    <circle r="76" fill="none" stroke="#00F5FF" stroke-opacity="0.32" stroke-width="2" stroke-dasharray="10 6"/>
+    <circle r="56" fill="none" stroke="#FF1080" stroke-opacity="0.40" stroke-width="1.5"/>
+
+    <!-- Secondary diagonal 4-point star -->
+    <polygon points="0,-54 14,-14 54,0 14,14 0,54 -14,14 -54,0 -14,-14"
+             transform="rotate(45)"
+             fill="url(#starInner)" fill-opacity="0.85" stroke="#FF1080" stroke-width="2"/>
+
+    <!-- Primary sharp 4-point Replicant Star -->
+    <polygon points="0,-96 20,-20 96,0 20,20 0,96 -20,20 -96,0 -20,-20"
+             fill="url(#starGrad)" stroke="#FFFFFF" stroke-width="2.5" filter="url(#neonGlow)"/>
+
+    <!-- Inner dark prism core + amber spark -->
+    <polygon points="0,-24 14,0 0,24 -14,0" fill="#05020B" stroke="#00F5FF" stroke-width="2"/>
+    <circle r="6" fill="#FFAE24"/>
+  </g>
+
+  <!-- Title: RR CARD -->
+  <g font-family="'Montserrat','Arial Black',Impact,sans-serif" font-weight="900" text-anchor="middle">
+    <text x="256" y="362" font-size="82" letter-spacing="4" fill="url(#rrGrad)" filter="url(#neonGlow)">RR CARD</text>
+  </g>
+
+  <!-- Neon divider line -->
+  <line x1="126" y1="382" x2="386" y2="382" stroke="url(#cartStroke)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Subtitle -->
+  <text x="256" y="408" font-family="'JetBrains Mono','Menlo',monospace" font-size="16" font-weight="700"
+        fill="#00F5FF" fill-opacity="0.9" text-anchor="middle" letter-spacing="4">REPLICANT RECOMPILED</text>
+
+  <!-- Gold cartridge edge fingers -->
+  <g fill="url(#goldGrad)">
+    <rect x="132" y="448" width="12" height="24" rx="2"/>
+    <rect x="156" y="448" width="12" height="24" rx="2"/>
+    <rect x="180" y="448" width="12" height="24" rx="2"/>
+    <rect x="204" y="448" width="12" height="24" rx="2"/>
+    <rect x="228" y="448" width="12" height="24" rx="2"/>
+    <rect x="252" y="448" width="12" height="24" rx="2"/>
+    <rect x="276" y="448" width="12" height="24" rx="2"/>
+    <rect x="300" y="448" width="12" height="24" rx="2"/>
+    <rect x="324" y="448" width="12" height="24" rx="2"/>
+    <rect x="348" y="448" width="12" height="24" rx="2"/>
+    <rect x="372" y="448" width="12" height="24" rx="2"/>
+  </g>
 </svg>
