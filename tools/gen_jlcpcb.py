@@ -27,7 +27,7 @@ LCSC_MAP = {
     "RK3566": ("RK3566", "C2943786"),
     "CXDB4CBAM-MK-A": ("CXDB4CBAM-MK-A", "C20598565"),
     "RK817-5": ("RK817-5", "C2891358"),
-    "SN74LVC8T245PW": ("SN74LVC8T245PWR", "C13125"),
+    "SN74LVC8T245PW": ("SN74LVC8T245PWR", "C27643"),
     "SN74LVC1T45DBV": ("SN74LVC1T45DBVR", "C7843"),
     # Crystals
     "24 MHz": ("X322524MLB4SI", "C9002"),
@@ -35,9 +35,9 @@ LCSC_MAP = {
     # Connectors & Switch
     "USB-C": ("TYPE-C-31-M-12", "C165948"),
     "microSD": ("TF-01A / DM3AT-SF-PEJM5", "C91145"),
-    "BATTERY +/TS/-": ("B3B-PH-K-S", "C131338"),
+    "BATTERY +/TS/-": ("PH-3A", "C2320"),
     "SPEAKER": ("B2B-PH-K-S", "C131337"),
-    "HEADPHONE L/R/SNS/GND": ("PinHeader 1x04 P1.27mm", ""),
+    "HEADPHONE L/R/SNS/GND": ("1271WV-4P", "C7470080"),
     "POWER": ("TS-1187A-B-A-B / PTS645", "C318884"),
     # Inductors (2520 / 1008 0.47uH power inductors)
     "0.47uH 2.5A": ("CKCS252010-R47M", "C167218"),
@@ -58,7 +58,7 @@ LCSC_MAP = {
     "100k": ("0402WGF1003TCE", "C25741"),
     "10k": ("0402WGF1002TCE", "C25744"),
     "10k 1%": ("0402WGF1002TCE", "C25744"),
-    "10m 1%": ("RL0402FR-070R01L", "C2908688"),
+    "10m 1%": ("HoCS0402-1/4W-10mR-1%", "C3024467"),
     "22k": ("0402WGF2202TCE", "C25768"),
     "240R 1%": ("0402WGF2400TCE", "C25093"),
     "3.74k 1%": ("0402WGF3741TCE", "C25892"),
