@@ -1,17 +1,23 @@
-// Replicant Recompiled Card (RR Card v0.7) — By DanimanX — Parametric 3D-Printable Enclosure (OpenSCAD)
+// Replicant Recompiled Card (RR Card v0.9) — By DanimanX — Parametric 3D-Printable Enclosure (OpenSCAD)
 // Fits standard Analogue Pocket / Game Boy cartridge slot (5V sense shoulder preserved!)
+// Updated for:
+//   - 2x top-edge 3.5mm TRS MIDI IN/OUT jacks (J7 @ pcb_x=41.8, J8 @ pcb_x=52.3)
+//   - Shifted top-edge USB-C (J4 @ pcb_x=29.5) + right-edge POWER button (SW1 @ pcb_y=26.0)
+//   - High-capacity 705068 LiPo battery (7.0 x 50 x 68 mm, 2500-2800 mAh, 2-pin JST-PH 2.0mm) mounted horizontally in rear bay
 // Print in PLA/PETG/Resin (0.16 mm layer height, no supports needed when laid flat).
 
 $fn = 36;
 
 // External Cartridge Dimensions (mm)
-cart_w        = 60.5;   // Fits 61.0 mm Pocket cartridge bay cleanly
-cart_lower_h  = 39.0;   // Portion inserted inside Analogue Pocket slot
-cart_upper_h  = 40.0;   // Extended upper housing above Pocket top lip
+cart_w        = 60.5;   // Lower tongue fits 61.0 mm Analogue Pocket cartridge bay cleanly
+upper_w       = 73.0;   // Rear upper bay width (centered; 15 mm narrower than 88 mm Pocket) -> 70.3 mm inner for 68 mm 705068 LiPo
+side_wing     = (upper_w - cart_w) / 2; // 6.25 mm wing on each side of rear upper bay
+cart_lower_h  = 26.0;   // Lower slot tongue inside Analogue Pocket rear lip (5V sense switch active!)
+cart_upper_h  = 53.0;   // Upper housing height (total 79.0 mm — keeps PCB top-edge ports flush!)
 cart_total_h  = cart_lower_h + cart_upper_h; // 79.0 mm total
-cart_lower_t  = 7.8;    // Standard GB/GBC cartridge thickness (keeps 5V sense switch active!)
-cart_upper_t  = 14.6;   // Rear bulge above Pocket: RK3566 + gap pad + Al spreader + LiPo 503035 (5.0 mm)
-wall          = 1.35;   // Side walls -> 57.8 mm inner width (0.15 mm clearance/side for 57.5 mm PCB)
+cart_lower_t  = 7.8;    // Standard GB/GBC cartridge thickness
+cart_upper_t  = 19.6;   // Rear bulge: PCB (1.2) + 3.5mm TRS jacks (5.0) + 705068 LiPo (7.0) + walls/clearance
+wall          = 1.35;   // Side walls -> 57.8 mm PCB inner width, 70.3 mm battery inner width
 floor_t       = 1.6;    // Outer face thickness
 pcb_t         = 1.2;    // 8-layer ENIG PCB thickness
 
@@ -19,12 +25,12 @@ pcb_t         = 1.2;    // 8-layer ENIG PCB thickness
 //   shell_x = 1.5 + pcb_x    (PCB x: 0..57.5 mm)
 //   shell_y = 77.5 - pcb_y   (PCB y: 0 top .. 76.0 bottom edge fingers)
 
-// 1S LiPo pack (503035, 5.0 x 30 x 35 mm) in rear upper housing
-bat_l         = 35.0;
-bat_w         = 30.0;
-bat_x0        = 12.75;
-bat_y0        = 43.0;
-rib_h         = 2.5;
+// 1S LiPo pack (705068, 7.0 x 50 x 68 mm, ~2500-2800 mAh) mounted horizontally in rear upper housing
+bat_l         = 68.0;   // Horizontal span (X)
+bat_w         = 50.0;   // Vertical span (Y)
+bat_x0        = (cart_w - bat_l) / 2; // -3.75 mm (centered in upper_w = 73.0 mm)
+bat_y0        = 26.5;   // 26.5 .. 76.5 mm
+rib_h         = 3.0;
 
 module replicant_star_2d(r_outer = 11.0, r_inner = 2.6, r_diag = 6.4) {
     union() {
@@ -42,39 +48,46 @@ module replicant_star_2d(r_outer = 11.0, r_inner = 2.6, r_diag = 6.4) {
 
 module half_shell(is_front = true) {
     half_low = cart_lower_t / 2;              // 3.9 mm
-    back_t   = cart_upper_t - half_low;       // 10.7 mm
-    step_z   = is_front ? 0 : (back_t - half_low); // 6.8 mm rear bulge behind Pocket lip
+    back_t   = cart_upper_t - half_low;       // 15.7 mm
+    step_z   = is_front ? 0 : (back_t - half_low); // 11.8 mm rear bulge behind Pocket lip
     mate_z   = is_front ? half_low : back_t;
     cav_low  = step_z + floor_t;
     difference() {
         union() {
             // Lower slot tongue (standard GB/GBC 5V geometry - NO GBA notch!)
             translate([0, 0, step_z])
-                cube([cart_w, cart_lower_h, half_low]);
-            // Upper electronics housing (bulges rearward 6.8 mm behind Pocket back)
-            translate([0, cart_lower_h - 1.0, 0])
-                cube([cart_w, cart_upper_h + 1.0, mate_z]);
+                cube([cart_w, cart_lower_h + 1.0, half_low]);
+            // Upper electronics + 705068 battery housing (both halves share 73 mm upper width so wings are fully enclosed!)
+            translate([-side_wing, cart_lower_h - 1.0, 0])
+                cube([upper_w, cart_upper_h + 1.0, mate_z]);
         }
-        // Inner PCB cavity (lower tongue + deep upper cavity)
+        // Inner PCB cavity (lower tongue)
         translate([wall, 12.0, cav_low])
-            cube([cart_w - 2*wall, cart_lower_h - 12.0 + 1.0, 14.0]);
-        translate([wall, cart_lower_h - 1.0, floor_t])
-            cube([cart_w - 2*wall, cart_total_h - (cart_lower_h - 1.0) - floor_t, 14.0]);
+            cube([cart_w - 2*wall, cart_lower_h - 12.0 + 1.0, 18.0]);
+        // Inner upper cavity (70.3 mm inner width to fit 68 mm 705068 LiPo horizontally)
+        translate([-side_wing + wall, cart_lower_h - 1.0, floor_t])
+            cube([upper_w - 2*wall, cart_total_h - (cart_lower_h - 1.0) - floor_t, 18.0]);
         // Bottom 32-pin gold edge finger opening (J5)
         translate([3.5, -0.5, cav_low])
-            cube([cart_w - 7.0, 13.0, 10.0]);
+            cube([cart_w - 7.0, 13.0, 12.0]);
         // Top edge microSD slot (J6: pcb_x = 14.0 -> shell_x = 15.5, width 16.0 mm) + finger crescent
         translate([7.5, cart_total_h - floor_t - 1.0, mate_z - 3.0])
             cube([16.0, floor_t + 2.0, 3.5]);
         translate([15.5, cart_total_h - 0.3, mate_z - 1.5])
             rotate([90, 0, 0]) cylinder(r = 4.5, h = 3.0, center = true, $fn = 24);
-        // Top edge USB-C charging/debug port (J4: pcb_x = 33.5 -> shell_x = 35.0, accessible while playing!)
-        translate([29.8, cart_total_h - floor_t - 1.0, mate_z - 4.4])
+        // Top edge USB-C charging/debug port (J4: pcb_x = 29.5 -> shell_x = 31.0)
+        translate([25.8, cart_total_h - floor_t - 1.0, mate_z - 4.4])
             cube([10.4, floor_t + 2.0, 4.8]);
-        // Top edge POWER button opening (SW1: pcb_x = 50.0 -> shell_x = 51.5)
-        translate([48.0, cart_total_h - floor_t - 1.0, mate_z - 3.8])
-            cube([7.0, floor_t + 2.0, 4.2]);
-        // Front outer face branding: Replicant Star + "RR CARD" + "BY DANIMANX" (mirrored for outside)
+        // Top edge 3.5mm TRS MIDI IN (J7: pcb_x = 41.8 -> shell_x = 43.3)
+        translate([43.3, cart_total_h - floor_t - 1.0, mate_z - 3.7])
+            rotate([-90, 0, 0]) cylinder(d = 6.4, h = floor_t + 2.5, $fn = 28);
+        // Top edge 3.5mm TRS MIDI OUT (J8: pcb_x = 52.3 -> shell_x = 53.8)
+        translate([53.8, cart_total_h - floor_t - 1.0, mate_z - 3.7])
+            rotate([-90, 0, 0]) cylinder(d = 6.4, h = floor_t + 2.5, $fn = 28);
+        // Right side POWER button opening (SW1: pcb_y = 26.0 -> shell_y = 51.5)
+        translate([cart_w + side_wing - wall - 1.0, 47.5, mate_z - 4.2])
+            cube([wall + 2.5, 8.0, 4.6]);
+        // Front outer face branding: Replicant Star + "RR CARD" + "MIDI"
         if (is_front) {
             translate([cart_w / 2, 62.5, -0.01]) mirror([1, 0, 0])
                 linear_extrude(0.65) replicant_star_2d(10.0, 2.3, 5.8);
@@ -83,26 +96,26 @@ module half_shell(is_front = true) {
             translate([cart_w / 2, 41.0, -0.01]) mirror([1, 0, 0])
                 linear_extrude(0.55) text("BY DANIMANX", size = 2.6, halign = "center", font = "Liberation Sans");
         }
-        // Rear half: rear cooling vents over RK3566/LPDDR4X + upper side vents (clears top USB-C)
+        // Rear half: cooling vents over RK3566/LPDDR4X + side vents
         if (!is_front) {
             for (i = [0:4])
-                translate([15.25 + i*7.0, 46.0, -0.5])
+                translate([15.25 + i*7.0, 44.0, -0.5])
                     cube([2.2, 22.0, floor_t + 1.0]);
             for (i = [0:2]) {
-                translate([-0.5, 50.0 + i*6.0, floor_t + 1.2])
-                    cube([wall + 1.2, 2.4, back_t - floor_t - 2.6]);
-                translate([cart_w - wall - 0.7, 50.0 + i*6.0, floor_t + 1.2])
-                    cube([wall + 1.2, 2.4, back_t - floor_t - 2.6]);
+                translate([-side_wing - 0.5, 34.0 + i*6.0, floor_t + 1.5])
+                    cube([wall + 1.2, 2.4, back_t - floor_t - 3.5]);
+                translate([cart_w + side_wing - wall - 0.7, 34.0 + i*6.0, floor_t + 1.5])
+                    cube([wall + 1.2, 2.4, back_t - floor_t - 3.5]);
             }
         }
         // M2.5 screw bosses through-holes
         for (mx = [7.0, cart_w - 7.0]) {
-            translate([mx, 35.5, -0.5]) cylinder(h = 16.0, d = is_front ? 2.6 : 2.1);
+            translate([mx, 35.5, -0.5]) cylinder(h = 22.0, d = is_front ? 2.6 : 2.1);
         }
     }
 }
 
-// Battery retention: four L-shaped corner ribs on the inside of the rear (thick) half
+// Battery retention: four L-shaped corner ribs on the inside of the rear (thick) half for 705068 (68x50x7mm)
 module battery_ribs() {
     c = 0.3;
     for (cx = [0, 1], cy = [0, 1]) {
@@ -115,4 +128,4 @@ module battery_ribs() {
 
 // Render front & back halves side-by-side ready for slicing
 translate([0, 0, 0]) half_shell(true);
-translate([2*cart_w + 8, 0, 0]) mirror([1, 0, 0]) { half_shell(false); battery_ribs(); }
+translate([2*cart_w + 18, 0, 0]) mirror([1, 0, 0]) { half_shell(false); battery_ribs(); }

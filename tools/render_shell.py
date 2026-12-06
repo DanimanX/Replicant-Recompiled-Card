@@ -117,9 +117,9 @@ def main():
     front_asm = front.copy()
     front_asm[:, :, 0] = 60.5 - front_asm[:, :, 0]
     front_asm[:, :, 2] = 3.9 - front_asm[:, :, 2]
-    # Back shell placed behind front shell
+    # Back shell placed behind front shell (back_t = 15.7 mm for 705068 LiPo + MIDI TRS)
     back_asm = back.copy()
-    back_asm[:, :, 2] = back_asm[:, :, 2] - 10.7
+    back_asm[:, :, 2] = back_asm[:, :, 2] - 15.7
 
     assembled = np.concatenate([front_asm, back_asm], axis=0)
 
@@ -139,12 +139,18 @@ def main():
         ang = i * 10
         im = render_mesh(assembled, w=512, h=512, rx=-16, ry=ang, rz=0, scale_fill=0.80)
         im.save(frames_dir / f"s_{i:02d}.png")
-    subprocess.run([
-        "/opt/homebrew/bin/ffmpeg", "-y", "-framerate", "14",
-        "-i", str(frames_dir / "s_%02d.png"),
-        "-vf", "split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer",
-        str(MEDIA_DIR / "shell_spin.gif")
-    ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    import shutil
+    ffmpeg = "/opt/homebrew/bin/ffmpeg" if Path("/opt/homebrew/bin/ffmpeg").exists() else shutil.which("ffmpeg")
+    if ffmpeg:
+        subprocess.run([
+            ffmpeg, "-y", "-framerate", "14",
+            "-i", str(frames_dir / "s_%02d.png"),
+            "-vf", "split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer",
+            str(MEDIA_DIR / "shell_spin.gif")
+        ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    else:
+        pil_frames = [Image.open(frames_dir / f"s_{i:02d}.png").convert("P", palette=Image.ADAPTIVE, colors=128) for i in range(36)]
+        pil_frames[0].save(MEDIA_DIR / "shell_spin.gif", save_all=True, append_images=pil_frames[1:], duration=71, loop=0, optimize=True)
     print("Saved docs/media/shell_spin.gif")
 
 if __name__ == "__main__":

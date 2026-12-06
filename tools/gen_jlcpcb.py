@@ -7,11 +7,12 @@
 Usage (KiCad Python):
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/gen_jlcpcb.py
 """
-import csv, io, re, shutil, subprocess, zipfile
+import csv, io, re, shutil, subprocess, sys, zipfile
 from collections import defaultdict
 from pathlib import Path
-import wx
-_app = wx.App()
+if sys.platform == "darwin":
+    import wx
+    _app = wx.App()
 import pcbnew
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -19,6 +20,8 @@ HW = ROOT / "hardware" / "rr_card"
 PCB = HW / "rr_card.kicad_pcb"
 OUT = ROOT / "hardware" / "jlcpcb"
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+if not Path(CLI).exists():
+    CLI = "kicad-cli"
 
 # LCSC / JLCPCB part mapping: (value, footprint_substr) -> (MPN, LCSC#)
 # Basic parts used wherever possible for passives to minimize JLCPCB extended part fees.
@@ -29,16 +32,21 @@ LCSC_MAP = {
     "RK817-5": ("RK817-5", "C2891358"),
     "SN74LVC8T245PW": ("SN74LVC8T245PWR", "C27643"),
     "SN74LVC1T45DBV": ("SN74LVC1T45DBVR", "C7843"),
+    "H11L1S": ("H11L1SM", "C91492"),
+    "SN74LVC1G17DBV": ("SN74LVC1G17DBVR", "C7838"),
+    "1N4148WS": ("1N4148WS", "C2128"),
     # Crystals
     "24 MHz": ("X322524MLB4SI", "C9002"),
     "32.768 kHz": ("MC-146 32.7680KA-A3", "C32346"),
-    # Connectors & Switch
+    # Connectors & Switch (battery pack 705068 excluded from PCBA BOM — sourced separately)
     "USB-C": ("TYPE-C-31-M-12", "C165948"),
     "microSD": ("TF-01A / DM3AT-SF-PEJM5", "C91145"),
-    "BATTERY +/TS/-": ("PH-3A", "C2320"),
+    "JST-PH 2P (BAT +/-)": ("B2B-PH-K-S", "C131337"),
+    "MIDI IN TRS-A": ("SJ-3523-SMT-TR", "C319175"),
+    "MIDI OUT TRS-A": ("SJ-3523-SMT-TR", "C319175"),
     "SPEAKER": ("B2B-PH-K-S", "C131337"),
     "HEADPHONE L/R/SNS/GND": ("1271WV-4P", "C7470080"),
-    "POWER": ("TS-1187A-B-A-B / PTS645", "C318884"),
+    "POWER": ("EVQP7A01P", "C115356"),
     # Inductors (2520 / 1008 0.47uH power inductors)
     "0.47uH 2.5A": ("CKCS252010-R47M", "C167218"),
     "0.47uH 3A": ("CKCS252010-R47M", "C167218"),
@@ -65,6 +73,9 @@ LCSC_MAP = {
     "33k": ("0402WGF3302TCE", "C25779"),
     "4.7k": ("0402WGF4701TCE", "C25900"),
     "5.1k": ("0402WGF5101TCE", "C25905"),
+    "10R": ("0402WGF100JTCE", "C25077"),
+    "33R": ("0402WGF330JTCE", "C25105"),
+    "220R": ("0402WGF2200TCE", "C25091"),
 }
 
 def natural_key(ref: str):

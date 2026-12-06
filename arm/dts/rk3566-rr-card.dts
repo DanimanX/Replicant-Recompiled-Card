@@ -24,6 +24,7 @@
 	aliases {
 		mmc0 = &sdmmc0;
 		serial2 = &uart2;
+		serial8 = &uart8;
 	};
 
 	chosen {
@@ -199,6 +200,13 @@
 &uart2 {
 	pinctrl-names = "default";
 	pinctrl-0 = <&uart2m0_xfer>;
+	status = "okay";
+};
+
+/* MIDI IN/OUT UART8_M0 (GPIO2_C5 TX -> D37, GPIO2_C6 RX -> B38, 31,250 baud exact from 24 MHz OSC) */
+&uart8 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart8m0_xfer>;
 	status = "okay";
 };
 

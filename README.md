@@ -16,7 +16,7 @@ cartridge's ARM runs **recompiled games** (native ARM64 ports using the GPU).
 | [Replicant Analog Card](https://github.com/DanimanX/Replicant-Analog-Card) | Cartridge **with its own FPGA** (Cyclone V) |
 | **Replicant Recompiled Card** (this repo) | **ARM-only** cartridge; the FPGA is the Pocket's |
 
-> Status: **v0.8 — 8-layer PCB 100% routed (404 / 404 nets, 0 DRC errors) + Analogue Pocket openFPGA core compiled in Quartus 25.1 (`bitstream.rbf_r`, 6% ALMs, 0 timing errors) + minimal RK3566 Linux image (`sdcard.img`) & PortMaster-style `.sh` launcher menu ready.** See [docs/ROADMAP.md](docs/ROADMAP.md) and [Releases](https://github.com/DanimanX/Replicant-Recompiled-Card/releases).
+> Status: **v0.9 — 8-layer PCB 100% routed (416 / 416 nets, 0 DRC errors) with dual 3.5 mm TRS MIDI IN/OUT (MMA Type A on UART8) + 705068 2500 mAh LiPo shell + Analogue Pocket openFPGA core compiled in Quartus 25.1 (`bitstream.rbf_r`, 6% ALMs, 0 timing errors) + minimal RK3566 Linux image (`sdcard.img`) & PortMaster-style `.sh` launcher menu ready.** See [docs/ROADMAP.md](docs/ROADMAP.md) and [Releases](https://github.com/DanimanX/Replicant-Recompiled-Card/releases).
 
 ## How it works
 
@@ -42,8 +42,8 @@ reference schematics (Radxa Zero 3W, Radxa CM3, Pine64 SOQuartz/PineNote). LPDDR
 ## Design status & remaining bring-up items
 
 - [x] **Memory:** One **LPDDR4X** package, **CXMT `CXDB4CBAM-MK-A`** (alt: **`CXDB4ABAM-MK`**, 2 GB 1-rank, 200-ball FBGA, LCSC `C20598565`), 68/68 DRAM nets routed with differential pairs on 8L stackup. Details: [docs/MEMORY_OPTIONS.md](docs/MEMORY_OPTIONS.md).
-- [x] **FCCSP-565 HDI PCB:** 15.5 × 14.4 mm RK3566 (0.4 mm outer / 0.65 mm inner pitch) **100% routed (404 / 404 nets, 0 DRC errors)** on 8-layer ENIG + POFV (`JLC08121H-3313`); JLCPCB Gerbers, BOM & CPL ready in `hardware/jlcpcb/`.
-- [x] **Power:** Dedicated **503035 LiPo + USB-C + RK817 PMIC** (charger + fuel gauge + buck/LDO rails) integrated in schematic, PCB, and 3D-printable shell (`hardware/shell/`).
+- [x] **FCCSP-565 HDI PCB:** 15.5 × 14.4 mm RK3566 (0.4 mm outer / 0.65 mm inner pitch) **100% routed (416 / 416 nets, 0 DRC errors)** on 8-layer ENIG + POFV (`JLC08121H-3313`); JLCPCB Gerbers, BOM & CPL ready in `hardware/jlcpcb/`.
+- [x] **Power & MIDI:** Dedicated **705068 LiPo (2500–2800 mAh, 7 × 50 × 68 mm, 2-pin JST-PH 2.0 mm, sourced separately — excluded from PCBA BOM)** + USB-C + RK817 PMIC + **2× top-edge 3.5 mm TRS MIDI IN/OUT (MMA Type A, 3.3 V)** on `UART8_M0` (optically isolated via `H11L1S`, buffered via `SN74LVC1G17`), integrated in schematic, PCB, DTS, and 3D-printable shell (`hardware/shell/`).
 - [x] **Pocket openFPGA core:** Written and compiled in Quartus Prime 25.1 (`5CEBA4F23C8`, **6% ALMs**, 0 timing errors) with BT.1120 capture, YCbCr→RGB (runtime BT.601/BT.709 & Y-byte-order toggles in `interact.json`), 4-line M10K CDC video bridge, I2S3→DAC audio, and 1 Mbaud UART input/control (`pocket-core/dist/`).
 - [x] **Minimal RK3566 Linux image & launcher:** Buildroot 2024.11 LTS image (`sdcard.img`: U-Boot + `rkbin` + Linux 6.11.8 + Mesa Panfrost + SDL2 KMSDRM + ALSA) + `rr-launcher` 640×480 menu & PortMaster-style `/ports/*.sh` runner with `/dev/uinput` gamepad bridge.
 - [ ] **Rev A hardware bring-up (pending physical PCB):** Confirm on real silicon the RK3566 VOP2 BT.1120 byte lane (`Y_ON_HIGH`, toggleable in `interact.json`), Pocket cartridge bank bit order, pin 30 clamp behavior, and LPDDR4X timing calibration with `rk3566_ddr_1056MHz_v1.18.bin`.
@@ -81,13 +81,13 @@ GPL-3.0 (see `LICENSE`).
 
 <p align="center"><img src="docs/media/shell_spin.gif" width="420" alt="3D spin of the RR Card cartridge shell"></p>
 
-Parametric 2-part enclosure sized for the **Analogue Pocket** cartridge bay (`60.5 × 79.0 mm`, `7.8 mm` lower slot tongue preserving the 5 V sense shoulder, `14.6 mm` rear upper bay for RK3566 + Al spreader + 503035 LiPo), with exact cutouts for `J4` (USB-C), `J6` (microSD + finger crescent), `SW1` (POWER), `J5` (32-pin gold edge fingers), RK3566/LPDDR4X cooling vents, M2.5 screw bosses, and **RR Card + Replicant Star** engraving on the front face:
-- [rr_card_shell_front.stl](hardware/shell/rr_card_shell_front.stl) — Front half (8.07 cm³, watertight manifold)
-- [rr_card_shell_back.stl](hardware/shell/rr_card_shell_back.stl) — Rear half with LiPo 503035 retention ribs & vents (9.32 cm³, watertight manifold)
+Parametric 2-part enclosure sized for the **Analogue Pocket** cartridge bay (`60.5 mm` lower slot tongue × `73.0 mm` upper bay × `79.0 mm` total height, `7.8 mm` lower tongue preserving the 5 V sense shoulder, `19.6 mm` rear upper bay for RK3566 + Al spreader + **705068 2500–2800 mAh LiPo** mounted horizontally), with exact cutouts for `J6` (microSD + finger crescent), `J4` (USB-C), **`J7` / `J8` (2× 3.5 mm TRS MIDI IN/OUT)**, side-edge `SW1` (POWER), `J5` (32-pin gold edge fingers), RK3566/LPDDR4X cooling vents, M2.5 screw bosses, and **RR Card + Replicant Star** engraving on the front face:
+- [rr_card_shell_front.stl](hardware/shell/rr_card_shell_front.stl) — Front half (9.07 cm³, watertight manifold)
+- [rr_card_shell_back.stl](hardware/shell/rr_card_shell_back.stl) — Rear half with horizontal 705068 LiPo retention ribs & vents (11.82 cm³, watertight manifold)
 - [rr_card_shell_pair.stl](hardware/shell/rr_card_shell_pair.stl) — Both halves side-by-side ready for slicing (PLA/PETG/Resin, 0.16 mm layer height, no supports)
 - [rr_card_shell.scad](hardware/shell/rr_card_shell.scad) — Parametric OpenSCAD source (also reproducible via `tools/gen_shell.py`)
 
-## Board preview (v0.7 — 8-layer PCB, 100% routed, 0 DRC errors)
+## Board preview (v0.9 — 8-layer PCB, 100% routed, 0 DRC errors, MIDI TRS IN/OUT)
 
 ![3D render of the routed Replicant Recompiled Card PCB](docs/media/pcb_spin.gif)
 
@@ -95,10 +95,10 @@ Parametric 2-part enclosure sized for the **Analogue Pocket** cartridge bay (`60
 |---|---|
 | ![PCB Top View](docs/media/pcb_top.png) | ![PCB Bottom View](docs/media/pcb_bottom.png) |
 
-Generated with `tools/gen_pcb.py`, Freerouting, `tools/ddr_router.cpp` + `tools/route_ddr.py`, and `tools/route_remaining.cpp` + `tools/route_remaining.py` (8-layer 0.025 mm incremental router with POFV-preserving rip-up & reroute), rendered with `kicad-cli pcb render`.
+Generated with `tools/gen_pcb.py`, `tools/patch_pcb_midi.py`, Freerouting, `tools/ddr_router.cpp` + `tools/route_ddr.py`, and `tools/route_remaining.cpp` + `tools/route_remaining.py` (8-layer 0.025 mm incremental router with POFV-preserving rip-up & reroute), rendered with `kicad-cli pcb render`.
 
 **Current routing & DRC status (`kicad-cli pcb drc`):**
 - **Stack-up:** **8 layers / 1.2 mm ENIG + POFV** (`JLC08121H-3313`: `F.Cu / In1.Cu [GND] / In2.Cu / In3.Cu / In4.Cu / In5.Cu / In6.Cu [GND] / B.Cu`), **In1.Cu and In6.Cu are 100% solid GND planes** (0 signal tracks on plane layers), `0.26–0.30 / 0.15 mm` filled via-in-pad (POFV), `0.092–0.14 mm` traces.
-- **Routing completeness:** **404 / 404 nets routed (100.0%, `0` unconnected)** — all **68 / 68 LPDDR4X + DRAM_ZQ nets** (including all 6 differential pairs `A_CLK`, `A_DQS0`, `A_DQS1`, `B_CLK`, `B_DQS0`, `B_DQS1`) and all **336 / 336 power & signal nets** closed.
-- **DRC violations:** **`0` real DRC errors** (`0` clearance, `0` shorts, `0` hole-to-hole / hole-clearance, `0` dangling tracks/vias; only the 32 expected `copper_edge_clearance` warnings on the J5 Analogue Pocket gold edge fingers remain).
-- **Manufacturing files (`hardware/jlcpcb/`):** ready-to-upload `ReplicantRecompiledCard_v0.7_8L_gerbers.zip` (8-layer Gerbers + Excellon drills), `bom_jlcpcb.csv` (172 parts with LCSC #s including CXMT `CXDB4CBAM-MK-A` `C20598565`), `cpl_jlcpcb.csv` (172 placements), and `drc_report.json`. See [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).
+- **Routing completeness:** **416 / 416 nets routed (100.0%, `0` unconnected)** — all **68 / 68 LPDDR4X + DRAM_ZQ nets** (including all 6 differential pairs `A_CLK`, `A_DQS0`, `A_DQS1`, `B_CLK`, `B_DQS0`, `B_DQS1`), **MIDI IN/OUT (`UART8_M0`)**, and all **348 / 348 power & signal nets** closed.
+- **DRC violations:** **`0` real DRC errors** (`0` clearance, `0` shorts, `0` hole-to-hole / hole-clearance, `0` dangling tracks/vias; only the expected `copper_edge_clearance` warnings on the J5 Analogue Pocket gold edge fingers remain).
+- **Manufacturing files (`hardware/jlcpcb/`):** ready-to-upload `ReplicantRecompiledCard_v0.7_8L_gerbers.zip` (8-layer Gerbers + Excellon drills), `bom_jlcpcb.csv` (183 parts with LCSC #s including CXMT `CXDB4CBAM-MK-A` `C20598565` and dual 3.5 mm TRS MIDI jacks; 705068 LiPo battery excluded from BOM), `cpl_jlcpcb.csv` (183 placements), and `drc_report.json`. See [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md) and [docs/ROADMAP.md](docs/ROADMAP.md).

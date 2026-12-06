@@ -214,6 +214,47 @@
 			)
 		)
 	)
+	(sheet
+		(at 190 80)
+		(size 60 20)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "aa27be80-8330-5c9b-a2a1-feb989e7a45f")
+		(property "Sheetname" "MIDI IN/OUT (3.5mm TRS Type A)"
+			(at 190 79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "midi.kicad_sch"
+			(at 190 101 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687"
+					(page "7")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

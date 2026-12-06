@@ -10,7 +10,8 @@ import re
 import uuid
 from pathlib import Path
 
-STOCK = Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols")
+_MAC_STOCK = Path("/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols")
+STOCK = _MAC_STOCK if _MAC_STOCK.exists() else Path("/usr/share/kicad/symbols")
 NS = uuid.UUID("6f1c2f7e-1b0a-4f55-9d57-3e1f2a0c0d11")
 
 

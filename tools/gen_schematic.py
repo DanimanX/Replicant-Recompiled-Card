@@ -13,16 +13,18 @@ PROJ = "rr_card"
 ROOT_UUID = sch.uid("root")
 RR = sch.Lib("rr", OUT / "rr.kicad_sym")
 STK = {n: sch.Lib(n, sch.STOCK / f"{n}.kicad_sym") for n in
-       ("Device", "Connector", "Connector_Generic", "Logic_LevelTranslator", "Switch", "power")}
+       ("Device", "Connector", "Connector_Audio", "Connector_Generic", "Logic_LevelTranslator", "Isolator", "74xGxx", "Switch", "power")}
 
 FP = dict(
     c04="Capacitor_SMD:C_0402_1005Metric", c06="Capacitor_SMD:C_0603_1608Metric", c08="Capacitor_SMD:C_0805_2012Metric",
     r04="Resistor_SMD:R_0402_1005Metric", ind="Inductor_SMD:L_Cenker_CKCS252010",
     xt32="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm", xt24="Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
     tssop="Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm", sot6="Package_TO_SOT_SMD:SOT-23-6",
+    sot5="Package_TO_SOT_SMD:SOT-23-5", so6="Package_SO:SO-6_4.4x3.6mm_P1.27mm", sod323="Diode_SMD:D_SOD-323",
     usbc="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", sd="Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
+    trs="Connector_Audio:Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal",
     jst3="Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical", jst2="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
-    sw="Button_Switch_SMD:SW_SPST_PTS645Sx43SMTR92")
+    sw="Button_Switch_SMD:SW_SPST_EVQP7A")
 
 
 CNT = {}
@@ -77,13 +79,14 @@ dram_map = {r["lpddr4_ball"]: r for r in csv.DictReader(open(ROOT / "hardware/me
 
 # RK3566 GPIO -> net
 GPIO = {}
+_PINMAP_NETS = {"6": "BT_D0", "7": "BT_D1", "8": "BT_D2", "9": "BT_D3", "10": "BT_D4", "11": "BT_D5",
+                "12": "BT_D6", "13": "BT_D7", "14": "BT_D8", "15": "BT_D9", "16": "BT_D10", "17": "BT_D11",
+                "18": "BT_D12", "19": "BT_D13", "20": "BT_D14", "21": "BT_D15", "22": "BT_CLK",
+                "23": "I2S3_SCLK", "24": "I2S3_LRCK", "25": "I2S3_SDO", "26": "PK_UART_TX",
+                "2": "PK_UART_RX"}
 for r in pinmap:
-    if r["RK3566_gpio"] not in ("TBD", "-"):
-        GPIO[r["RK3566_gpio"]] = {"6": "BT_D0", "7": "BT_D1", "8": "BT_D2", "9": "BT_D3", "10": "BT_D4", "11": "BT_D5",
-                                  "12": "BT_D6", "13": "BT_D7", "14": "BT_D8", "15": "BT_D9", "16": "BT_D10", "17": "BT_D11",
-                                  "18": "BT_D12", "19": "BT_D13", "20": "BT_D14", "21": "BT_D15", "22": "BT_CLK",
-                                  "23": "I2S3_SCLK", "24": "I2S3_LRCK", "25": "I2S3_SDO", "26": "PK_UART_TX",
-                                  "2": "PK_UART_RX"}[r["Pocket_pin"]]
+    if r["RK3566_gpio"] not in ("TBD", "-") and r["Pocket_pin"] in _PINMAP_NETS:
+        GPIO[r["RK3566_gpio"]] = _PINMAP_NETS[r["Pocket_pin"]]
 GPIO.update({"GPIO0_C4": "PK_SPARE0", "GPIO0_C5": "PK_SPARE1", "GPIO0_C6": "PK_SPARE2",   # bank3[5..7]
              "GPIO0_C0": "PK_BUS_DIR", "GPIO0_C7": "PK_VSYNC", "GPIO1_A0": "PK_READY", "GPIO1_A1": "PK_SOFT_RST",
              "GPIO0_A0": "PK_CART_VALID",
@@ -92,7 +95,8 @@ GPIO.update({"GPIO0_C4": "PK_SPARE0", "GPIO0_C5": "PK_SPARE1", "GPIO0_C6": "PK_S
              "GPIO1_A2": "I2S1_MCLK", "GPIO1_A3": "I2S1_SCLK", "GPIO1_A5": "I2S1_LRCK", "GPIO1_A7": "I2S1_SDO",
              "GPIO1_B3": "I2S1_SDI",
              "GPIO1_D5": "SD_D0", "GPIO1_D6": "SD_D1", "GPIO1_D7": "SD_D2", "GPIO2_A0": "SD_D3",
-             "GPIO2_A1": "SD_CMD", "GPIO2_A2": "SD_CLK", "GPIO0_A4": "SD_DET"})
+             "GPIO2_A1": "SD_CMD", "GPIO2_A2": "SD_CLK", "GPIO0_A4": "SD_DET",
+             "GPIO2_C5": "MIDI_TX", "GPIO2_C6": "MIDI_RX"})
 
 
 def rail(name):
@@ -213,8 +217,8 @@ def sheet_pmic():
     pg.R("10k", "BAT_TS", "GND", 250, 190)
     pg.R("10m 1%", "BAT_N", "GND", 262, 190)
     pg.put("Switch:SW_Push", "SW1", "POWER", FP["sw"], 280, 190, labels={"1": "PMIC_PWRON", "2": "GND"})
-    pg.put("Connector_Generic:Conn_01x03", "J1", "BATTERY +/TS/-", FP["jst3"], 300, 190,
-           labels={"1": "VBAT", "2": "BAT_TS", "3": "BAT_N"})
+    pg.put("Connector_Generic:Conn_01x02", "J1", "JST-PH 2P (BAT +/-)", FP["jst2"], 300, 190,
+           labels={"1": "VBAT", "2": "BAT_N"})
     pg.put("Connector_Generic:Conn_01x02", "J2", "SPEAKER", FP["jst2"], 320, 190, labels={"1": "SPKP", "2": "SPKN"})
     pg.put("Connector_Generic:Conn_01x04", "J3", "HEADPHONE L/R/SNS/GND",
            "Connector_PinHeader_1.27mm:PinHeader_1x04_P1.27mm_Vertical", 340, 190,
@@ -292,6 +296,33 @@ def sheet_storage():
     return pg
 
 
+# --------------------------------------------------------------------- sheet: midi
+def sheet_midi():
+    pg = Page("midi", "MIDI IN/OUT (3.5mm TRS Type A)", "A3")
+    pg.text("MIDI 1.0 over 3.5mm TRS Type A (MMA CA-033, 3.3 V) on RK3566 UART8_M0 (31,250 baud exact from 24 MHz OSC). "
+            "MIDI IN is galvanically isolated (Sleeve NC) via H11L1S Schmitt optocoupler; MIDI OUT is buffered via SN74LVC1G17.", 10, 8)
+    # MIDI IN (J7, TRS Type A: Tip=Pin 5 Sink, Ring=Pin 4 Source, Sleeve=NC for isolation)
+    pg.put("Connector_Audio:AudioJack3", "J7", "MIDI IN TRS-A", FP["trs"], 20, 25, 1,
+           {"R": "MIDI_IN_R", "T": "MIDI_IN_T"}, ["S"])
+    pg.R("220R", "MIDI_IN_R", "MIDI_IN_ANODE", 55, 25)
+    pg.put("Device:D", "D1", "1N4148WS", FP["sod323"], 75, 25, 1,
+           {"1": "MIDI_IN_ANODE", "2": "MIDI_IN_T"})
+    pg.put("Isolator:H11L1", "U9", "H11L1S", FP["so6"], 105, 25, 1,
+           {"1": "MIDI_IN_ANODE", "2": "MIDI_IN_T", "4": "MIDI_RX", "5": "GND", "6": "VCC_3V3"}, ["3"])
+    pg.R("4.7k", "MIDI_RX", "VCC_3V3", 145, 25)
+    pg.C("100nF", "VCC_3V3", "GND", 157, 25)
+
+    # MIDI OUT (J8, TRS Type A: Tip=Pin 5 Sink via 33R, Ring=Pin 4 Source via 10R, Sleeve=GND)
+    pg.put("74xGxx:74LVC1G17", "U10", "SN74LVC1G17DBV", FP["sot5"], 20, 80, 1,
+           {"2": "MIDI_TX", "3": "GND", "4": "MIDI_TX_BUF", "5": "VCC_3V3"}, ["1"])
+    pg.C("100nF", "VCC_3V3", "GND", 55, 80)
+    pg.R("10R", "VCC_3V3", "MIDI_OUT_R", 75, 80)
+    pg.R("33R", "MIDI_TX_BUF", "MIDI_OUT_T", 95, 80)
+    pg.put("Connector_Audio:AudioJack3", "J8", "MIDI OUT TRS-A", FP["trs"], 120, 80, 1,
+           {"R": "MIDI_OUT_R", "T": "MIDI_OUT_T", "S": "GND"})
+    return pg
+
+
 # ------------------------------------------------------------------------ write
 def root_sheet(pages):
     items = []
@@ -311,15 +342,15 @@ def root_sheet(pages):
 
 
 def main():
-    pages = [sheet_soc(), sheet_mem(), sheet_pmic(), sheet_pocket(), sheet_storage()]
+    pages = [sheet_soc(), sheet_mem(), sheet_pmic(), sheet_pocket(), sheet_storage(), sheet_midi()]
     for p in pages:
         p.write(OUT / f"{p.name}.kicad_sch")
     root_sheet(pages)
     (OUT / f"{PROJ}.kicad_pro").write_text(json.dumps({"meta": {"filename": f"{PROJ}.kicad_pro", "version": 3}}, indent=2))
     sd = "${KICAD10_SYMBOL_DIR}"; fd = "${KICAD10_FOOTPRINT_DIR}"
-    sl = ["rr"] + ["Device", "Connector", "Connector_Generic", "Logic_LevelTranslator", "Switch", "power"]
-    fl = ["Capacitor_SMD", "Resistor_SMD", "Inductor_SMD", "Crystal", "Package_SO", "Package_TO_SOT_SMD", "Connector_USB",
-          "Connector_Card", "Connector_JST", "Button_Switch_SMD", "Connector_PinHeader_1.27mm"]
+    sl = ["rr"] + ["Device", "Connector", "Connector_Audio", "Connector_Generic", "Logic_LevelTranslator", "Isolator", "74xGxx", "Switch", "power"]
+    fl = ["Capacitor_SMD", "Resistor_SMD", "Inductor_SMD", "Crystal", "Diode_SMD", "Package_SO", "Package_TO_SOT_SMD", "Connector_USB",
+          "Connector_Audio", "Connector_Card", "Connector_JST", "Button_Switch_SMD", "Connector_PinHeader_1.27mm"]
     ent = lambda n, u, k: f'  (lib (name "{n}")(type "KiCad")(uri "{u}")(options "")(descr ""))\n'
     (OUT / "sym-lib-table").write_text("(sym_lib_table\n  (version 7)\n" + ent("rr", "${KIPRJMOD}/rr.kicad_sym", 0) +
         "".join(ent(n, f"{sd}/{n}.kicad_sym", 0) for n in sl[1:]) + ")\n")

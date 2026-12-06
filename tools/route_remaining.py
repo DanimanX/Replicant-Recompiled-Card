@@ -7,8 +7,9 @@ Usage (KiCad Python):
 import json, math, re, subprocess, sys
 from collections import defaultdict
 from pathlib import Path
-import wx
-_app = wx.App()
+if sys.platform == "darwin":
+    import wx
+    _app = wx.App()
 import pcbnew
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -20,6 +21,8 @@ SCENE_PATH = Path("/tmp/rem_scene.txt")
 OUT_PATH = Path("/tmp/rem_out.txt")
 DRC_PATH = Path("/tmp/rem_drc.json")
 KICAD_CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
+if not Path(KICAD_CLI).exists():
+    KICAD_CLI = "kicad-cli"
 
 LAYERS = [pcbnew.F_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.In5_Cu, pcbnew.B_Cu]
 LAYER_MAP = {l: i for i, l in enumerate(LAYERS)}
@@ -29,8 +32,10 @@ def is_ddr_net(nn: str) -> bool:
 
 def main():
     ddr_only = "--ddr-only" in sys.argv
-    print("Compiling route_remaining.cpp...")
-    subprocess.run(["clang++", "-O3", "-std=c++17", str(CPP_PATH), "-o", str(BIN_PATH)], check=True)
+    if not BIN_PATH.exists():
+        print("Compiling route_remaining.cpp...")
+        compiler = "clang++" if subprocess.run(["which", "clang++"], capture_output=True).returncode == 0 else "g++"
+        subprocess.run([compiler, "-O3", "-std=c++17", str(CPP_PATH), "-o", str(BIN_PATH)], check=True)
 
     subprocess.run([KICAD_CLI, "pcb", "drc", "--output", str(DRC_PATH), "--format", "json", "--severity-all", str(PCB_PATH)],
                    check=False, capture_output=True)
@@ -136,6 +141,8 @@ def main():
             nn = p.GetNetname()
             nid = get_nid(nn) if nn else 0
             lines.append(f"PAD {lmask} {toMM(pos.x):.4f} {toMM(pos.y):.4f} {toMM(sz.x):.4f} {toMM(sz.y):.4f} {rot:.2f} {drill:.4f} {is_rnd} {nid}")
+    # Respect J6 microSD F.Cu keepout courtyard so router never places F.Cu tracks/vias inside it
+    lines.append("PAD 1 14.0000 9.0000 15.6000 19.0000 0.00 0.0000 0 0")
 
     for t in b.GetTracks():
         nn = t.GetNetname()

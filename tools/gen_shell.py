@@ -15,18 +15,21 @@ import manifold3d as m3d
 OUT = Path(__file__).resolve().parent.parent / "hardware" / "shell"
 
 # External Cartridge Dimensions (mm) — Analogue Pocket compatible
+# Updated for 705068 LiPo (7.0 x 50 x 68 mm, 2500-2800 mAh) + 2x top-edge 3.5mm TRS MIDI IN/OUT
 CART_W       = 60.5
-CART_LOWER_H = 39.0
-CART_UPPER_H = 40.0
-CART_TOTAL_H = CART_LOWER_H + CART_UPPER_H  # 79.0 mm
+UPPER_W      = 73.0   # Rear upper bay width (centered; 15 mm narrower than 88 mm Pocket)
+SIDE_WING    = (UPPER_W - CART_W) / 2.0  # 6.25 mm wing on each side of rear upper bay
+CART_LOWER_H = 26.0
+CART_UPPER_H = 53.0
+CART_TOTAL_H = CART_LOWER_H + CART_UPPER_H  # 79.0 mm (keeps PCB top-edge connectors flush!)
 CART_LOWER_T = 7.8
-CART_UPPER_T = 14.6
+CART_UPPER_T = 19.6   # Rear bulge: PCB (1.2) + 3.5mm TRS (5.0) + 705068 LiPo (7.0) + walls
 WALL         = 1.35
 FLOOR_T      = 1.6
 
-BAT_L, BAT_W = 35.0, 30.0
-BAT_X0, BAT_Y0 = 12.75, 43.0
-RIB_H = 2.5
+BAT_L, BAT_W = 68.0, 50.0
+BAT_X0, BAT_Y0 = (CART_W - BAT_L) / 2.0, 26.5  # -3.75, 26.5 (horizontal 705068)
+RIB_H = 3.0
 
 def box(x, y, z, dx, dy, dz):
     return m3d.Manifold.cube([dx, dy, dz], False).translate([x, y, z])
@@ -100,33 +103,42 @@ def half_shell(is_front=True):
     mate_z   = half_low if is_front else back_t
 
     if is_front:
-        body = box(0, 0, 0, CART_W, CART_TOTAL_H, half_low)
+        body = box(0, 0, 0, CART_W, CART_LOWER_H + 1.0, half_low) + \
+               box(-SIDE_WING, CART_LOWER_H - 1.0, 0, UPPER_W, CART_UPPER_H + 1.0, half_low)
     else:
-        # Rear half: mating plane at z = back_t (10.7 mm); lower tongue is 3.9 mm thick (z = 6.8..10.7),
-        # upper electronics/battery bulge extends rearward to z = 0..10.7 (6.8 mm behind Pocket back).
-        body = box(0, 0, step_z, CART_W, CART_LOWER_H, half_low) + \
-               box(0, CART_LOWER_H - 1.0, 0, CART_W, CART_UPPER_H + 1.0, back_t)
+        # Rear half: mating plane at z = back_t (15.7 mm); lower tongue is 3.9 mm thick,
+        # upper electronics + 705068 LiPo bay (73 mm wide) extends rearward.
+        body = box(0, 0, step_z, CART_W, CART_LOWER_H + 1.0, half_low) + \
+               box(-SIDE_WING, CART_LOWER_H - 1.0, 0, UPPER_W, CART_UPPER_H + 1.0, back_t)
 
     # Cavity & cutout floor Z (leaves FLOOR_T wall on outer face)
     cav_low_z = FLOOR_T if is_front else (step_z + FLOOR_T)
     cav_up_z  = FLOOR_T
 
+    upper_cav = box(-SIDE_WING + WALL, CART_LOWER_H - 1.0, cav_up_z, UPPER_W - 2 * WALL, CART_TOTAL_H - (CART_LOWER_H - 1.0) - FLOOR_T, 18.0)
+
+    sw1_cut = box(CART_W + SIDE_WING - WALL - 1.0, 47.5, mate_z - 4.2, WALL + 2.5, 8.0, 4.6)
+
     cuts = [
         # Inner PCB cavity (lower portion inside tongue + full deep upper cavity)
-        box(WALL, 12.0, cav_low_z, CART_W - 2 * WALL, CART_LOWER_H - 12.0 + 1.0, 14.0),
-        box(WALL, CART_LOWER_H - 1.0, cav_up_z, CART_W - 2 * WALL, CART_TOTAL_H - (CART_LOWER_H - 1.0) - FLOOR_T, 14.0),
+        box(WALL, 12.0, cav_low_z, CART_W - 2 * WALL, CART_LOWER_H - 12.0 + 1.0, 18.0),
+        upper_cav,
         # Bottom 32-pin gold edge finger opening (J5)
-        box(3.5, -0.5, cav_low_z, CART_W - 7.0, 13.0, 10.0),
+        box(3.5, -0.5, cav_low_z, CART_W - 7.0, 13.0, 12.0),
         # Top edge microSD slot (J6: pcb_x = 14.0 -> shell_x = 15.5) + finger crescent
         box(7.5, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.0, 16.0, FLOOR_T + 2.0, 3.5),
         cyl(0, 0, 0, 9.0, 3.0, 24).rotate([90, 0, 0]).translate([15.5, CART_TOTAL_H + 1.2, mate_z - 1.5]),
-        # Top edge USB-C charging/debug port (J4: pcb_x = 33.5 -> shell_x = 35.0, accessible while playing!)
-        box(29.8, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 4.4, 10.4, FLOOR_T + 2.0, 4.8),
-        # Top edge POWER button opening (SW1: pcb_x = 50.0 -> shell_x = 51.5)
-        box(48.0, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.8, 7.0, FLOOR_T + 2.0, 4.2),
+        # Top edge USB-C charging/debug port (J4: pcb_x = 29.5 -> shell_x = 31.0)
+        box(25.8, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 4.4, 10.4, FLOOR_T + 2.0, 4.8),
+        # Top edge 3.5mm TRS MIDI IN (J7: pcb_x = 41.8 -> shell_x = 43.3)
+        cyl(0, 0, 0, 6.4, FLOOR_T + 2.5, 28).rotate([-90, 0, 0]).translate([43.3, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.7]),
+        # Top edge 3.5mm TRS MIDI OUT (J8: pcb_x = 52.3 -> shell_x = 53.8)
+        cyl(0, 0, 0, 6.4, FLOOR_T + 2.5, 28).rotate([-90, 0, 0]).translate([53.8, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.7]),
+        # Right side POWER button opening (SW1: pcb_y = 26.0 -> shell_y = 51.5)
+        sw1_cut,
         # M2.5 screw bosses through-holes
-        cyl(7.0, 35.5, -0.5, 2.6 if is_front else 2.1, 16.0, 28),
-        cyl(CART_W - 7.0, 35.5, -0.5, 2.6 if is_front else 2.1, 16.0, 28),
+        cyl(7.0, 35.5, -0.5, 2.6 if is_front else 2.1, 22.0, 28),
+        cyl(CART_W - 7.0, 35.5, -0.5, 2.6 if is_front else 2.1, 22.0, 28),
     ]
 
     if is_front:
@@ -136,12 +148,12 @@ def half_shell(is_front=True):
         for gy in (18.0, 21.0, 24.0):
             cuts.append(box(12.0, gy, -0.05, CART_W - 24.0, 1.1, 0.60))
     else:
-        # Rear half: rear cooling vents over RK3566/LPDDR4X + upper side vents (clears top USB-C)
+        # Rear half: rear cooling vents over RK3566/LPDDR4X + upper side vents
         for i in range(5):
-            cuts.append(box(15.25 + i * 7.0, 46.0, -0.5, 2.2, 22.0, FLOOR_T + 1.0))
+            cuts.append(box(15.25 + i * 7.0, 44.0, -0.5, 2.2, 22.0, FLOOR_T + 1.0))
         for i in range(3):
-            cuts.append(box(-0.5, 50.0 + i * 6.0, FLOOR_T + 1.2, WALL + 1.2, 2.4, back_t - FLOOR_T - 2.6))
-            cuts.append(box(CART_W - WALL - 0.7, 50.0 + i * 6.0, FLOOR_T + 1.2, WALL + 1.2, 2.4, back_t - FLOOR_T - 2.6))
+            cuts.append(box(-SIDE_WING - 0.5, 34.0 + i * 6.0, FLOOR_T + 1.5, WALL + 1.2, 2.4, back_t - FLOOR_T - 3.5))
+            cuts.append(box(CART_W + SIDE_WING - WALL - 0.7, 34.0 + i * 6.0, FLOOR_T + 1.5, WALL + 1.2, 2.4, back_t - FLOOR_T - 3.5))
 
     shell = body - m3d.Manifold.batch_boolean(cuts, m3d.OpType.Add)
 
@@ -190,11 +202,11 @@ def main():
     front = half_shell(is_front=True)
     # Mirror rear half in X for print-bed orientation (interior-up, flips over PCB at assembly)
     back = half_shell(is_front=False).mirror([1.0, 0.0, 0.0]).translate([CART_W, 0.0, 0.0])
-    pair = front + back.translate([CART_W + 8.0, 0.0, 0.0])
+    pair = front + back.translate([CART_W + 18.0, 0.0, 0.0])
 
-    write_binary_stl(front, OUT / "rr_card_shell_front.stl", "RR Card v0.7 Front Shell - By DanimanX")
-    write_binary_stl(back,  OUT / "rr_card_shell_back.stl",  "RR Card v0.7 Back Shell - By DanimanX")
-    write_binary_stl(pair,  OUT / "rr_card_shell_pair.stl",  "RR Card v0.7 Front+Back Shells - By DanimanX")
+    write_binary_stl(front, OUT / "rr_card_shell_front.stl", "RR Card v0.9 Front Shell - By DanimanX")
+    write_binary_stl(back,  OUT / "rr_card_shell_back.stl",  "RR Card v0.9 Back Shell (705068 + MIDI) - By DanimanX")
+    write_binary_stl(pair,  OUT / "rr_card_shell_pair.stl",  "RR Card v0.9 Front+Back Shells - By DanimanX")
 
 if __name__ == "__main__":
     main()
