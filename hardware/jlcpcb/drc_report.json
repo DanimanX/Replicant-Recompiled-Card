@@ -1,0 +1,2225 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-06T09:41:55",
+    "ignored_checks": [
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "key": "via_dangling"
+        },
+        {
+            "description": "Courtyards overlap",
+            "key": "courtyards_overlap"
+        },
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Solder mask aperture bridges items with different nets",
+            "key": "solder_mask_bridge"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "key": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "key": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "key": "silk_edge_clearance"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "rr_card.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Zona [GND] en In1.Cu, prioridad 0",
+                    "pos": {
+                        "x": 0.4,
+                        "y": 0.4
+                    },
+                    "uuid": "55490790-7f4c-4918-99a8-8287f7c21b0e"
+                },
+                {
+                    "description": "Zona [GND] en In1.Cu, prioridad 0",
+                    "pos": {
+                        "x": 0.4,
+                        "y": 0.4
+                    },
+                    "uuid": "55490790-7f4c-4918-99a8-8287f7c21b0e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1V19 [PK_UART_RX] de U1 en F.Cu",
+                    "pos": {
+                        "x": 34.275,
+                        "y": 41.525
+                    },
+                    "uuid": "87eda1ce-c22e-4069-8314-2a171abc286d"
+                },
+                {
+                    "description": "Pad 3 [PK_UART_RX] de U6 en F.Cu",
+                    "pos": {
+                        "x": 37.1375,
+                        "y": 55.725
+                    },
+                    "uuid": "8034b581-5e0c-4236-98d2-be20c69e85ce"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1T19 [PK_BUS_DIR] de U1 en F.Cu",
+                    "pos": {
+                        "x": 34.275,
+                        "y": 40.225
+                    },
+                    "uuid": "309b8c19-4211-4b3b-8048-650cf10276d4"
+                },
+                {
+                    "description": "Pad 4 [PK_BUS_DIR] de U6 en F.Cu",
+                    "pos": {
+                        "x": 37.1375,
+                        "y": 56.375
+                    },
+                    "uuid": "e9c49a80-3e1d-4f3f-868d-fa51c492b07b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1V20 [PK_VSYNC] de U1 en F.Cu",
+                    "pos": {
+                        "x": 34.925,
+                        "y": 41.525
+                    },
+                    "uuid": "2ac525e8-3bfb-4554-926a-b04b6a455a9d"
+                },
+                {
+                    "description": "Pad 5 [PK_VSYNC] de U6 en F.Cu",
+                    "pos": {
+                        "x": 37.1375,
+                        "y": 57.025
+                    },
+                    "uuid": "545a9df9-afab-4b7d-bb46-e5c1239d71b5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1P18 [PK_CART_VALID] de U1 en F.Cu",
+                    "pos": {
+                        "x": 33.625,
+                        "y": 38.925
+                    },
+                    "uuid": "13a525a7-5319-473d-b9f2-d366d9bbaba0"
+                },
+                {
+                    "description": "Pad 3 [PK_CART_VALID] de U7 en F.Cu",
+                    "pos": {
+                        "x": 48.8625,
+                        "y": 59.95
+                    },
+                    "uuid": "083e0719-5989-41d8-a92d-7178270f2636"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [VCC_1V1] en (In3.Cu), longitud 3.9867 mm",
+                    "pos": {
+                        "x": 11.3267,
+                        "y": 35.0295
+                    },
+                    "uuid": "070ca982-196e-42a5-ac53-6b92a544f9d0"
+                },
+                {
+                    "description": "Pista [VCC_1V1] en (In3.Cu), longitud 0.5019 mm",
+                    "pos": {
+                        "x": 29.8201,
+                        "y": 22.6451
+                    },
+                    "uuid": "1a4e7c76-fb9d-4932-8f6c-6cc5296c1e78"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Vía [VCC_1V1] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 36.025,
+                        "y": 25.4
+                    },
+                    "uuid": "9a0a7158-5607-467f-8e45-60f655cace3b"
+                },
+                {
+                    "description": "Pista [VCC_1V1] en (F.Cu), longitud 0.0250 mm",
+                    "pos": {
+                        "x": 36.025,
+                        "y": 23.8018
+                    },
+                    "uuid": "af27085b-e3dd-43d2-b34d-a5924701eb7c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad B12 [LPDDR4_B_DQ0] de U1 en F.Cu",
+                    "pos": {
+                        "x": 25.75,
+                        "y": 29.6
+                    },
+                    "uuid": "4ef9008a-8552-4bad-bf27-01a08642982a"
+                },
+                {
+                    "description": "Pad AA2 [LPDDR4_B_DQ0] de U2 en F.Cu",
+                    "pos": {
+                        "x": 43.175,
+                        "y": 24.6
+                    },
+                    "uuid": "96b635ff-0bbd-48b3-b29f-7c103fb6287f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad B3 [VDDQ_0V6] de U2 en F.Cu",
+                    "pos": {
+                        "x": 30.825,
+                        "y": 23.8
+                    },
+                    "uuid": "21d899c5-f3af-4755-9886-4035ca3eb560"
+                },
+                {
+                    "description": "Pista [VDDQ_0V6] en (In3.Cu), longitud 0.0500 mm",
+                    "pos": {
+                        "x": 31.825,
+                        "y": 24.45
+                    },
+                    "uuid": "23db313b-ef1b-4cf6-a11e-1581d9a82321"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Vía [VDDQ_0V6] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.425,
+                        "y": 23.8
+                    },
+                    "uuid": "2e087fba-00dd-4fbf-9b29-5a0e9dc245cd"
+                },
+                {
+                    "description": "Pista [VDDQ_0V6] en (In2.Cu), longitud 2.6000 mm",
+                    "pos": {
+                        "x": 40.575,
+                        "y": 23.8
+                    },
+                    "uuid": "450a8d94-44f3-498b-b820-92eb7da1540f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad F2 [LPDDR4_A_DQ1] de U1 en F.Cu",
+                    "pos": {
+                        "x": 21.75,
+                        "y": 31.2
+                    },
+                    "uuid": "7b52a6a2-e7a6-4e0d-87aa-dc1299ffc167"
+                },
+                {
+                    "description": "Pad C2 [LPDDR4_A_DQ1] de U2 en F.Cu",
+                    "pos": {
+                        "x": 31.475,
+                        "y": 24.6
+                    },
+                    "uuid": "f9d48bcb-2325-45ef-b9a3-edcd218e713d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad N2 [LPDDR4_A_DQS1_N] de U1 en F.Cu",
+                    "pos": {
+                        "x": 21.75,
+                        "y": 34.0
+                    },
+                    "uuid": "3354e96e-4cdd-41d1-8dbe-eada4a70a5c3"
+                },
+                {
+                    "description": "Pad E10 [LPDDR4_A_DQS1_N] de U2 en F.Cu",
+                    "pos": {
+                        "x": 32.775,
+                        "y": 18.2
+                    },
+                    "uuid": "d10caf50-2b5c-4e36-b05b-2798f4598052"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad R2 [LPDDR4_A_DQ10] de U1 en F.Cu",
+                    "pos": {
+                        "x": 21.75,
+                        "y": 34.8
+                    },
+                    "uuid": "c710dfc0-156e-450c-bd11-a88e3f04d7ea"
+                },
+                {
+                    "description": "Pad E11 [LPDDR4_A_DQ10] de U2 en F.Cu",
+                    "pos": {
+                        "x": 32.775,
+                        "y": 17.4
+                    },
+                    "uuid": "4a3ca242-bc00-40cf-ae3d-e8d7e51e2962"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [VCC_1V8] en (In3.Cu), longitud 0.5657 mm",
+                    "pos": {
+                        "x": 34.475,
+                        "y": 22.6
+                    },
+                    "uuid": "a221e911-a66c-4fba-825a-84c3948176a7"
+                },
+                {
+                    "description": "Pad F1 [VCC_1V8] de U2 en F.Cu",
+                    "pos": {
+                        "x": 33.425,
+                        "y": 25.4
+                    },
+                    "uuid": "52cedb70-dda6-4d06-9c28-51305b0fac40"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [VCC_1V8] en (B.Cu), longitud 0.4243 mm",
+                    "pos": {
+                        "x": 40.55,
+                        "y": 26.1935
+                    },
+                    "uuid": "8275ac0f-b166-4bc2-9ec7-1d7f715c6910"
+                },
+                {
+                    "description": "Pad 1 [VCC_1V8] de C102 en B.Cu",
+                    "pos": {
+                        "x": 37.310307,
+                        "y": 27.038925
+                    },
+                    "uuid": "31605942-17ca-4223-b901-042f041a3e13"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad C2 [LPDDR4_A_A0] de U1 en F.Cu",
+                    "pos": {
+                        "x": 21.75,
+                        "y": 30.0
+                    },
+                    "uuid": "a659be38-8daf-4e74-b4d4-283951b96de1"
+                },
+                {
+                    "description": "Pad H2 [LPDDR4_A_A0] de U2 en F.Cu",
+                    "pos": {
+                        "x": 34.725,
+                        "y": 24.6
+                    },
+                    "uuid": "10179fb2-6191-495c-aee4-2fff04aaaf3d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1B3 [LPDDR4_A_A3] de U1 en F.Cu",
+                    "pos": {
+                        "x": 23.875,
+                        "y": 31.125
+                    },
+                    "uuid": "6dea7b34-69a9-474d-90a7-891980b0cf3a"
+                },
+                {
+                    "description": "Pad H10 [LPDDR4_A_A3] de U2 en F.Cu",
+                    "pos": {
+                        "x": 34.725,
+                        "y": 18.2
+                    },
+                    "uuid": "6e3fdfce-6c0f-4649-b3dc-a7000374e068"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1A3 [LPDDR4_B_CKE0] de U1 en F.Cu",
+                    "pos": {
+                        "x": 23.875,
+                        "y": 30.475
+                    },
+                    "uuid": "40d719c1-b588-4785-b14b-bca91eb9fa50"
+                },
+                {
+                    "description": "Pad P4 [LPDDR4_B_CKE0] de U2 en F.Cu",
+                    "pos": {
+                        "x": 38.625,
+                        "y": 23.0
+                    },
+                    "uuid": "5c7cf4cc-13ae-4c5e-a13d-ab1c74ce9770"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad B20 [LPDDR4_B_DQ11] de U1 en F.Cu",
+                    "pos": {
+                        "x": 28.95,
+                        "y": 29.6
+                    },
+                    "uuid": "68cf0a9b-6e96-427e-a19d-a1b726cc8cf5"
+                },
+                {
+                    "description": "Pad U11 [LPDDR4_B_DQ11] de U2 en F.Cu",
+                    "pos": {
+                        "x": 40.575,
+                        "y": 17.4
+                    },
+                    "uuid": "f67afe48-5057-4106-ad8c-a78461fdf1b1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad B15 [LPDDR4_B_DQ13] de U1 en F.Cu",
+                    "pos": {
+                        "x": 26.95,
+                        "y": 29.6
+                    },
+                    "uuid": "e82eea76-503a-4327-9682-1ff5c6785b08"
+                },
+                {
+                    "description": "Pad V9 [LPDDR4_B_DQ13] de U2 en F.Cu",
+                    "pos": {
+                        "x": 41.225,
+                        "y": 19.0
+                    },
+                    "uuid": "2e6153df-1618-4258-8e57-c8efc4594cc8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad B10 [LPDDR4_B_DQ1] de U1 en F.Cu",
+                    "pos": {
+                        "x": 24.95,
+                        "y": 29.6
+                    },
+                    "uuid": "802a5d4d-cc2b-4a01-8d85-77617d8f8a20"
+                },
+                {
+                    "description": "Pad Y2 [LPDDR4_B_DQ1] de U2 en F.Cu",
+                    "pos": {
+                        "x": 42.525,
+                        "y": 24.6
+                    },
+                    "uuid": "f8002350-ed83-49c3-9d1c-a8b0e7aa2b5f"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1A11 [LPDDR4_B_DM1] de U1 en F.Cu",
+                    "pos": {
+                        "x": 29.075,
+                        "y": 30.475
+                    },
+                    "uuid": "49fdbf4e-3fb4-45b1-bd9b-805e2950cd02"
+                },
+                {
+                    "description": "Pad Y10 [LPDDR4_B_DM1] de U2 en F.Cu",
+                    "pos": {
+                        "x": 42.525,
+                        "y": 18.2
+                    },
+                    "uuid": "eb7b7bf7-f5f7-42e4-9cb4-97048574d5f3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Vía [BT_CLK] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 24.525,
+                        "y": 40.875
+                    },
+                    "uuid": "5d127f91-87a9-455b-a65a-d1706cd64c47"
+                },
+                {
+                    "description": "Pad 3 [BT_CLK] de U5 en F.Cu",
+                    "pos": {
+                        "x": 28.1375,
+                        "y": 55.725
+                    },
+                    "uuid": "2ed3c620-4716-4b69-a1e1-2db604ec96e1"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Vía [I2S3_LRCK] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 25.825,
+                        "y": 41.525
+                    },
+                    "uuid": "5875770d-3590-4c92-a22b-715d78ec4b7e"
+                },
+                {
+                    "description": "Pad 5 [I2S3_LRCK] de U5 en F.Cu",
+                    "pos": {
+                        "x": 28.1375,
+                        "y": 57.025
+                    },
+                    "uuid": "b982f3e1-197b-411b-bde2-131b29d4297e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Vía [I2S3_SDO] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 25.825,
+                        "y": 40.875
+                    },
+                    "uuid": "f0677845-618e-43b2-ade3-17168310ee5e"
+                },
+                {
+                    "description": "Pad 6 [I2S3_SDO] de U5 en F.Cu",
+                    "pos": {
+                        "x": 28.1375,
+                        "y": 57.675
+                    },
+                    "uuid": "bb8f9b0c-605f-4f88-98ef-e7a4fea10462"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [PK_UART_TX] de U5 en F.Cu",
+                    "pos": {
+                        "x": 28.1375,
+                        "y": 58.325
+                    },
+                    "uuid": "47833deb-596f-4212-9257-89df519620d0"
+                },
+                {
+                    "description": "Vía [PK_UART_TX] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.625,
+                        "y": 40.875
+                    },
+                    "uuid": "c79b815c-8ac0-4e19-94ad-273a9cdd05a3"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 9 [PK_SPARE1] de U5 en F.Cu",
+                    "pos": {
+                        "x": 28.1375,
+                        "y": 59.625
+                    },
+                    "uuid": "3246720a-c2b7-45bc-b696-113cc4179036"
+                },
+                {
+                    "description": "Vía [PK_SPARE1] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 34.275,
+                        "y": 40.875
+                    },
+                    "uuid": "1eab7709-1b8d-4ceb-859d-aa407bbe948a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 10 [PK_SPARE2] de U5 en F.Cu",
+                    "pos": {
+                        "x": 28.1375,
+                        "y": 60.275
+                    },
+                    "uuid": "06fde864-927f-4445-ac80-aa9af2e47111"
+                },
+                {
+                    "description": "Vía [PK_SPARE2] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.625,
+                        "y": 40.225
+                    },
+                    "uuid": "fc1cd35d-381e-44db-bcad-9233ecfbee16"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 5 [BT_D10] de U4 en F.Cu",
+                    "pos": {
+                        "x": 19.1375,
+                        "y": 57.025
+                    },
+                    "uuid": "fdbdb8ff-b311-4dae-a906-e64464a8ff20"
+                },
+                {
+                    "description": "Vía [BT_D10] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.875,
+                        "y": 40.875
+                    },
+                    "uuid": "d8165c79-3a3f-472b-a5bd-ef56dcf7a7ac"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 6 [BT_D11] de U4 en F.Cu",
+                    "pos": {
+                        "x": 19.1375,
+                        "y": 57.675
+                    },
+                    "uuid": "46a89303-140d-452d-aa9b-4e21a413a006"
+                },
+                {
+                    "description": "Vía [BT_D11] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 24.525,
+                        "y": 40.225
+                    },
+                    "uuid": "ddae6362-5884-490d-9c3d-effa6d1c255b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 7 [BT_D12] de U4 en F.Cu",
+                    "pos": {
+                        "x": 19.1375,
+                        "y": 58.325
+                    },
+                    "uuid": "8ac47410-a965-43b0-a9de-2e2293bd09b6"
+                },
+                {
+                    "description": "Vía [BT_D12] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.225,
+                        "y": 41.525
+                    },
+                    "uuid": "8f31dec0-da88-4bd2-a460-ff98cbbfbe8a"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [BAT_TS] en (F.Cu), longitud 0.6000 mm",
+                    "pos": {
+                        "x": 10.65,
+                        "y": 32.65
+                    },
+                    "uuid": "852ba815-209c-408d-945c-3bb416cea531"
+                },
+                {
+                    "description": "Pista [BAT_TS] en (B.Cu), longitud 0.5235 mm",
+                    "pos": {
+                        "x": 48.9455,
+                        "y": 42.0
+                    },
+                    "uuid": "7c4687bc-f01b-4725-b2c9-4cd6b785fdd8"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [BAT_N] en (F.Cu), longitud 0.0099 mm",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 40.0
+                    },
+                    "uuid": "e264aae8-ef04-4a0d-961b-1146d34387f7"
+                },
+                {
+                    "description": "Pista [BAT_N] en (F.Cu), longitud 1.1000 mm",
+                    "pos": {
+                        "x": 10.3,
+                        "y": 32.65
+                    },
+                    "uuid": "52ac480f-af88-4ae1-a03b-521015c24a96"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Vía [I2S1_SDI] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 31.025,
+                        "y": 31.125
+                    },
+                    "uuid": "1dfabb45-cea2-4045-b3cd-83233851f41b"
+                },
+                {
+                    "description": "Pista [I2S1_SDI] en (F.Cu), longitud 1.1000 mm",
+                    "pos": {
+                        "x": 8.2,
+                        "y": 39.35
+                    },
+                    "uuid": "b64bd865-fe95-44ad-a661-29ed43a3f5d5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [VCCA_1V8] en (In3.Cu), longitud 7.5107 mm",
+                    "pos": {
+                        "x": 19.9043,
+                        "y": 36.32
+                    },
+                    "uuid": "e8116516-8f82-47bd-bcf0-ccba90a6ee49"
+                },
+                {
+                    "description": "Pista [VCCA_1V8] en (In3.Cu), longitud 0.4596 mm",
+                    "pos": {
+                        "x": 23.875,
+                        "y": 35.7
+                    },
+                    "uuid": "01edb8d1-8308-40a8-aaad-ef2fbf271167"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [SD_D2] de R20 en B.Cu",
+                    "pos": {
+                        "x": 11.248696,
+                        "y": 18.532435
+                    },
+                    "uuid": "c93d983a-31a9-4b02-91da-89bb51deaaad"
+                },
+                {
+                    "description": "Vía [SD_D2] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 34.925,
+                        "y": 32.425
+                    },
+                    "uuid": "7d0999e2-e605-4c3a-9211-b82117f0ce88"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Vía [SD_CMD] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 34.275,
+                        "y": 33.075
+                    },
+                    "uuid": "4353f928-2479-427b-97cc-0ac8e014001b"
+                },
+                {
+                    "description": "Vía [SD_CMD] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 13.425,
+                        "y": 16.725
+                    },
+                    "uuid": "2ff703da-ef14-4b85-bf49-381a0d894728"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [VDD_LOGIC] en (B.Cu), longitud 4.4199 mm",
+                    "pos": {
+                        "x": 19.6013,
+                        "y": 42.9768
+                    },
+                    "uuid": "94d4b23c-963d-4768-bbfe-0e19878f5887"
+                },
+                {
+                    "description": "Pista [VDD_LOGIC] en (F.Cu), longitud 0.6500 mm",
+                    "pos": {
+                        "x": 26.475,
+                        "y": 37.625
+                    },
+                    "uuid": "5f0607be-83db-4bd6-83b6-11aaec366bd0"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [VDD_LOGIC] de C13 en B.Cu",
+                    "pos": {
+                        "x": 33.427451,
+                        "y": 26.938896
+                    },
+                    "uuid": "d4e884d2-4667-478c-bc02-f94b80cb8e59"
+                },
+                {
+                    "description": "Pista [VDD_LOGIC] en (In3.Cu), longitud 0.6500 mm",
+                    "pos": {
+                        "x": 31.675,
+                        "y": 34.375
+                    },
+                    "uuid": "7a396e94-7e3b-4383-8334-f1cb5c3f51e5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [VCCA_0V9] en (B.Cu), longitud 1.2021 mm",
+                    "pos": {
+                        "x": 23.075,
+                        "y": 37.95
+                    },
+                    "uuid": "b95aecdd-fd66-4f50-b773-5991544e8700"
+                },
+                {
+                    "description": "Pista [VCCA_0V9] en (In2.Cu), longitud 7.0656 mm",
+                    "pos": {
+                        "x": 10.5716,
+                        "y": 39.3284
+                    },
+                    "uuid": "82ee415e-e489-4a22-8666-e270bb27d073"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [VCCA_0V9] en (F.Cu), longitud 5.9485 mm",
+                    "pos": {
+                        "x": 39.2357,
+                        "y": 40.8099
+                    },
+                    "uuid": "3e2a0d83-d646-4b88-9aa6-3b3fcebe5cd2"
+                },
+                {
+                    "description": "Pista [VCCA_0V9] en (In3.Cu), longitud 1.1314 mm",
+                    "pos": {
+                        "x": 35.225,
+                        "y": 37.45
+                    },
+                    "uuid": "1f571218-d029-4d79-b66c-4dd34be22c25"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Vía [PMIC_INT] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 34.275,
+                        "y": 39.575
+                    },
+                    "uuid": "aa8c6a78-06a4-4bec-ae13-984c66225457"
+                },
+                {
+                    "description": "Pista [PMIC_INT] en (F.Cu), longitud 0.6000 mm",
+                    "pos": {
+                        "x": 7.65,
+                        "y": 35.3
+                    },
+                    "uuid": "0fa4ef7c-60e3-4676-98a9-efad4eb25167"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 1 [PMIC_INT] de R7 en B.Cu",
+                    "pos": {
+                        "x": 35.604821,
+                        "y": 48.548893
+                    },
+                    "uuid": "0a8301fb-20e3-4983-bdc7-c8953ea48ed6"
+                },
+                {
+                    "description": "Vía [PMIC_INT] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 34.275,
+                        "y": 39.575
+                    },
+                    "uuid": "aa8c6a78-06a4-4bec-ae13-984c66225457"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [CLK32K] en (In2.Cu), longitud 29.7647 mm",
+                    "pos": {
+                        "x": 37.1028,
+                        "y": 46.1181
+                    },
+                    "uuid": "db5afc89-9371-40cf-b9ed-9fe4abcc88af"
+                },
+                {
+                    "description": "Vía [CLK32K] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 34.925,
+                        "y": 40.225
+                    },
+                    "uuid": "09462713-6f8e-4812-8d83-8ab9216d3d2d"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad 3 [BT_D0] de U3 en F.Cu",
+                    "pos": {
+                        "x": 10.1375,
+                        "y": 55.725
+                    },
+                    "uuid": "34eaf807-92e4-49c0-a2b2-4b90c83c1ba6"
+                },
+                {
+                    "description": "Vía [BT_D0] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 25.175,
+                        "y": 40.875
+                    },
+                    "uuid": "1a701cea-20ec-4629-8d6d-f03f727e3bb7"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [I2S1_MCLK] en (F.Cu), longitud 1.1000 mm",
+                    "pos": {
+                        "x": 7.65,
+                        "y": 38.45
+                    },
+                    "uuid": "5ff27bc6-77fb-45f9-9406-046141283a79"
+                },
+                {
+                    "description": "Pista [I2S1_MCLK] en (F.Cu), longitud 1.0000 mm",
+                    "pos": {
+                        "x": 30.15,
+                        "y": 29.2
+                    },
+                    "uuid": "6ce88c44-82e9-4d4a-998e-da7b6cf933d5"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [nPOR] en (In3.Cu), longitud 6.6629 mm",
+                    "pos": {
+                        "x": 8.55,
+                        "y": 38.7129
+                    },
+                    "uuid": "10528cbd-6468-454f-a30d-f975abda3728"
+                },
+                {
+                    "description": "Pista [nPOR] en (F.Cu), longitud 1.0000 mm",
+                    "pos": {
+                        "x": 36.15,
+                        "y": 39.6
+                    },
+                    "uuid": "31406b83-aadc-4d3b-bd3e-5be89fbdd8e6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [I2C0_SDA] en (F.Cu), longitud 1.1000 mm",
+                    "pos": {
+                        "x": 7.65,
+                        "y": 33.55
+                    },
+                    "uuid": "9bb58b8e-43c6-4c6b-b6cf-f5ba9eebe635"
+                },
+                {
+                    "description": "Pista [I2C0_SDA] en (F.Cu), longitud 0.5500 mm",
+                    "pos": {
+                        "x": 36.15,
+                        "y": 40.8
+                    },
+                    "uuid": "3f163bde-6e9d-478f-a4b1-d33d76a0bc6c"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [I2S1_SCLK] en (F.Cu), longitud 0.6000 mm",
+                    "pos": {
+                        "x": 7.65,
+                        "y": 38.1
+                    },
+                    "uuid": "d9562d9b-74a4-4773-8f1e-786bbcaf21ce"
+                },
+                {
+                    "description": "Vía [I2S1_SCLK] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 30.15,
+                        "y": 29.6
+                    },
+                    "uuid": "7284e902-0ac3-4c11-9d2f-02bcc221f560"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [I2S1_LRCK] en (F.Cu), longitud 1.1000 mm",
+                    "pos": {
+                        "x": 7.65,
+                        "y": 37.75
+                    },
+                    "uuid": "625d7afb-e3e7-4345-8732-3f4c3cc61886"
+                },
+                {
+                    "description": "Vía [I2S1_LRCK] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 30.55,
+                        "y": 29.6
+                    },
+                    "uuid": "b6ba7380-a3fe-4bc4-a52e-2ce3371de5a6"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [I2S1_SDO] en (F.Cu), longitud 0.6000 mm",
+                    "pos": {
+                        "x": 7.65,
+                        "y": 38.8
+                    },
+                    "uuid": "18ff944a-b4ff-4377-aa9d-e1bf43dd14d5"
+                },
+                {
+                    "description": "Vía [I2S1_SDO] en F.Cu - B.Cu",
+                    "pos": {
+                        "x": 30.95,
+                        "y": 29.6
+                    },
+                    "uuid": "1baf3790-fb14-4aac-8a36-998a3ea42038"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [HP_L] en (F.Cu), longitud 0.6000 mm",
+                    "pos": {
+                        "x": 14.35,
+                        "y": 37.4
+                    },
+                    "uuid": "0dcc1270-47c7-45c1-b170-09c350619ef8"
+                },
+                {
+                    "description": "Pad PTH 1 [HP_L] de J3",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 33.0
+                    },
+                    "uuid": "66bfe5c8-cde3-49a6-941e-b643f7bb3e8e"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pista [HP_SNS] en (F.Cu), longitud 1.1000 mm",
+                    "pos": {
+                        "x": 14.35,
+                        "y": 37.05
+                    },
+                    "uuid": "d4daaedf-a9d5-41c6-bbd3-36bf8b652650"
+                },
+                {
+                    "description": "Pad PTH 3 [HP_SNS] de J3",
+                    "pos": {
+                        "x": 54.54,
+                        "y": 33.0
+                    },
+                    "uuid": "19d1aac7-d9d7-4e09-8726-a5b5037d9a11"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Elementos conectando dos redes (redes VSYS y GND)",
+            "items": [
+                {
+                    "description": "Pad 1 [VSYS] de C87 en B.Cu",
+                    "pos": {
+                        "x": 7.782067,
+                        "y": 42.145658
+                    },
+                    "uuid": "c1a802c0-f3e2-4fbc-abbf-d2df8b5082a3"
+                },
+                {
+                    "description": "Pad 2 [GND] de C128 en B.Cu",
+                    "pos": {
+                        "x": 8.682067,
+                        "y": 42.145658
+                    },
+                    "uuid": "ed0830d8-7ec7-4694-bef9-d0a83eeee959"
+                }
+            ],
+            "severity": "error",
+            "type": "shorting_items"
+        },
+        {
+            "description": "Infracción de margen ( margen 0.1000 mm; real 0.0194 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [GND] de C80 en B.Cu",
+                    "pos": {
+                        "x": 30.912113,
+                        "y": 11.118943
+                    },
+                    "uuid": "a05aeb88-5631-4fff-a29e-255b14f33668"
+                },
+                {
+                    "description": "Pad 1 [VDDQ_0V6] de C81 en B.Cu",
+                    "pos": {
+                        "x": 29.992726,
+                        "y": 11.366433
+                    },
+                    "uuid": "dfd9bf77-9c07-4a54-b7fd-d04385503da6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen ( margen 0.1000 mm; real 0.0768 mm)",
+            "items": [
+                {
+                    "description": "Pad 17 [I2S1_SDO] de U8 en F.Cu",
+                    "pos": {
+                        "x": 7.65,
+                        "y": 38.8
+                    },
+                    "uuid": "c21cbe7f-218d-42af-800a-f44754841ff0"
+                },
+                {
+                    "description": "Pad 18 [I2S1_SDI] de U8 en F.Cu",
+                    "pos": {
+                        "x": 8.2,
+                        "y": 39.35
+                    },
+                    "uuid": "e81a05f0-b236-4700-97d0-87e745e50dde"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen ( margen 0.1000 mm; real 0.0493 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [VDDQ_0V6] de C71 en B.Cu",
+                    "pos": {
+                        "x": 19.818233,
+                        "y": 23.469003
+                    },
+                    "uuid": "14f21891-8d74-42a0-a222-7d115aa38a3a"
+                },
+                {
+                    "description": "Pad 2 [GND] de C29 en B.Cu",
+                    "pos": {
+                        "x": 20.767571,
+                        "y": 23.80607
+                    },
+                    "uuid": "69046d70-cd5c-4a4c-a4bb-0e1dbef94df1"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen ( margen 0.1000 mm; real 0.0575 mm)",
+            "items": [
+                {
+                    "description": "Pad 2 [CPN] de C114 en B.Cu",
+                    "pos": {
+                        "x": 12.190382,
+                        "y": 44.245087
+                    },
+                    "uuid": "2bd9a66c-2232-4d40-82fc-f64e353196cb"
+                },
+                {
+                    "description": "Pad 1 [VSYS] de C88 en B.Cu",
+                    "pos": {
+                        "x": 11.232881,
+                        "y": 43.924137
+                    },
+                    "uuid": "ccd5d646-e78b-4642-b0fd-82e55a299174"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen ( margen 0.1000 mm; real 0.0188 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [VSYS] de C90 en B.Cu",
+                    "pos": {
+                        "x": 8.764121,
+                        "y": 44.108581
+                    },
+                    "uuid": "5ed05908-8110-4c81-8776-9aa829c65e76"
+                },
+                {
+                    "description": "Pad 2 [GND] de C88 en B.Cu",
+                    "pos": {
+                        "x": 9.682881,
+                        "y": 43.924137
+                    },
+                    "uuid": "88ae77a5-85f0-4850-8ac9-def9a9ac9773"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen ( margen 0.1000 mm; real 0.0768 mm)",
+            "items": [
+                {
+                    "description": "Pad 34 [SPKN] de U8 en F.Cu",
+                    "pos": {
+                        "x": 13.8,
+                        "y": 39.35
+                    },
+                    "uuid": "10145585-7ec5-42b2-b1ab-14f8d222f45e"
+                },
+                {
+                    "description": "Pad 35 [CPVSS] de U8 en F.Cu",
+                    "pos": {
+                        "x": 14.35,
+                        "y": 38.8
+                    },
+                    "uuid": "9a793d1d-7fc9-4bdb-94cf-c6057e78411e"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen ( margen 0.1000 mm; real 0.0768 mm)",
+            "items": [
+                {
+                    "description": "Pad 51 [RTC_XOUT] de U8 en F.Cu",
+                    "pos": {
+                        "x": 14.35,
+                        "y": 33.2
+                    },
+                    "uuid": "079f39ff-3904-4fc2-8fd9-96468d188447"
+                },
+                {
+                    "description": "Pad 52 [PMIC_PWRON] de U8 en F.Cu",
+                    "pos": {
+                        "x": 13.8,
+                        "y": 32.65
+                    },
+                    "uuid": "51d97daa-77af-43e2-a385-7ca27e815195"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen ( margen 0.1000 mm; real 0.0768 mm)",
+            "items": [
+                {
+                    "description": "Pad 68 [CLK32K] de U8 en F.Cu",
+                    "pos": {
+                        "x": 8.2,
+                        "y": 32.65
+                    },
+                    "uuid": "298aece7-7eb8-4a40-8d3d-d24b79f2bcf9"
+                },
+                {
+                    "description": "Pad 1 [I2C0_SCL] de U8 en F.Cu",
+                    "pos": {
+                        "x": 7.65,
+                        "y": 33.2
+                    },
+                    "uuid": "e6f0a392-b360-4d6a-844b-a0fabd352afe"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 1 [POCKET_VCC] de J5 en F.Cu",
+                    "pos": {
+                        "x": 5.5,
+                        "y": 74.0
+                    },
+                    "uuid": "4aa0d182-5978-435b-a040-359c22c1e8ef"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 2 [POCKET_P2] de J5 en F.Cu",
+                    "pos": {
+                        "x": 7.0,
+                        "y": 74.0
+                    },
+                    "uuid": "247d64d6-2eaa-4da9-bc58-1936f39a43d5"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 3 [POCKET_P3] de J5 en F.Cu",
+                    "pos": {
+                        "x": 8.5,
+                        "y": 74.0
+                    },
+                    "uuid": "2eac73da-efeb-4b20-8d02-ff4173e2120b"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 4 [POCKET_P4] de J5 en F.Cu",
+                    "pos": {
+                        "x": 10.0,
+                        "y": 74.0
+                    },
+                    "uuid": "06051e21-b253-48bb-85e2-6994051681c0"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 5 [POCKET_P5] de J5 en F.Cu",
+                    "pos": {
+                        "x": 11.5,
+                        "y": 74.0
+                    },
+                    "uuid": "7351a0c9-3759-494b-ad17-de1ef6d17180"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 6 [POCKET_P6] de J5 en F.Cu",
+                    "pos": {
+                        "x": 13.0,
+                        "y": 74.0
+                    },
+                    "uuid": "db6445c6-c061-442d-8d15-e0e0f9cea827"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 7 [POCKET_P7] de J5 en F.Cu",
+                    "pos": {
+                        "x": 14.5,
+                        "y": 74.0
+                    },
+                    "uuid": "9da0c3c8-6a46-4a19-a093-f18e9dc79225"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 8 [POCKET_P8] de J5 en F.Cu",
+                    "pos": {
+                        "x": 16.0,
+                        "y": 74.0
+                    },
+                    "uuid": "2f188911-f038-48b2-b814-b517cc8ff39e"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 9 [POCKET_P9] de J5 en F.Cu",
+                    "pos": {
+                        "x": 17.5,
+                        "y": 74.0
+                    },
+                    "uuid": "872673df-efea-4477-8d49-b5368ae5020b"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 10 [POCKET_P10] de J5 en F.Cu",
+                    "pos": {
+                        "x": 19.0,
+                        "y": 74.0
+                    },
+                    "uuid": "8e84b4cd-3e33-4d87-8051-bf2ee0a19682"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 11 [POCKET_P11] de J5 en F.Cu",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 74.0
+                    },
+                    "uuid": "1d124045-9972-4dfd-a292-6e26cecbd23f"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 12 [POCKET_P12] de J5 en F.Cu",
+                    "pos": {
+                        "x": 22.0,
+                        "y": 74.0
+                    },
+                    "uuid": "65b10bfd-ccd8-4918-98bc-a2b5a3584832"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 13 [POCKET_P13] de J5 en F.Cu",
+                    "pos": {
+                        "x": 23.5,
+                        "y": 74.0
+                    },
+                    "uuid": "cdaf2540-6df8-4b8e-aedf-06bae356fde6"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 14 [POCKET_P14] de J5 en F.Cu",
+                    "pos": {
+                        "x": 25.0,
+                        "y": 74.0
+                    },
+                    "uuid": "c19fd4d7-e594-42dc-b183-893fef68b2d8"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 15 [POCKET_P15] de J5 en F.Cu",
+                    "pos": {
+                        "x": 26.5,
+                        "y": 74.0
+                    },
+                    "uuid": "51759432-7ae7-4ecc-98d1-0afbbf948834"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 16 [POCKET_P16] de J5 en F.Cu",
+                    "pos": {
+                        "x": 28.0,
+                        "y": 74.0
+                    },
+                    "uuid": "209c7932-f255-496b-b42f-dd7947faff45"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 17 [POCKET_P17] de J5 en F.Cu",
+                    "pos": {
+                        "x": 29.5,
+                        "y": 74.0
+                    },
+                    "uuid": "e2ca8f71-99fe-4581-b07f-67cf972b5862"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 18 [POCKET_P18] de J5 en F.Cu",
+                    "pos": {
+                        "x": 31.0,
+                        "y": 74.0
+                    },
+                    "uuid": "8d67b471-4b04-4945-9c61-cb08591c162e"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 19 [POCKET_P19] de J5 en F.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 74.0
+                    },
+                    "uuid": "a75b0e6a-f3a7-459a-a28f-c9e793283722"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 20 [POCKET_P20] de J5 en F.Cu",
+                    "pos": {
+                        "x": 34.0,
+                        "y": 74.0
+                    },
+                    "uuid": "fd17a1c7-5d95-490c-8b52-0440c18676c9"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 21 [POCKET_P21] de J5 en F.Cu",
+                    "pos": {
+                        "x": 35.5,
+                        "y": 74.0
+                    },
+                    "uuid": "1968dcaf-6e16-4a75-8930-0cdb80b4150d"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 22 [POCKET_P22] de J5 en F.Cu",
+                    "pos": {
+                        "x": 37.0,
+                        "y": 74.0
+                    },
+                    "uuid": "d2cdfae1-a1e7-4ba5-85f9-4869ab4f578c"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 23 [POCKET_P23] de J5 en F.Cu",
+                    "pos": {
+                        "x": 38.5,
+                        "y": 74.0
+                    },
+                    "uuid": "20800852-d414-45ca-8d3e-2c73e00cf759"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 24 [POCKET_P24] de J5 en F.Cu",
+                    "pos": {
+                        "x": 40.0,
+                        "y": 74.0
+                    },
+                    "uuid": "6525951f-1858-4000-a643-1ff47fb76326"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 25 [POCKET_P25] de J5 en F.Cu",
+                    "pos": {
+                        "x": 41.5,
+                        "y": 74.0
+                    },
+                    "uuid": "2e1d755b-7098-4435-8636-ccdf3e0951fe"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 26 [POCKET_P26] de J5 en F.Cu",
+                    "pos": {
+                        "x": 43.0,
+                        "y": 74.0
+                    },
+                    "uuid": "7c1a97bd-cd6a-4637-8b26-8d96c1ba6f51"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 27 [POCKET_P27] de J5 en F.Cu",
+                    "pos": {
+                        "x": 44.5,
+                        "y": 74.0
+                    },
+                    "uuid": "39aeee89-145a-421e-bec5-732888125426"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 28 [POCKET_P28] de J5 en F.Cu",
+                    "pos": {
+                        "x": 46.0,
+                        "y": 74.0
+                    },
+                    "uuid": "e7046f9d-4da2-4734-8341-bec41d3df7a9"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 29 [POCKET_P29] de J5 en F.Cu",
+                    "pos": {
+                        "x": 47.5,
+                        "y": 74.0
+                    },
+                    "uuid": "2c073026-886b-4872-a874-6323ec0284ea"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 30 [POCKET_P30] de J5 en F.Cu",
+                    "pos": {
+                        "x": 49.0,
+                        "y": 74.0
+                    },
+                    "uuid": "5b24b44c-cb39-4e08-b4ac-33d380548760"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 31 [POCKET_P31] de J5 en F.Cu",
+                    "pos": {
+                        "x": 50.5,
+                        "y": 74.0
+                    },
+                    "uuid": "3da8be0a-bc95-4f72-be94-d94f101c5abe"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        },
+        {
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
+            "items": [
+                {
+                    "description": "Segmento en Edge.Cuts",
+                    "pos": {
+                        "x": 54.75,
+                        "y": 76.0
+                    },
+                    "uuid": "223c0751-edb0-4359-a49a-781341391761"
+                },
+                {
+                    "description": "Pad 32 [GND] de J5 en F.Cu",
+                    "pos": {
+                        "x": 52.0,
+                        "y": 74.0
+                    },
+                    "uuid": "965e469f-8c57-4333-98e6-a3b592ce8bf3"
+                }
+            ],
+            "severity": "error",
+            "type": "copper_edge_clearance"
+        }
+    ]
+}
