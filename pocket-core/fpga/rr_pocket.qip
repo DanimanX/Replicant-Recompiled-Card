@@ -1,0 +1,18 @@
+# Replicant Recompiled Card - Analogue Pocket openFPGA Core QIP
+set_global_assignment -name QIP_FILE [file join $::quartus(qip_path) apf/apf.qip]
+
+# Core APF support
+set_global_assignment -name VERILOG_FILE        [file join $::quartus(qip_path) core/core_bridge_cmd.v]
+set_global_assignment -name SYSTEMVERILOG_FILE  [file join $::quartus(qip_path) core/sound_i2s.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE  [file join $::quartus(qip_path) core/rr_video_pll.sv]
+set_global_assignment -name SYSTEMVERILOG_FILE  [file join $::quartus(qip_path) core/rr_audio_pll.sv]
+set_global_assignment -name VERILOG_FILE        [file join $::quartus(qip_path) core/core_top.v]
+
+# RR Card RTL
+set_global_assignment -name VERILOG_FILE        [file join $::quartus(qip_path) ../rtl/rr_cart_if.v]
+set_global_assignment -name VERILOG_FILE        [file join $::quartus(qip_path) ../rtl/bt1120_rx.v]
+set_global_assignment -name VERILOG_FILE        [file join $::quartus(qip_path) ../rtl/ycbcr2rgb.v]
+set_global_assignment -name VERILOG_FILE        [file join $::quartus(qip_path) ../rtl/i2s_rx.v]
+set_global_assignment -name VERILOG_FILE        [file join $::quartus(qip_path) ../rtl/uart.v]
+set_global_assignment -name VERILOG_FILE        [file join $::quartus(qip_path) ../rtl/rr_ctrl.v]
+set_global_assignment -name VERILOG_FILE        [file join $::quartus(qip_path) ../rtl/rr_video_bridge.v]

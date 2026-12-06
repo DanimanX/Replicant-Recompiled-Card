@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "name": "hellorecomp.zip",
+  "title": "Hello Recompiled (Template)",
+  "desc": "PortMaster-style launcher template. Drop your ARM64 recompiled game folder + .sh script into the RR_PORTS microSD partition.",
+  "genre": "Template",
+  "porter": "DanimanX",
+  "arch": ["aarch64"]
+}

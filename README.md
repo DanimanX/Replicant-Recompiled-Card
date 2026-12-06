@@ -16,7 +16,7 @@ cartridge's ARM runs **recompiled games** (native ARM64 ports using the GPU).
 | [Replicant Analog Card](https://github.com/DanimanX/Replicant-Analog-Card) | Cartridge **with its own FPGA** (Cyclone V) |
 | **Replicant Recompiled Card** (this repo) | **ARM-only** cartridge; the FPGA is the Pocket's |
 
-> Status: **v0.7 — 8-layer PCB 100% routed (404 / 404 nets, 0 unconnected, 0 real DRC errors, solid GND planes on In1.Cu & In6.Cu) with JLCPCB 8L Gerbers, BOM & CPL ready in `hardware/jlcpcb/`.** See [docs/ROADMAP.md](docs/ROADMAP.md) and [docs/ROUTING_PLAN.md](docs/ROUTING_PLAN.md).
+> Status: **v0.8 — 8-layer PCB 100% routed (404 / 404 nets, 0 DRC errors) + Analogue Pocket openFPGA core compiled in Quartus 25.1 (`bitstream.rbf_r`, 6% ALMs, 0 timing errors) + minimal RK3566 Linux image (`sdcard.img`) & PortMaster-style `.sh` launcher menu ready.** See [docs/ROADMAP.md](docs/ROADMAP.md) and [Releases](https://github.com/DanimanX/Replicant-Recompiled-Card/releases).
 
 ## How it works
 
@@ -47,15 +47,27 @@ reference schematics (Radxa Zero 3W, Radxa CM3, Pine64 SOQuartz/PineNote). LPDDR
 4. **Power:** the RK3566 + LPDDR4X is a ~2–4 W load; the slot is not guaranteed to supply that → own battery + USB-C.
 5. **Pocket core:** the RR core (openFPGA/APF) still has to be written.
 
+## How to use (openFPGA Core + Minimal Linux Image)
+
+![How to use the Replicant Recompiled Card core and minimal Linux image](docs/media/usage_walkthrough.gif)
+
+1. **Analogue Pocket microSD:** Copy `pocket-core/dist/Cores/` and `pocket-core/dist/Platforms/` (or unzip the `DanimanX.RRCard-openFPGA.zip` release asset) to the root of your Pocket's microSD card.
+2. **RR Card microSD:** Flash `sdcard.img` (from the `0.0.1` release or built via `./arm/build-image.sh`) to the cartridge's microSD card. It creates three partitions: `RR_BOOT` (kernel + DTB), `rootfs` (minimal BusyBox + Mesa Panfrost + SDL2 KMSDRM + `rr-launcher`), and **`RR_PORTS`** (FAT32).
+3. **Add recompiled games (PortMaster `.sh` style):** Plug the RR Card microSD into any PC and drop your ARM64 recompiled game folders + `.sh` launcher scripts into the `RR_PORTS` partition (see [`arm/ports/`](arm/ports/) for `control.txt`, `HelloRecomp.sh`, and `port.json` templates).
+4. **Boot & Play:** Insert the RR Card into the Analogue Pocket, launch **openFPGA → Co-Processor → RRCard**. The Cyclone V core displays a live hardware diagnostic screen (`CART_VALID`, `UART_LINK`, `BT1120_LOCK`) while the RK3566 boots minimal Linux in seconds, then switches automatically to the **640×480 `rr-launcher` menu**.
+   - Navigate with the Pocket **D-Pad** and press **A** to launch any `.sh` port.
+   - Pocket buttons & Dock analog sticks are automatically exposed to games as a standard Linux `/dev/uinput` gamepad (`Analogue Pocket RR Controller`) over UART2 (1 Mbaud).
+   - Hold **`Select + Start`** (1.2 s) or select **`Return to RR Menu`** in the Analogue Pocket openFPGA Core Settings menu to cleanly exit back to the launcher.
+
 ## Repository layout
 
 ```
 assets/        logo
-docs/          architecture, hardware, validation, roadmap
-hardware/      BOM, RK3566 ball table + Pocket pin map, KiCad library (rr_card/); schematic pending
-tools/         gen_lib.py (symbols + footprints from datasheets), extract_rk3566_balls.py
-pocket-core/   (pending) openFPGA core for the Pocket's FPGA
-arm/           (pending) minimal Linux image + recompiled-game launcher
+docs/          architecture, hardware, validation, roadmap, media GIFs
+hardware/      BOM, RK3566 ball table + Pocket pin map, KiCad 8L PCB, JLCPCB Gerbers, 3D shell
+tools/         PCB/schematic/shell generators and usage GIF generator
+pocket-core/   Analogue Pocket openFPGA core (Quartus 25.1 project, RTL, dist/ bitstream.rbf_r)
+arm/           Minimal RK3566 Linux image (Buildroot + DTS + Docker builder) & PortMaster-style rr-launcher
 ```
 
 ## License

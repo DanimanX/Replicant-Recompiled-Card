@@ -1,0 +1,221 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
+/*
+ * Device Tree for the Replicant Recompiled Card (RK3566 + RK817 + 2GB LPDDR4X)
+ * Passive-bus ARM64 cartridge for the Analogue Pocket.
+ *
+ * Pin mapping matches hardware/rk3566_pinmap.csv:
+ *   - VOP2 BT.1120 16-bit + pixel clock : GPIO3_A1..C3, GPIO3_A6 (cart pins 6..22)
+ *   - I2S3_M1 (48 kHz stereo master)    : GPIO4_C3 SCLK, C4 LRCK, C5 SDO (cart pins 23..25)
+ *   - UART2_M0 (1 Mbaud control link)   : GPIO0_D1 TX, GPIO0_D0 RX (cart pins 26, 2)
+ *   - Handshake GPIOs                   : GPIO0_A0 CART_VALID (out), GPIO1_A0 READY (in),
+ *                                         GPIO1_A1 SOFT_RST_N (in), GPIO0_C7 VSYNC (in)
+ */
+
+/dts-v1/;
+
+#include <dt-bindings/gpio/gpio.h>
+#include <dt-bindings/pinctrl/rockchip.h>
+#include "rockchip/rk3566.dtsi"
+
+/ {
+	model = "DanimanX Replicant Recompiled Card (RK3566)";
+	compatible = "danimanx,rr-card", "rockchip,rk3566";
+
+	aliases {
+		mmc0 = &sdmmc0;
+		serial2 = &uart2;
+	};
+
+	chosen {
+		/* Keep UART2 dedicated to Analogue Pocket rrproto (1 Mbaud), no kernel console spam */
+		bootargs = "earlycon=uart8250,mmio32,0xfe660000 root=/dev/mmcblk0p2 rootwait rw quiet loglevel=3";
+	};
+
+	memory@0 {
+		device_type = "memory";
+		reg = <0x0 0x00000000 0x0 0x80000000>; /* 2 GB LPDDR4X (CXDB4CBAM-MK-A) */
+	};
+
+	vcc5v0_sys: vcc5v0-sys {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc5v0_sys";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <5000000>;
+		regulator-max-microvolt = <5000000>;
+	};
+
+	vcc3v3_sys: vcc3v3-sys {
+		compatible = "regulator-fixed";
+		regulator-name = "vcc3v3_sys";
+		regulator-always-on;
+		regulator-boot-on;
+		regulator-min-microvolt = <3300000>;
+		regulator-max-microvolt = <3300000>;
+		vin-supply = <&vcc5v0_sys>;
+	};
+
+	/* Fixed 640x480 @ 60.00 Hz (25.200 MHz) BT.1120 panel sink representing Analogue Pocket FPGA */
+	pocket_bt1120_bridge: pocket-bt1120 {
+		compatible = "simple-panel";
+		status = "okay";
+
+		display-timings {
+			native-mode = <&timing_640x480>;
+			timing_640x480: timing0 {
+				clock-frequency = <25200000>;
+				hactive = <640>;
+				vactive = <480>;
+				hfront-porch = <16>;
+				hsync-len = <96>;
+				hback-porch = <48>;
+				vfront-porch = <10>;
+				vsync-len = <2>;
+				vback-porch = <33>;
+				hsync-active = <0>;
+				vsync-active = <0>;
+				de-active = <1>;
+				pixelclk-active = <1>;
+			};
+		};
+	};
+
+	/* I2S3 dummy codec for unidirectional 48 kHz 16-bit audio stream into Analogue Pocket FPGA */
+	pocket_audio_codec: pocket-i2s-codec {
+		compatible = "linux,spdif-dit";
+		#sound-dai-cells = <0>;
+	};
+
+	sound {
+		compatible = "simple-audio-card";
+		simple-audio-card,name = "RR-Pocket-I2S";
+		simple-audio-card,format = "i2s";
+		simple-audio-card,mclk-fs = <256>;
+
+		simple-audio-card,cpu {
+			sound-dai = <&i2s3_2ch>;
+		};
+
+		simple-audio-card,codec {
+			sound-dai = <&pocket_audio_codec>;
+		};
+	};
+
+	/* Cartridge slot presence & handshake GPIOs */
+	rr_pocket_leds: gpio-leds {
+		compatible = "gpio-leds";
+		cart-valid {
+			label = "rr:cart_valid";
+			gpios = <&gpio0 RK_PA0 GPIO_ACTIVE_HIGH>;
+			default-state = "on";
+		};
+	};
+};
+
+&cpu0 { cpu-supply = <&vdd_cpu>; };
+&cpu1 { cpu-supply = <&vdd_cpu>; };
+&cpu2 { cpu-supply = <&vdd_cpu>; };
+&cpu3 { cpu-supply = <&vdd_cpu>; };
+
+&gpu {
+	mali-supply = <&vdd_gpu>;
+	status = "okay";
+};
+
+&i2c0 {
+	status = "okay";
+
+	vdd_cpu: regulator@1c {
+		compatible = "tcs,tcs4525";
+		reg = <0x1c>;
+		regulator-name = "vdd_cpu";
+		regulator-min-microvolt = <712500>;
+		regulator-max-microvolt = <1390000>;
+		regulator-always-on;
+		regulator-boot-on;
+		vin-supply = <&vcc5v0_sys>;
+	};
+
+	rk817: pmic@20 {
+		compatible = "rockchip,rk817";
+		reg = <0x20>;
+		interrupt-parent = <&gpio0>;
+		interrupts = <RK_PA3 IRQ_TYPE_LEVEL_LOW>;
+		rockchip,system-power-controller;
+		wakeup-source;
+		#clock-cells = <1>;
+
+		vcc1-supply = <&vcc5v0_sys>;
+		vcc2-supply = <&vcc5v0_sys>;
+		vcc3-supply = <&vcc5v0_sys>;
+		vcc4-supply = <&vcc5v0_sys>;
+		vcc5-supply = <&vcc3v3_sys>;
+		vcc6-supply = <&vcc3v3_sys>;
+		vcc7-supply = <&vcc3v3_sys>;
+
+		regulators {
+			vdd_logic: DCDC_REG1 {
+				regulator-name = "vdd_logic";
+				regulator-always-on;
+				regulator-boot-on;
+				regulator-min-microvolt = <500000>;
+				regulator-max-microvolt = <1350000>;
+			};
+			vdd_gpu: DCDC_REG2 {
+				regulator-name = "vdd_gpu";
+				regulator-always-on;
+				regulator-boot-on;
+				regulator-min-microvolt = <500000>;
+				regulator-max-microvolt = <1350000>;
+			};
+			vcc_ddr: DCDC_REG3 {
+				regulator-name = "vcc_ddr";
+				regulator-always-on;
+				regulator-boot-on;
+			};
+			vcc_3v3: DCDC_REG4 {
+				regulator-name = "vcc_3v3";
+				regulator-always-on;
+				regulator-boot-on;
+				regulator-min-microvolt = <3300000>;
+				regulator-max-microvolt = <3300000>;
+			};
+		};
+	};
+};
+
+/* microSD slot (boot + rootfs + FAT32 PORTS partition) */
+&sdmmc0 {
+	bus-width = <4>;
+	cap-sd-highspeed;
+	disable-wp;
+	pinctrl-names = "default";
+	pinctrl-0 = <&sdmmc0_bus4 &sdmmc0_clk &sdmmc0_cmd &sdmmc0_det>;
+	vmmc-supply = <&vcc3v3_sys>;
+	status = "okay";
+};
+
+/* Pocket UART2_M0 control link (GPIO0_D1 TX, GPIO0_D0 RX, 1 Mbaud 8N1) */
+&uart2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart2m0_xfer>;
+	status = "okay";
+};
+
+/* Pocket I2S3_M1 audio output (GPIO4_C3 SCLK, C4 LRCK, C5 SDO) */
+&i2s3_2ch {
+	pinctrl-names = "default";
+	pinctrl-0 = <&i2s3m1_sclk &i2s3m1_lrck &i2s3m1_sdo>;
+	status = "okay";
+};
+
+/* VOP2 video controller */
+&vop {
+	assigned-clocks = <&cru DCLK_VOP0>, <&cru DCLK_VOP1>;
+	assigned-clock-parents = <&pmucru PLL_HPLL>, <&cru PLL_VPLL>;
+	status = "okay";
+};
+
+&vop_mmu {
+	status = "okay";
+};

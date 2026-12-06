@@ -1,0 +1,25 @@
+{
+    "input": {
+        "magic": "APF_VER_1",
+        "controllers": [
+            {
+                "name": "Pocket / Gamepad",
+                "id": 0,
+                "type": "gamepad",
+                "mapping": [
+                    { "type": "dpad", "name": "D-Pad" },
+                    { "type": "button", "id": 0, "name": "A" },
+                    { "type": "button", "id": 1, "name": "B" },
+                    { "type": "button", "id": 2, "name": "X" },
+                    { "type": "button", "id": 3, "name": "Y" },
+                    { "type": "button", "id": 4, "name": "L1" },
+                    { "type": "button", "id": 5, "name": "R1" },
+                    { "type": "button", "id": 6, "name": "L2" },
+                    { "type": "button", "id": 7, "name": "R2" },
+                    { "type": "button", "id": 14, "name": "Select" },
+                    { "type": "button", "id": 15, "name": "Start" }
+                ]
+            }
+        ]
+    }
+}

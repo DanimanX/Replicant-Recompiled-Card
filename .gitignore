@@ -9,3 +9,10 @@ fp-info-cache
 db/
 incremental_db/
 output_files/
+c5_pin_model_dump.txt
+*.qws
+arm/output/
+arm/.dl/
+arm/launcher/rr-launcher
+arm/launcher/test_rrproto
+arm/launcher/test_launcher

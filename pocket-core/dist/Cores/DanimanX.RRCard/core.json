@@ -1,0 +1,36 @@
+{
+    "core": {
+        "magic": "APF_VER_1",
+        "metadata": {
+            "platform_ids": [
+                "rrcard"
+            ],
+            "shortname": "RRCard",
+            "description": "Replicant Recompiled Card bridge core (RK3566 ARM64 cartridge: BT.1120 video, I2S audio, UART input/control).",
+            "author": "DanimanX",
+            "url": "https://github.com/DanimanX/Replicant-Recompiled-Card",
+            "version": "0.8.0",
+            "date_release": "2026-12-06"
+        },
+        "framework": {
+            "target_product": "Analogue Pocket",
+            "version_required": "1.1",
+            "sleep_supported": false,
+            "dock": {
+                "supported": true,
+                "analog_output": false
+            },
+            "hardware": {
+                "link_port": false,
+                "cartridge_adapter": 0
+            }
+        },
+        "cores": [
+            {
+                "name": "default",
+                "id": 0,
+                "filename": "bitstream.rbf_r"
+            }
+        ]
+    }
+}

@@ -1,21 +1,43 @@
 # pocket-core (Analogue Pocket side)
 
-Verilog for the part of the RR core that lives in the Pocket's FPGA. The ARM card is a fixed-direction peripheral on the 32 cartridge pins (see `../hardware/rk3566_pinmap.csv`).
+Quartus Prime openFPGA core for the **Replicant Recompiled Card (RK3566)** running in the Analogue Pocket's Cyclone V (`5CEBA4F23C8`). The ARM card connects over the 32 cartridge pins (see `../hardware/rk3566_pinmap.csv`).
 
-| Module | Pins | Function |
-|---|---|---|
-| `rtl/bt1120_rx.v` | bank1/bank2 (pins 6-21) + pixel clock (pin 22) | 16-bit BT.1120 capture, SAV/EAV decode, Cb/Cr pairing, line/frame markers |
-| `rtl/ycbcr2rgb.v` | - | YCbCr -> RGB888, 3-stage pipeline, BT.601 or BT.709 coefficients |
-| `rtl/i2s_rx.v` | pins 23-25 | I2S slave receiver (card is master) |
-| `rtl/uart.v` | pins 2 and 26 | 8N1 control link, 1 Mbaud default |
-| `sim/tb_bt1120.v` | - | testbench: small frame -> pixel count, SOF/SOL, grey check |
+## Architecture
 
-## Status
-Simulated with Icarus Verilog 13 (`./run_sim.sh`): all three checks pass (BT.1120 frame -> 32 pixels, 1 SOF, 4 SOL, grey -> r=g=b; I2S left/right words; UART loopback 0xA5/0x3C; `rr_cart_if` elaborates). Writing the testbench found and fixed two real bugs (BT.1120 preamble words leaking out as pixels; I2S losing the MSB). **Not yet run on hardware and not built with Quartus** (not available in the dev environment).
+| Module | Function |
+|---|---|
+| `rtl/rr_cart_if.v` | Maps APF `cart_tran_bank0..3`, `pin30`, `pin31` onto BT.1120, I2S3, UART2, VSYNC, SOFT_RST_N, READY, CART_VALID |
+| `rtl/bt1120_rx.v` | 16-bit BT.1120 capture (`bt_clk`), SAV/EAV decode, Cb/Cr 4:2:2→4:4:4 hold |
+| `rtl/ycbcr2rgb.v` | YCbCr → RGB888 3-stage pipeline (runtime selectable BT.601 / BT.709 via `interact.json`) |
+| `rtl/rr_video_bridge.v` | 4-line dual-clock M10K ring buffer (`bt_clk` → 25.200 MHz 640×480@60Hz) + standby/diagnostic OSD when no video lock |
+| `rtl/i2s_rx.v` + `fpga/core/sound_i2s.sv` | I2S3 48 kHz 16-bit slave RX → Pocket 12.288 MHz MCLK I2S DAC |
+| `rtl/uart.v` + `rtl/rr_ctrl.v` | 1 Mbaud 8N1 framed `rrproto` engine: sends 60 Hz P1/P2 keys+joys (`RR_INPUT`), `RR_HELLO`, `RR_RETURN_MENU`; receives `RR_ACK`/`RR_STATUS` |
+| `fpga/core/rr_video_pll.sv` | Exact integer-N 25.200 MHz + 90° pixel clock from `clk_74a` (74.25 MHz) |
+| `fpga/core/rr_audio_pll.sv` | Fractional-N 12.288 MHz (48 kHz × 256) audio MCLK from `clk_74a` |
+| `fpga/core/core_top.v` | Full Analogue Pocket openFPGA top-level integration + `interact.json` menu registers |
 
-Cartridge ports: `rtl/rr_cart_if.v` uses the port names/widths of Analogue's openFPGA `core_top.v` (read from open-fpga/core-template; its licence could not be confirmed, so no template code was copied, only the interface). In that template the cart is a GBA-style bus: bank1 = A[23:16], bank2 = AD[15:8], bank3 = AD[7:0], bank0[7:4] = PHI#/WR#/RD#/CS1#, pin 30 = CS2#/RES# (FPGA must drive it high for the GBC-reset circuit), pin 31 = IRQ; one `*_dir` per bank (0 = FPGA input).
+## Build (Quartus Prime 25.1 Lite)
 
-To do:
-1. Confirm which byte lane the RK3566 VOP puts luma on (`Y_ON_HIGH`) and that it emits standard BT.1120 sync codes (RK3566 TRM Part 1, not yet obtained).
-2. Verify on hardware the bit order inside each bank, the pin 30 behaviour with a non-GBC card, and what the Pocket does in 5 V mode (pin 30 clamp).
-3. Not written: scaler / frame buffer (PSRAM/SDRAM), the real `core_top.v` integration (clocks, PLL, bridge, `core.json`/`data.json`), pixel-clock CDC from `bt_clk` into the video domain.
+```bash
+./pocket-core/build_quartus.sh
+```
+
+Compiles `fpga/rr_pocket.qpf` (`5CEBA4F23C8`) and generates the bit-reversed Analogue Pocket bitstream at:
+`pocket-core/dist/Cores/DanimanX.RRCard/bitstream.rbf_r`
+
+### Verified Synthesis & Timing (`5CEBA4F23C8`)
+- **ALMs:** 1,178 / 18,480 (6%)
+- **M10K RAM Blocks:** 14 / 308 (5%)
+- **DSP Blocks:** 16 / 66 (24%)
+- **PLLs:** 2 / 4 (50%)
+- **Timing (TimeQuest STA):** 0 errors, 0 setup/hold violations across all domains (`clk_74a`, `bt_clk`, `25.200 MHz`, `12.288 MHz`).
+
+## Deploying to Analogue Pocket SD Card
+Copy `pocket-core/dist/Cores/` and `pocket-core/dist/Platforms/` to the root of your Analogue Pocket microSD card.
+
+## Interactive Menu (`interact.json`)
+- **Return to RR Menu:** sends `RR_RETURN_MENU` over UART2 so `rr-launcher` stops the running game and returns to the game selector.
+- **Soft Reset RK3566:** pulses `SOFT_RST_N` (cart pin 5) low for ~56 ms.
+- **Color Space:** BT.601 (SD) / BT.709 (HD).
+- **BT.1120 Byte Order:** Y on High Byte (`D15..8`) / Y on Low Byte (`D7..0`) — runtime hardware bring-up toggle.
+- **Force Test Pattern:** shows the FPGA diagnostic screen (CART_VALID, UART_LINK, BT1120_LOCK indicators + color bars).

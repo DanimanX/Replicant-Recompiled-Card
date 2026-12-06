@@ -7,8 +7,8 @@
 - [x] v0.4b **Memory changed to LPDDR4X**; final choice **CXMT `CXDB4CBAM-MK-A` (alt: `CXDB4ABAM-MK`, 2 GB 1-rank, LCSC `C20598565`)**: symbol, footprint and RK3566↔DRAM signal map generated
 - [x] v0.5 (done: 5 sheets, ERC 4 benign warnings, 404 nets) - Schematic (KiCad): RK817 rails, LPDDR4X, RK3566, Pocket connector + level shifters, microSD, USB-C, battery
 - [x] v0.6 Layout (HDI 8-layer ENIG + POFV) + DRC = 0 real errors / 0 unconnected (404/404 nets routed) + JLCPCB manufacturing package (`hardware/jlcpcb/`)
-- [~] v0.7 `pocket-core/`: BT.1120 capture, YCbCr->RGB, I2S RX, UART written + testbench (not simulated yet); scaler and openFPGA integration pending
-- [~] v0.8 `arm/`: boot/kernel plan, device-tree overlay sketch and UART protocol draft; no image built yet
+- [x] v0.7 `pocket-core/`: Full Analogue Pocket openFPGA core (`core_top.v`, `rr_video_bridge.v`, `rr_ctrl.v`, 25.2 MHz video PLL, 12.288 MHz audio PLL, APF JSONs) compiled with Quartus 25.1 (`5CEBA4F23C8`, 6% ALMs, 0 timing errors) → `bitstream.rbf_r` ready
+- [x] v0.8 `arm/`: Minimal Buildroot RK3566 Linux image (`BR2_EXTERNAL`, `rk3566-rr-card.dts`, `genimage.cfg`, Docker `build-image.sh`) + `rr-launcher` (640×480 framebuffer menu, PortMaster-style `/ports/*.sh` runner, UART↔`uinput` gamepad bridge, host unit tests passing)
 - [ ] v0.9 **README media: animated 3D PCB render and exploded-assembly GIFs, like the Replicant Analog Card repo** (kicad-cli 3D renders + ffmpeg)
 - [ ] v1.0 Rev A prototype
 

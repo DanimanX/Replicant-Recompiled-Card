@@ -1,0 +1,32 @@
+#!/bin/sh
+# Start the Replicant Recompiled Card launcher menu & Pocket UART<->uinput bridge
+
+DAEMON=/usr/bin/rr-launcher
+ARGS="--uart /dev/ttyS2 --fb /dev/fb0 --ports /ports"
+PIDFILE=/var/run/rr-launcher.pid
+
+case "$1" in
+    start)
+        echo "Starting rr-launcher..."
+        # Ensure /ports FAT32 partition is mounted
+        mount /ports 2>/dev/null || true
+        # Assert CART_VALID GPIO high (if exposed via gpio-leds)
+        [ -w /sys/class/leds/rr:cart_valid/brightness ] && echo 1 > /sys/class/leds/rr:cart_valid/brightness
+        # Load uinput if modular
+        modprobe uinput 2>/dev/null || true
+        start-stop-daemon -S -b -m -p "$PIDFILE" -x "$DAEMON" -- $ARGS
+        ;;
+    stop)
+        echo "Stopping rr-launcher..."
+        start-stop-daemon -K -p "$PIDFILE"
+        rm -f "$PIDFILE"
+        ;;
+    restart)
+        "$0" stop
+        "$0" start
+        ;;
+    *)
+        echo "Usage: $0 {start|stop|restart}"
+        exit 1
+        ;;
+esac

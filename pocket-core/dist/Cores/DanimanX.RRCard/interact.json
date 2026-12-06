@@ -1,0 +1,63 @@
+{
+    "interact": {
+        "magic": "APF_VER_1",
+        "variables": [
+            {
+                "name": "Return to RR Menu",
+                "id": 0,
+                "type": "action",
+                "enabled": true,
+                "address": "0xF0000000",
+                "value": 1
+            },
+            {
+                "name": "Soft Reset RK3566",
+                "id": 1,
+                "type": "action",
+                "enabled": true,
+                "address": "0xF0000004",
+                "value": 1
+            },
+            {
+                "name": "Color Space",
+                "id": 2,
+                "type": "list",
+                "enabled": true,
+                "persist": true,
+                "writeonly": true,
+                "address": "0xF0000008",
+                "options": [
+                    { "name": "BT.601 (SD)", "value": 0 },
+                    { "name": "BT.709 (HD)", "value": 1 }
+                ],
+                "defaultval": 0
+            },
+            {
+                "name": "BT.1120 Byte Order",
+                "id": 3,
+                "type": "list",
+                "enabled": true,
+                "persist": true,
+                "writeonly": true,
+                "address": "0xF000000C",
+                "options": [
+                    { "name": "Y on High Byte (D15..8)", "value": 1 },
+                    { "name": "Y on Low Byte (D7..0)", "value": 0 }
+                ],
+                "defaultval": 1
+            },
+            {
+                "name": "Force Test Pattern",
+                "id": 4,
+                "type": "check",
+                "enabled": true,
+                "persist": false,
+                "writeonly": true,
+                "address": "0xF0000010",
+                "value": 1,
+                "defaultval": 0
+            }
+        ],
+        "messages": null
+    }
+}

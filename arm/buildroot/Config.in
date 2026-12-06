@@ -1,0 +1,3 @@
+menu "Replicant Recompiled Card"
+source "$BR2_EXTERNAL_RR_CARD_PATH/package/rr-launcher/Config.in"
+endmenu

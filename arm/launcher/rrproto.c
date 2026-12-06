@@ -1,4 +1,5 @@
 #include "rrproto.h"
+#include <string.h>
 
 uint8_t rr_crc8(const uint8_t *p, size_t n) {
     uint8_t c = 0;
@@ -26,4 +27,26 @@ int rr_feed(struct rr_parser *p, uint8_t b) {
         p->st = 0; return ok ? 1 : -1;
     }
     }
+}
+
+int rr_decode_input(const uint8_t *payload, uint8_t len, struct rr_input_state *out) {
+    if (!payload || !out || len < 2) return -1;
+    memset(out, 0, sizeof(*out));
+    out->p1_keys = (uint16_t)payload[0] | ((uint16_t)payload[1] << 8);
+    if (len >= 6) {
+        out->p1_lx = (int8_t)((int)payload[2] - 128);
+        out->p1_ly = (int8_t)((int)payload[3] - 128);
+        out->p1_rx = (int8_t)((int)payload[4] - 128);
+        out->p1_ry = (int8_t)((int)payload[5] - 128);
+    }
+    if (len >= 8) {
+        out->p2_keys = (uint16_t)payload[6] | ((uint16_t)payload[7] << 8);
+    }
+    if (len >= 12) {
+        out->p2_lx = (int8_t)((int)payload[8]  - 128);
+        out->p2_ly = (int8_t)((int)payload[9]  - 128);
+        out->p2_rx = (int8_t)((int)payload[10] - 128);
+        out->p2_ry = (int8_t)((int)payload[11] - 128);
+    }
+    return 0;
 }

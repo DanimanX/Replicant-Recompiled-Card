@@ -1,0 +1,19 @@
+#!/bin/sh
+# PortMaster-compatible control.txt shim for Replicant Recompiled Card (RK3566 + Analogue Pocket)
+# Sourced by PortMaster-style .sh game scripts: `source $controlfolder/control.txt`
+
+export RR_CARD=1
+export controlfolder="${RR_PORTS_DIR:-/ports}"
+export directory="${RR_PORTS_DIR:-/ports}"
+export ESUDO=""
+export DEVICE_ARCH="aarch64"
+export DISPLAY_WIDTH=640
+export DISPLAY_HEIGHT=480
+export SDL_VIDEODRIVER="${SDL_VIDEODRIVER:-kmsdrm}"
+export SDL_AUDIODRIVER="${SDL_AUDIODRIVER:-alsa}"
+export SDL_GAMECONTROLLERCONFIG="${SDL_GAMECONTROLLERCONFIG:-030000006b1d00005252000001000000,Analogue Pocket RR Controller,a:b1,b:b0,x:b3,y:b2,back:b8,start:b9,leftshoulder:b4,rightshoulder:b5,lefttrigger:b6,righttrigger:b7,dpup:b12,dpdown:b13,dpleft:b14,dpright:b15,leftx:a0,lefty:a1,rightx:a2,righty:a3,platform:Linux,}"
+
+# No-op helpers expected by some PortMaster scripts
+pm_platform_helper() { :; }
+pm_finish() { :; }
+get_controls() { :; }
