@@ -1589,6 +1589,495 @@
 		)
 		(embedded_fonts no)
 	)
+(symbol "Device:D"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D"
+			(at 0 -2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "D_0_1"
+			(polyline
+				(pts
+					(xy -1.27 1.27) (xy -1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Transistor_FET:Q_NMOS_GSD"
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "Q"
+			(at 5.08 1.905 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Q_NMOS_GSD"
+			(at 5.08 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 5.08 2.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "N-MOSFET transistor, gate/source/drain"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "transistor NMOS N-MOS N-MOSFET"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Q_NMOS_GSD_0_1"
+			(polyline
+				(pts
+					(xy 0.254 1.905) (xy 0.254 -1.905)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.254 0) (xy -2.54 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 2.286) (xy 0.762 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 0.508) (xy 0.762 -0.508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.27) (xy 0.762 -2.286)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.762 -1.778) (xy 3.302 -1.778) (xy 3.302 1.778) (xy 0.762 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.016 0) (xy 2.032 0.381) (xy 2.032 -0.381) (xy 1.016 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 1.651 0)
+				(radius 2.794)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 2.54) (xy 2.54 1.778)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.54 1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(circle
+				(center 2.54 -1.778)
+				(radius 0.254)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 -2.54) (xy 2.54 0) (xy 0.762 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.921 0.381) (xy 3.683 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 3.302 0.381) (xy 2.921 -0.254) (xy 3.683 -0.254) (xy 3.302 0.381)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Q_NMOS_GSD_1_1"
+			(pin input line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "G"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 -5.08 90)
+				(length 2.54)
+				(name "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 2.54 5.08 270)
+				(length 2.54)
+				(name "D"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
 (symbol "Connector_Generic:Conn_01x02"
 		(pin_names
 			(offset 1.016)
@@ -9644,6 +10133,430 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 279.40 148.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "512b3135-eb9a-5705-aed0-f007252e8700")
+		(property "Reference" "C132"
+			(at 279.40 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "2.2uF"
+			(at 279.40 152.40 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 279.40 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 279.40 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2e813a11-af97-5177-ad8f-8a775ca8a4d3")
+		)
+		(pin "2"
+			(uuid "5a2fa38b-0892-5caf-84e2-5921354e37c4")
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687/040d2dab-b4de-59c4-ab35-7a3689295133"
+					(reference "C132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "POCKET_VCC"
+		(shape bidirectional)
+		(at 279.40 144.78 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c897423e-5055-5c86-8bc6-73180b933301")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 279.40 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "WAKE_GATE"
+		(shape bidirectional)
+		(at 279.40 152.40 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "85b32f8a-9bc5-59db-bd3b-b79a5ed2f3c0")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 279.40 152.40 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 294.64 148.59 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bc072717-c687-508b-af12-f5d1c7071630")
+		(property "Reference" "R27"
+			(at 294.64 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "100k"
+			(at 294.64 152.40 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 294.64 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 294.64 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ec6be8ac-1b5f-5365-abbe-0daeb5859014")
+		)
+		(pin "2"
+			(uuid "234d7eba-6f99-5f6e-a504-d2d4f1c0fc71")
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687/040d2dab-b4de-59c4-ab35-7a3689295133"
+					(reference "R27")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "WAKE_GATE"
+		(shape bidirectional)
+		(at 294.64 144.78 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5184d929-834a-5fc4-9768-3fbc85c79809")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 294.64 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 294.64 152.40 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fa0de94d-136f-5db1-a0f6-899c795b5059")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 294.64 152.40 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D")
+		(at 313.69 144.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "81ca0136-7935-5419-80e1-d264e6a14276")
+		(property "Reference" "D2"
+			(at 313.69 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1N4148WS"
+			(at 313.69 148.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 313.69 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 313.69 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "716b855f-a412-5bee-ae37-045fd3f2615d")
+		)
+		(pin "2"
+			(uuid "df29e806-ae10-5385-a1ec-5e52f700cabe")
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687/040d2dab-b4de-59c4-ab35-7a3689295133"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "WAKE_GATE"
+		(shape bidirectional)
+		(at 309.88 144.78 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "89683a5b-64bf-54b2-8a50-ee82d00abee0")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 309.88 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 317.50 144.78 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "31c91270-9832-5d6b-9cf0-1531e2e08c5f")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 317.50 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Transistor_FET:Q_NMOS_GSD")
+		(at 335.28 149.86 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "77570c83-eea5-50c5-9059-cc17a6053f52")
+		(property "Reference" "Q1"
+			(at 335.28 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "BSS138"
+			(at 335.28 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 335.28 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 335.28 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3432f16d-6798-5345-866d-3edb6934f039")
+		)
+		(pin "2"
+			(uuid "4947f661-f007-5e7c-83d8-fb31cb33a081")
+		)
+		(pin "3"
+			(uuid "70343713-766d-57ca-b8f0-0877fe4f6525")
+		)
+		(instances
+			(project "rr_card"
+				(path "/337cf3ce-89e0-5328-9954-4654a547f687/040d2dab-b4de-59c4-ab35-7a3689295133"
+					(reference "Q1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(global_label "WAKE_GATE"
+		(shape bidirectional)
+		(at 330.20 149.86 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "a59f220f-c338-5503-874d-b5a4dc0162ba")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 330.20 149.86 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 337.82 154.94 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "08d4b7d2-3ef8-5e97-be1b-e8d43f4777a7")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 337.82 154.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "PMIC_PWRON"
+		(shape bidirectional)
+		(at 337.82 144.78 90)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5705ffd1-bbbc-5f37-ae03-d027235be650")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 337.82 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")
 		(at 304.80 190.50 0)
 		(unit 1)
@@ -9651,7 +10564,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cfdfda6f-9952-50b8-b50e-d6978e6f0368")
+		(uuid "b2a7c57f-c43c-5224-97df-019e570aeb69")
 		(property "Reference" "J1"
 			(at 304.80 186.69 0)
 			(effects
@@ -9687,10 +10600,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "6625e27e-77ff-525c-985a-a4292f357bb9")
+			(uuid "26e2aae2-180e-55f3-9f5d-b920a17285ea")
 		)
 		(pin "2"
-			(uuid "0f51231f-4bac-51b0-9771-d9a813d83cfb")
+			(uuid "dc566cdd-1ad7-5cbf-8a72-a59a23bec755")
 		)
 		(instances
 			(project "rr_card"
@@ -9711,7 +10624,7 @@
 			)
 			(justify right)
 		)
-		(uuid "c897423e-5055-5c86-8bc6-73180b933301")
+		(uuid "721a298e-c5f1-572d-80ea-442685bdd93a")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 299.72 190.50 0)
 			(effects
@@ -9732,7 +10645,7 @@
 			)
 			(justify right)
 		)
-		(uuid "85b32f8a-9bc5-59db-bd3b-b79a5ed2f3c0")
+		(uuid "f60f38d4-465f-5828-84e0-c2745dfebd85")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 299.72 193.04 0)
 			(effects
@@ -9751,7 +10664,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cd989658-fc5e-5ed9-91eb-bfe47a16f5d7")
+		(uuid "e0774b37-da4c-522a-8d80-4d14d1bb3cbb")
 		(property "Reference" "J2"
 			(at 325.12 186.69 0)
 			(effects
@@ -9787,10 +10700,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "b84a21d3-e343-5543-ab95-037bb86a5469")
+			(uuid "f17c750f-ec37-5f03-ba8e-64bbbe770e3c")
 		)
 		(pin "2"
-			(uuid "4ff918c4-87e8-5583-b410-ab48e5afbc8c")
+			(uuid "4a431600-dc98-5a25-9b75-2dbf60409945")
 		)
 		(instances
 			(project "rr_card"
@@ -9811,7 +10724,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5184d929-834a-5fc4-9768-3fbc85c79809")
+		(uuid "13b4c518-1609-5d93-a167-78ffcb066db1")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 320.04 190.50 0)
 			(effects
@@ -9832,7 +10745,7 @@
 			)
 			(justify right)
 		)
-		(uuid "fa0de94d-136f-5db1-a0f6-899c795b5059")
+		(uuid "dd31551f-0d2f-5896-847f-aa3abbd1196f")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 320.04 193.04 0)
 			(effects
@@ -9851,7 +10764,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "678c92f3-3705-5ff7-9cd0-677bf029b819")
+		(uuid "fd77984c-feb8-54dc-b33a-198be3661fef")
 		(property "Reference" "J3"
 			(at 345.44 189.23 0)
 			(effects
@@ -9887,16 +10800,16 @@
 			)
 		)
 		(pin "1"
-			(uuid "a30440fd-0f82-5322-a4b9-74ee7103cc20")
+			(uuid "0d1ef033-953a-570c-88ac-430261446f1a")
 		)
 		(pin "2"
-			(uuid "eed40f57-c43f-5775-b6d1-5e5e32a17d89")
+			(uuid "7fb730f3-f3cf-52c6-b057-3163e2babf21")
 		)
 		(pin "3"
-			(uuid "0ffe6431-5904-512f-a9c3-abe427462e07")
+			(uuid "2fb9a14b-5cc3-5121-8fcd-a56a9053ded6")
 		)
 		(pin "4"
-			(uuid "3d3e6dca-bd75-5cda-8e77-32d8231fc926")
+			(uuid "fb5d565b-7ced-589c-811f-d6b8c01f77bb")
 		)
 		(instances
 			(project "rr_card"
@@ -9917,7 +10830,7 @@
 			)
 			(justify right)
 		)
-		(uuid "89683a5b-64bf-54b2-8a50-ee82d00abee0")
+		(uuid "f9f10dc5-3048-55c1-9589-dc624a104a80")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 340.36 190.50 0)
 			(effects
@@ -9938,7 +10851,7 @@
 			)
 			(justify right)
 		)
-		(uuid "31c91270-9832-5d6b-9cf0-1531e2e08c5f")
+		(uuid "cca91e15-1d41-501e-b250-5c3cd003cfde")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 340.36 193.04 0)
 			(effects
@@ -9959,7 +10872,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5f16fb0b-c9f1-521b-9ee6-b716bd6e9c46")
+		(uuid "fe64e018-0a31-5fc0-bffa-ac3d1e2b3a28")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 340.36 195.58 0)
 			(effects
@@ -9980,7 +10893,7 @@
 			)
 			(justify right)
 		)
-		(uuid "a59f220f-c338-5503-874d-b5a4dc0162ba")
+		(uuid "2898ef82-d65a-5a57-970a-bd16a723d829")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 340.36 198.12 0)
 			(effects
@@ -9999,7 +10912,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "5c118d9f-3b59-5759-abbc-595d357aeff5")
+		(uuid "a82007aa-c1e7-5e9a-9a6f-fb0520e6ab17")
 		(property "Reference" "#FLG1"
 			(at 20.32 295.91 0)
 			(effects
@@ -10035,7 +10948,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "e0907888-065a-5952-9e4b-5b842fe6ab3b")
+			(uuid "5542d6eb-40f2-5c54-9709-cc817256379b")
 		)
 		(instances
 			(project "rr_card"
@@ -10056,7 +10969,7 @@
 			)
 			(justify right)
 		)
-		(uuid "5705ffd1-bbbc-5f37-ae03-d027235be650")
+		(uuid "1bd39301-d70b-56c4-95d2-653cb4231a44")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 20.32 299.72 0)
 			(effects
@@ -10075,7 +10988,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "8016f470-3dbc-52ff-b4b8-754b38755646")
+		(uuid "53ef872f-183b-5aa5-b1d1-55cf3d92d2fb")
 		(property "Reference" "#FLG2"
 			(at 27.94 295.91 0)
 			(effects
@@ -10111,7 +11024,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "d145b0bf-8347-52f7-8e72-7b40ab803692")
+			(uuid "b267a6ea-790f-5572-a2fd-ae36b05a3925")
 		)
 		(instances
 			(project "rr_card"
@@ -10132,7 +11045,7 @@
 			)
 			(justify right)
 		)
-		(uuid "721a298e-c5f1-572d-80ea-442685bdd93a")
+		(uuid "55458bbe-e816-5fd9-b15b-a3132ec6057c")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 27.94 299.72 0)
 			(effects
@@ -10151,7 +11064,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "cf96e50e-bcaa-5867-91ff-2c25250ef302")
+		(uuid "24cfff1e-7565-53e5-9267-47288e7dd8eb")
 		(property "Reference" "#FLG3"
 			(at 35.56 295.91 0)
 			(effects
@@ -10187,7 +11100,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "be2c73fe-d3c6-5326-9a42-3ccb90baa2a6")
+			(uuid "19220493-82cb-514c-b2fd-6ea9e4c42a8e")
 		)
 		(instances
 			(project "rr_card"
@@ -10208,7 +11121,7 @@
 			)
 			(justify right)
 		)
-		(uuid "690342ba-a4e7-5d42-8b16-c0478c62d6dc")
+		(uuid "ea81554c-3561-5ade-a8bb-26502da5a5c0")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 35.56 299.72 0)
 			(effects
@@ -10227,7 +11140,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "c257f41c-f303-5b43-9e91-e19482c29f1a")
+		(uuid "11a31730-4e5f-59da-9bd0-82164363d324")
 		(property "Reference" "#FLG4"
 			(at 44.45 295.91 0)
 			(effects
@@ -10263,7 +11176,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "31d3378b-9f95-5844-9e92-4c60fbcbf1f2")
+			(uuid "02b4856c-e319-506b-964a-f0a9fe645ef1")
 		)
 		(instances
 			(project "rr_card"
@@ -10284,7 +11197,7 @@
 			)
 			(justify right)
 		)
-		(uuid "dd31551f-0d2f-5896-847f-aa3abbd1196f")
+		(uuid "f474ce1c-650c-57b5-a505-2d9029d8b145")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 44.45 299.72 0)
 			(effects
@@ -10303,7 +11216,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "3915b999-eb78-511e-a3e4-f1a5347ec317")
+		(uuid "99431402-6d84-5beb-a26e-7e479882ac08")
 		(property "Reference" "#FLG5"
 			(at 52.07 295.91 0)
 			(effects
@@ -10339,7 +11252,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "04e09f43-b33f-56c7-8e77-0a3650ef1443")
+			(uuid "55a673b8-952b-5a97-960a-34eb56685182")
 		)
 		(instances
 			(project "rr_card"
@@ -10360,7 +11273,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f9f10dc5-3048-55c1-9589-dc624a104a80")
+		(uuid "66524e6d-896d-56d7-8411-48b64d21262e")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 52.07 299.72 0)
 			(effects
@@ -10379,7 +11292,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "22335c25-d0d4-5c0c-864b-0bf465931be7")
+		(uuid "d6bb574f-0097-5671-a011-6d60fdff7fff")
 		(property "Reference" "#FLG6"
 			(at 59.69 295.91 0)
 			(effects
@@ -10415,7 +11328,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "6061815a-d4af-5f9b-817a-814dbc228f5d")
+			(uuid "77b0fb99-4091-5bea-bdcb-02c35c7cda39")
 		)
 		(instances
 			(project "rr_card"
@@ -10436,7 +11349,7 @@
 			)
 			(justify right)
 		)
-		(uuid "fe64e018-0a31-5fc0-bffa-ac3d1e2b3a28")
+		(uuid "703fb5af-cac7-515a-b1e9-32a772387a9d")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 59.69 299.72 0)
 			(effects
@@ -10455,7 +11368,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bbff886f-3a7b-5124-b467-69bb9062c8a7")
+		(uuid "a63cb392-3603-523f-a822-1abae1e506f3")
 		(property "Reference" "#FLG7"
 			(at 68.58 295.91 0)
 			(effects
@@ -10491,7 +11404,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "c561c2d3-b642-53f7-8d81-ae3eab15f73a")
+			(uuid "b3455792-b892-5868-ae1d-67e0c4efb88d")
 		)
 		(instances
 			(project "rr_card"
@@ -10512,7 +11425,7 @@
 			)
 			(justify right)
 		)
-		(uuid "6348c4c3-9df7-5d0f-9bb7-bea8021fe0eb")
+		(uuid "2d837271-a26c-55db-aa94-5d4b4046d086")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 68.58 299.72 0)
 			(effects
@@ -10531,7 +11444,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "bd1a60ee-c693-54c5-b43f-bf92e91ae009")
+		(uuid "b40c89b9-788b-50a1-bf65-bc1a1cc03792")
 		(property "Reference" "#FLG8"
 			(at 76.20 295.91 0)
 			(effects
@@ -10567,7 +11480,7 @@
 			)
 		)
 		(pin "1"
-			(uuid "56d6af26-41f8-56f9-b1c6-4ab5a242e95d")
+			(uuid "a5b16bce-bbef-5e43-90a7-7c6af3bf85c0")
 		)
 		(instances
 			(project "rr_card"
@@ -10588,7 +11501,7 @@
 			)
 			(justify right)
 		)
-		(uuid "dcdfaae8-b22d-5086-bc8c-291a7df7f447")
+		(uuid "73a1d8c1-585e-5725-a111-c1e7219568f6")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 76.20 299.72 0)
 			(effects
@@ -10607,7 +11520,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "f9ab7313-06c8-50e0-a38b-cd8fd032054d")
+		(uuid "0b148d05-243c-58c9-b08a-3766c3916924")
 		(property "Reference" "J4"
 			(at 207.01 31.75 0)
 			(effects
@@ -10643,55 +11556,55 @@
 			)
 		)
 		(pin "A1"
-			(uuid "83c03861-ff38-5415-9882-276d619eee46")
+			(uuid "65448ae4-97e4-54d0-a52b-22ebf11b5118")
 		)
 		(pin "A4"
-			(uuid "bfac66a1-c155-5bfd-b58c-282bdc84b629")
+			(uuid "69e5a3ee-e34f-5b3c-a6f3-7825fcf2b001")
 		)
 		(pin "A5"
-			(uuid "98319c8b-9aad-551e-914a-8d4b6433c538")
+			(uuid "d26e6c45-c9d3-58aa-bf1c-f053d5f09d7a")
 		)
 		(pin "A6"
-			(uuid "58a2100d-9d74-58f4-966f-60380a1a56bd")
+			(uuid "eb71d0a8-5780-504c-94c2-c8d4316402ab")
 		)
 		(pin "A7"
-			(uuid "02864a46-5049-5901-8133-6cd2d43db441")
+			(uuid "7a933559-f4cc-55be-9fe8-bc43a4fc28c7")
 		)
 		(pin "A8"
-			(uuid "f4a7edb2-cebb-5922-984e-34f6721f07bd")
+			(uuid "cf51f729-a111-5452-8774-6fd36a634f07")
 		)
 		(pin "A9"
-			(uuid "85b9f2cc-9d6e-5611-af4d-fb3e41662eaa")
+			(uuid "fa6b8984-5651-550f-b00c-63e279b3327e")
 		)
 		(pin "A12"
-			(uuid "42ba7112-df9b-5fd0-ba97-fe440c6c62dc")
+			(uuid "affe85e9-57e0-597b-bfe9-072423206931")
 		)
 		(pin "B1"
-			(uuid "f272b286-1254-5754-9294-e1b0b899a794")
+			(uuid "350170a1-810b-5cb8-bbd9-540fb0e4a886")
 		)
 		(pin "B4"
-			(uuid "7d9f5abc-9f26-5a5b-a1cd-5c897a1f2cd2")
+			(uuid "8d83b405-0cb2-56a9-865d-9d5b43f3af75")
 		)
 		(pin "B5"
-			(uuid "17b4b20e-1f57-53f8-b092-0ed89c1755d2")
+			(uuid "49ef607f-f2c1-5ad1-9822-1a907255e54a")
 		)
 		(pin "B6"
-			(uuid "77c8458f-8a6c-5c9d-8300-b770455db8c3")
+			(uuid "f9bdcc3d-ef19-56e9-951c-ed84c1d08650")
 		)
 		(pin "B7"
-			(uuid "b47a973e-046d-55f2-a61a-0b444409ba63")
+			(uuid "8089d7f4-e133-5b92-b43b-1b00591be574")
 		)
 		(pin "B8"
-			(uuid "5198021c-f8c4-5833-8a65-d0cbc2a9e57b")
+			(uuid "22845d35-367e-5cd5-baac-a15446d6cd37")
 		)
 		(pin "B9"
-			(uuid "70d1fb74-e240-587e-b287-de45ea73d094")
+			(uuid "6aa071c0-4a50-5afd-aba2-c648a2e91176")
 		)
 		(pin "B12"
-			(uuid "17ab2ce8-9c57-558f-9da1-d9a93b9566fb")
+			(uuid "e08ab4c7-70eb-5243-b1d0-cd2bc25ea089")
 		)
 		(pin "SH"
-			(uuid "66951aa6-2750-55b0-b42b-2b8088e60088")
+			(uuid "213a32cb-b356-5242-ba1e-df8b80feae48")
 		)
 		(instances
 			(project "rr_card"
@@ -10699,287 +11612,6 @@
 					(reference "J4")
 					(unit 1)
 				)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 207.01 58.42 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "df609ea2-6bf9-5d41-9a14-65ec2b25d6ee")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 207.01 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "USB_VBUS"
-		(shape bidirectional)
-		(at 222.25 20.32 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ea81554c-3561-5ade-a8bb-26502da5a5c0")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 20.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "CC1"
-		(shape bidirectional)
-		(at 222.25 25.40 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "3cf4e2f8-03fb-5fb0-b13a-660c78cc17e8")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 25.40 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "USB_DP"
-		(shape bidirectional)
-		(at 222.25 38.10 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f474ce1c-650c-57b5-a505-2d9029d8b145")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 38.10 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "USB_DM"
-		(shape bidirectional)
-		(at 222.25 33.02 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "4c1e7cbd-4f7f-58db-815a-ddf5cc7617fb")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 33.02 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(no_connect
-		(at 222.25 48.26)
-		(uuid "7bf9a168-2263-5509-84d1-304b8d3e2466")
-	)
-	(global_label "USB_VBUS"
-		(shape bidirectional)
-		(at 222.25 20.32 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "66524e6d-896d-56d7-8411-48b64d21262e")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 20.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 207.01 58.42 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d622f85e-fb30-5b53-bb08-4ab15cf2fc52")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 207.01 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "GND"
-		(shape bidirectional)
-		(at 207.01 58.42 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "703fb5af-cac7-515a-b1e9-32a772387a9d")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 207.01 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "USB_VBUS"
-		(shape bidirectional)
-		(at 222.25 20.32 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c7bc512e-57f5-5831-ad07-27e8cb8dfc7e")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 20.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "CC2"
-		(shape bidirectional)
-		(at 222.25 27.94 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2d837271-a26c-55db-aa94-5d4b4046d086")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 27.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "USB_DP"
-		(shape bidirectional)
-		(at 222.25 40.64 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "393f1521-3c65-5cee-8cc6-26dc230a1fec")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 40.64 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "USB_DM"
-		(shape bidirectional)
-		(at 222.25 35.56 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "73a1d8c1-585e-5725-a111-c1e7219568f6")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(no_connect
-		(at 222.25 50.80)
-		(uuid "a79abf77-7f35-501c-b13d-b092e288ef0b")
-	)
-	(global_label "USB_VBUS"
-		(shape bidirectional)
-		(at 222.25 20.32 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "c727ee0c-7e2f-5c3b-98bb-f841be3ce457")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 222.25 20.32 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
 			)
 		)
 	)
@@ -11004,6 +11636,287 @@
 			)
 		)
 	)
+	(global_label "USB_VBUS"
+		(shape bidirectional)
+		(at 222.25 20.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "daf0b42d-8566-5ae0-be99-48074a0c8a0a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CC1"
+		(shape bidirectional)
+		(at 222.25 25.40 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "eee5f955-82bf-5676-a34c-cfed2c183c58")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 25.40 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "USB_DP"
+		(shape bidirectional)
+		(at 222.25 38.10 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cc1a22b1-14f7-50d9-9f1f-abfd680daf81")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 38.10 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "USB_DM"
+		(shape bidirectional)
+		(at 222.25 33.02 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cee9b3b2-0a9c-5f5e-a172-114bb613e07e")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 33.02 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 222.25 48.26)
+		(uuid "24b6c1e4-dc35-513b-af66-12df618e7b86")
+	)
+	(global_label "USB_VBUS"
+		(shape bidirectional)
+		(at 222.25 20.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "9f102fda-80fe-5401-80e3-cfeaceab1587")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 207.01 58.42 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "ccf2c69b-b348-5100-8289-77e117f03343")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 207.01 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 207.01 58.42 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "63dd0008-128b-5f85-83cc-59f96428fa6a")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 207.01 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "USB_VBUS"
+		(shape bidirectional)
+		(at 222.25 20.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c75cb8a0-2d0b-518b-8078-391ab78156f4")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CC2"
+		(shape bidirectional)
+		(at 222.25 27.94 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5c9535b3-5e6e-5469-85a2-600c4d8bf4b4")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 27.94 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "USB_DP"
+		(shape bidirectional)
+		(at 222.25 40.64 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "010e3eb0-e219-5859-8bb1-2df3f7952b95")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 40.64 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "USB_DM"
+		(shape bidirectional)
+		(at 222.25 35.56 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "2a55ca94-3928-5554-a2bf-0ee74355f3f0")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 35.56 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(no_connect
+		(at 222.25 50.80)
+		(uuid "86e486bf-817b-5249-9d9c-2fa0780cd3da")
+	)
+	(global_label "USB_VBUS"
+		(shape bidirectional)
+		(at 222.25 20.32 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dc1c4e16-485a-5a9c-a2c7-6b228ce45b9b")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 222.25 20.32 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "GND"
+		(shape bidirectional)
+		(at 207.01 58.42 270)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "78fbc9e9-6f22-5b6f-9a9c-6f1632d44d54")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 207.01 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "GND"
 		(shape bidirectional)
 		(at 199.39 58.42 270)
@@ -11014,7 +11927,7 @@
 			)
 			(justify right)
 		)
-		(uuid "daf0b42d-8566-5ae0-be99-48074a0c8a0a")
+		(uuid "41ad6610-c3eb-589e-9a26-fa33e5ee0367")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 199.39 58.42 0)
 			(effects
@@ -11033,7 +11946,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "b4b3be04-c1d3-5365-96ef-a0cfefcccc36")
+		(uuid "bdcf0bb9-4346-545d-be2f-09a3c69a8192")
 		(property "Reference" "R14"
 			(at 250.19 20.32 0)
 			(effects
@@ -11069,10 +11982,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "3853c9d3-81ea-53a9-8e17-460a9129090b")
+			(uuid "e16502a8-9f80-5d2d-9882-31f321f0111a")
 		)
 		(pin "2"
-			(uuid "3f2b0dc0-1f90-5ef7-9b91-1224156912da")
+			(uuid "00bb88e1-f6e2-55ab-8d6d-33bb89615e90")
 		)
 		(instances
 			(project "rr_card"
@@ -11093,7 +12006,7 @@
 			)
 			(justify left)
 		)
-		(uuid "cc1a22b1-14f7-50d9-9f1f-abfd680daf81")
+		(uuid "2c4d6898-3651-5340-a2ae-7b6b84e915b9")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 250.19 20.32 0)
 			(effects
@@ -11114,7 +12027,7 @@
 			)
 			(justify right)
 		)
-		(uuid "cee9b3b2-0a9c-5f5e-a172-114bb613e07e")
+		(uuid "fb111c78-e02c-50b9-bf40-185c36d7e51d")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 250.19 27.94 0)
 			(effects
@@ -11133,7 +12046,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "a5be3c38-1a0c-5a08-b921-cffbb706c80a")
+		(uuid "4a84814c-f0e9-5667-82c7-39ef3b2f565f")
 		(property "Reference" "R15"
 			(at 261.62 20.32 0)
 			(effects
@@ -11169,10 +12082,10 @@
 			)
 		)
 		(pin "1"
-			(uuid "661f7763-a188-5ad9-a2b1-adb01682d70e")
+			(uuid "7a54e0c0-7c72-56ef-8ae6-cb1148facd03")
 		)
 		(pin "2"
-			(uuid "22818d94-5a31-59ce-b46d-63a36e6d242d")
+			(uuid "7a978ba3-4e43-5ed7-83c5-b3a8bfcbb6cd")
 		)
 		(instances
 			(project "rr_card"
@@ -11193,7 +12106,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ccf2c69b-b348-5100-8289-77e117f03343")
+		(uuid "6c8d228f-bfce-5a05-b46b-190d02054a38")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 261.62 20.32 0)
 			(effects
@@ -11214,7 +12127,7 @@
 			)
 			(justify right)
 		)
-		(uuid "63dd0008-128b-5f85-83cc-59f96428fa6a")
+		(uuid "d874b0f7-2df6-5c67-9422-0a27a383ce51")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
 			(at 261.62 27.94 0)
 			(effects

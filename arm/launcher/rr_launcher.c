@@ -12,6 +12,7 @@
  *   5. Returns to the menu when the game exits, when Select+Start is held for 1.2s, or when
  *      the Analogue Pocket openFPGA interact menu sends RR_RETURN_MENU.
  */
+#define _DEFAULT_SOURCE
 #define _POSIX_C_SOURCE 200809L
 
 #include "rrproto.h"
@@ -26,6 +27,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/reboot.h>
 #include <sys/wait.h>
 #include <termios.h>
 #include <time.h>
@@ -85,6 +87,24 @@ static void send_frame(int uart_fd, uint8_t cmd, const uint8_t *payload, uint8_t
     (void)write(uart_fd, buf, n);
 }
 
+static int usb_charger_online(void) {
+    FILE *f = fopen("/sys/class/power_supply/rk817-charger/online", "r");
+    if (!f) return 0;
+    int v = 0;
+    if (fscanf(f, "%d", &v) != 1) v = 0;
+    fclose(f);
+    return v != 0;
+}
+
+static void trigger_poweroff(const char *reason, pid_t game_pid) {
+    fprintf(stderr, "[rr-launcher] auto-poweroff (%s): shutting down RK3566/RK817 to save battery...\n", reason);
+    if (game_pid > 0) rr_port_stop(game_pid);
+    sync();
+    execl("/sbin/poweroff", "poweroff", (char *)NULL);
+    execl("/usr/sbin/poweroff", "poweroff", (char *)NULL);
+    reboot(RB_POWER_OFF);
+}
+
 int main(int argc, char **argv) {
     const char *uart_dev  = "/dev/ttyS2";
     const char *fb_dev    = "/dev/fb0";
@@ -92,6 +112,7 @@ int main(int argc, char **argv) {
     const char *dump_ppm  = NULL;
     int         dump_sel  = 0;
     const char *dump_msg  = NULL;
+    int         auto_poweroff_s = 15;  /* Auto-poweroff 15s after Pocket core closes (0 = disabled) */
 
     for (int i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--uart") == 0 && i + 1 < argc)        uart_dev  = argv[++i];
@@ -100,8 +121,9 @@ int main(int argc, char **argv) {
         else if (strcmp(argv[i], "--dump-ppm") == 0 && i + 1 < argc) dump_ppm = argv[++i];
         else if (strcmp(argv[i], "--select") == 0 && i + 1 < argc) dump_sel  = atoi(argv[++i]);
         else if (strcmp(argv[i], "--status") == 0 && i + 1 < argc) dump_msg  = argv[++i];
+        else if (strcmp(argv[i], "--auto-poweroff") == 0 && i + 1 < argc) auto_poweroff_s = atoi(argv[++i]);
         else if (strcmp(argv[i], "--help") == 0) {
-            printf("Usage: %s [--uart /dev/ttyS2|none] [--fb /dev/fb0] [--ports /ports] [--dump-ppm out.ppm] [--select N] [--status MSG]\n", argv[0]);
+            printf("Usage: %s [--uart /dev/ttyS2|none] [--fb /dev/fb0] [--ports /ports] [--auto-poweroff SEC] [--dump-ppm out.ppm] [--select N] [--status MSG]\n", argv[0]);
             return 0;
         }
     }
@@ -135,18 +157,28 @@ int main(int argc, char **argv) {
     const int vis_rows = 11;
     pid_t game_pid  = -1;
     uint16_t prev_keys = 0;
+    uint64_t boot_ms = now_ms();
     uint64_t last_rx_ms = 0;
     uint64_t last_status_ms = 0;
     uint64_t exit_combo_start = 0;
     int need_redraw = 1;
     char status_msg[80] = "";
 
-    fprintf(stderr, "[rr-launcher] started: ports=%s (%d found), uart=%s (fd=%d), fb=%s (fd=%d), uinput=%d\n",
-            ports_dir, ports.count, uart_dev, uart_fd, fb_dev, fb.fd, uin.fd);
+    fprintf(stderr, "[rr-launcher] started: ports=%s (%d found), uart=%s (fd=%d), fb=%s (fd=%d), uinput=%d, auto_poweroff=%ds\n",
+            ports_dir, ports.count, uart_dev, uart_fd, fb_dev, fb.fd, uin.fd, auto_poweroff_s);
 
     while (!g_quit) {
         uint64_t t = now_ms();
         int pocket_online = (last_rx_ms > 0 && (t - last_rx_ms) < 2500);
+
+        /* Auto-poweroff watchdog: when Pocket core closes or sleeps, shut down RK817 (<50 uA) */
+        if (auto_poweroff_s > 0 && uart_fd >= 0 && !usb_charger_online()) {
+            if (last_rx_ms > 0 && (t - last_rx_ms) >= (uint64_t)auto_poweroff_s * 1000ULL) {
+                trigger_poweroff("Pocket core closed / UART timeout", game_pid);
+            } else if (last_rx_ms == 0 && (t - boot_ms) >= 60000ULL) {
+                trigger_poweroff("No Pocket host detected for 60s", game_pid);
+            }
+        }
 
         /* Reap exited game process */
         if (game_pid > 0) {

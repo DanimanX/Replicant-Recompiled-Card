@@ -13,14 +13,14 @@ PROJ = "rr_card"
 ROOT_UUID = sch.uid("root")
 RR = sch.Lib("rr", OUT / "rr.kicad_sym")
 STK = {n: sch.Lib(n, sch.STOCK / f"{n}.kicad_sym") for n in
-       ("Device", "Connector", "Connector_Audio", "Connector_Generic", "Logic_LevelTranslator", "Isolator", "74xGxx", "Switch", "power")}
+       ("Device", "Connector", "Connector_Audio", "Connector_Generic", "Logic_LevelTranslator", "Isolator", "74xGxx", "Transistor_FET", "Switch", "power")}
 
 FP = dict(
     c04="Capacitor_SMD:C_0402_1005Metric", c06="Capacitor_SMD:C_0603_1608Metric", c08="Capacitor_SMD:C_0805_2012Metric",
     r04="Resistor_SMD:R_0402_1005Metric", ind="Inductor_SMD:L_Cenker_CKCS252010",
     xt32="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm", xt24="Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
     tssop="Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm", sot6="Package_TO_SOT_SMD:SOT-23-6",
-    sot5="Package_TO_SOT_SMD:SOT-23-5", so6="Package_SO:SO-6_4.4x3.6mm_P1.27mm", sod323="Diode_SMD:D_SOD-323",
+    sot5="Package_TO_SOT_SMD:SOT-23-5", sot3="Package_TO_SOT_SMD:SOT-23", so6="Package_SO:SO-6_4.4x3.6mm_P1.27mm", sod323="Diode_SMD:D_SOD-323",
     usbc="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", sd="Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
     trs="Connector_Audio:Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal",
     jst3="Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical", jst2="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
@@ -217,6 +217,12 @@ def sheet_pmic():
     pg.R("10k", "BAT_TS", "GND", 250, 190)
     pg.R("10m 1%", "BAT_N", "GND", 262, 190)
     pg.put("Switch:SW_Push", "SW1", "POWER", FP["sw"], 280, 190, labels={"1": "PMIC_PWRON", "2": "GND"})
+    # Auto-power-on pulse generator: POCKET_VCC rising edge (0 -> 3.3/5V) generates ~200-290ms LOW pulse on PMIC_PWRON
+    pg.put("Device:C", "C132", "2.2uF", FP["c06"], 280, 145, 1, labels={"1": "POCKET_VCC", "2": "WAKE_GATE"})
+    pg.put("Device:R", "R27", "100k", FP["r04"], 295, 145, 1, labels={"1": "WAKE_GATE", "2": "GND"})
+    pg.put("Device:D", "D2", "1N4148WS", FP["sod323"], 310, 145, 1, labels={"1": "WAKE_GATE", "2": "GND"})
+    pg.put("Transistor_FET:Q_NMOS_GSD", "Q1", "BSS138", FP["sot3"], 330, 145, 1,
+           labels={"1": "WAKE_GATE", "2": "GND", "3": "PMIC_PWRON"})
     pg.put("Connector_Generic:Conn_01x02", "J1", "JST-PH 2P (BAT +/-)", FP["jst2"], 300, 190,
            labels={"1": "VBAT", "2": "BAT_N"})
     pg.put("Connector_Generic:Conn_01x02", "J2", "SPEAKER", FP["jst2"], 320, 190, labels={"1": "SPKP", "2": "SPKN"})
@@ -348,7 +354,7 @@ def main():
     root_sheet(pages)
     (OUT / f"{PROJ}.kicad_pro").write_text(json.dumps({"meta": {"filename": f"{PROJ}.kicad_pro", "version": 3}}, indent=2))
     sd = "${KICAD10_SYMBOL_DIR}"; fd = "${KICAD10_FOOTPRINT_DIR}"
-    sl = ["rr"] + ["Device", "Connector", "Connector_Audio", "Connector_Generic", "Logic_LevelTranslator", "Isolator", "74xGxx", "Switch", "power"]
+    sl = ["rr"] + ["Device", "Connector", "Connector_Audio", "Connector_Generic", "Logic_LevelTranslator", "Isolator", "74xGxx", "Transistor_FET", "Switch", "power"]
     fl = ["Capacitor_SMD", "Resistor_SMD", "Inductor_SMD", "Crystal", "Diode_SMD", "Package_SO", "Package_TO_SOT_SMD", "Connector_USB",
           "Connector_Audio", "Connector_Card", "Connector_JST", "Button_Switch_SMD", "Connector_PinHeader_1.27mm"]
     ent = lambda n, u, k: f'  (lib (name "{n}")(type "KiCad")(uri "{u}")(options "")(descr ""))\n'
