@@ -1966,7 +1966,7 @@
 			(uuid "6d4819de-229d-407a-8d5e-8ba7f937c625")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+		(model "${KIPRJMOD}/3dmodels/USB_C_Receptacle_HRO_TYPE-C-31-M-12.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5364,7 +5364,7 @@
 			(uuid "8ba53259-b8d6-494d-9dbf-855840f44b16")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal.step"
+		(model "${KIPRJMOD}/3dmodels/Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13478,7 +13478,7 @@
 			(uuid "bcbf0ff5-3bdb-488f-8dc0-6508560a6786")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Audio.3dshapes/Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal.step"
+		(model "${KIPRJMOD}/3dmodels/Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
