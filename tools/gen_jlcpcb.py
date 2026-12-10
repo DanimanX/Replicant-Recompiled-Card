@@ -75,7 +75,7 @@ LCSC_MAP = {
     "5.1k": ("0402WGF5101TCE", "C25905"),
     "10R": ("0402WGF100JTCE", "C25077"),
     "33R": ("0402WGF330JTCE", "C25105"),
-    "220R": ("0402WGF2200TCE", "C25091"),
+    "330R": ("0402WGF3300TCE", "C25104"),
 }
 
 def natural_key(ref: str):

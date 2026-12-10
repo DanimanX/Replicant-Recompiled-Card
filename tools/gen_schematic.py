@@ -309,7 +309,7 @@ def sheet_midi():
     # MIDI IN (J7, TRS Type A: Tip=Pin 5 Sink, Ring=Pin 4 Source, Sleeve=NC for isolation)
     pg.put("Connector_Audio:AudioJack3", "J7", "MIDI IN TRS-A", FP["trs"], 20, 25, 1,
            {"R": "MIDI_IN_R", "T": "MIDI_IN_T"}, ["S"])
-    pg.R("220R", "MIDI_IN_R", "MIDI_IN_ANODE", 55, 25)
+    pg.R("330R", "MIDI_IN_R", "MIDI_IN_ANODE", 55, 25)
     pg.put("Device:D", "D1", "1N4148WS", FP["sod323"], 75, 25, 1,
            {"1": "MIDI_IN_ANODE", "2": "MIDI_IN_T"})
     # Toshiba TLP2361: 1=Anode, 3=Cathode, 4=GND, 5=Vo (totem-pole, inverting), 6=VCC; pin 2 does not exist
