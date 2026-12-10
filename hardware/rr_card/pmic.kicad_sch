@@ -6915,7 +6915,7 @@
 				)
 			)
 		)
-		(property "Value" "33uF"
+		(property "Value" "22uF"
 			(at 31.75 236.22 0)
 			(effects
 				(font
@@ -7015,7 +7015,7 @@
 				)
 			)
 		)
-		(property "Value" "33uF"
+		(property "Value" "22uF"
 			(at 44.45 236.22 0)
 			(effects
 				(font

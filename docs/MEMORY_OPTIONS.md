@@ -1,6 +1,8 @@
 # LPDDR4/LPDDR4X memory options (cost snapshot 2026-12-04)
 
 Prices are LCSC list prices (USD) read from the product pages on the snapshot date; most listings showed **stock 0**, so treat them as indicative and re-check live.
+
+> **JLCPCB stock:** the selected `CXDB4CBAM-MK-A` (`C20598565`) has **no stock at JLCPCB** and must be **consigned** (supplied by the customer) for assembly. The JLCPCB BOM (`hardware/jlcpcb/bom_jlcpcb.csv`) is already corrected for the other parts.
 All are 200-ball, x32 packages (10 × 14.5 mm class). **Ball-map compatibility with the footprint in `rr.pretty` is NOT yet verified for any part except the Micron MT53E1G32D2**
 (the cheap vendors' datasheets could not be downloaded automatically) — check each ball table before ordering.
 

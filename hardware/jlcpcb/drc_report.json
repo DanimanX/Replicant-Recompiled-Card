@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-06T23:32:07",
+    "date": "2026-12-10T20:45:03",
     "ignored_checks": [
         {
             "description": "Via is not connected or connected on only one layer",
@@ -59,10 +59,10 @@
     "unconnected_items": [],
     "violations": [
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -70,7 +70,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 1 [POCKET_VCC] of J5 on F.Cu",
+                    "description": "Pad 1 [POCKET_VCC] de J5 en F.Cu",
                     "pos": {
                         "x": 5.5,
                         "y": 74.0
@@ -82,10 +82,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -93,7 +93,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 2 [POCKET_P2] of J5 on F.Cu",
+                    "description": "Pad 2 [POCKET_P2] de J5 en F.Cu",
                     "pos": {
                         "x": 7.0,
                         "y": 74.0
@@ -105,10 +105,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -116,7 +116,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 3 [POCKET_P3] of J5 on F.Cu",
+                    "description": "Pad 3 [POCKET_P3] de J5 en F.Cu",
                     "pos": {
                         "x": 8.5,
                         "y": 74.0
@@ -128,10 +128,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -139,7 +139,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 4 [POCKET_P4] of J5 on F.Cu",
+                    "description": "Pad 4 [POCKET_P4] de J5 en F.Cu",
                     "pos": {
                         "x": 10.0,
                         "y": 74.0
@@ -151,10 +151,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -162,7 +162,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 5 [POCKET_P5] of J5 on F.Cu",
+                    "description": "Pad 5 [POCKET_P5] de J5 en F.Cu",
                     "pos": {
                         "x": 11.5,
                         "y": 74.0
@@ -174,10 +174,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -185,7 +185,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 6 [POCKET_P6] of J5 on F.Cu",
+                    "description": "Pad 6 [POCKET_P6] de J5 en F.Cu",
                     "pos": {
                         "x": 13.0,
                         "y": 74.0
@@ -197,10 +197,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -208,7 +208,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 7 [POCKET_P7] of J5 on F.Cu",
+                    "description": "Pad 7 [POCKET_P7] de J5 en F.Cu",
                     "pos": {
                         "x": 14.5,
                         "y": 74.0
@@ -220,10 +220,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -231,7 +231,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 8 [POCKET_P8] of J5 on F.Cu",
+                    "description": "Pad 8 [POCKET_P8] de J5 en F.Cu",
                     "pos": {
                         "x": 16.0,
                         "y": 74.0
@@ -243,10 +243,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -254,7 +254,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 9 [POCKET_P9] of J5 on F.Cu",
+                    "description": "Pad 9 [POCKET_P9] de J5 en F.Cu",
                     "pos": {
                         "x": 17.5,
                         "y": 74.0
@@ -266,10 +266,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -277,7 +277,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 10 [POCKET_P10] of J5 on F.Cu",
+                    "description": "Pad 10 [POCKET_P10] de J5 en F.Cu",
                     "pos": {
                         "x": 19.0,
                         "y": 74.0
@@ -289,10 +289,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -300,7 +300,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 11 [POCKET_P11] of J5 on F.Cu",
+                    "description": "Pad 11 [POCKET_P11] de J5 en F.Cu",
                     "pos": {
                         "x": 20.5,
                         "y": 74.0
@@ -312,10 +312,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -323,7 +323,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 12 [POCKET_P12] of J5 on F.Cu",
+                    "description": "Pad 12 [POCKET_P12] de J5 en F.Cu",
                     "pos": {
                         "x": 22.0,
                         "y": 74.0
@@ -335,10 +335,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -346,7 +346,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 13 [POCKET_P13] of J5 on F.Cu",
+                    "description": "Pad 13 [POCKET_P13] de J5 en F.Cu",
                     "pos": {
                         "x": 23.5,
                         "y": 74.0
@@ -358,10 +358,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -369,7 +369,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 14 [POCKET_P14] of J5 on F.Cu",
+                    "description": "Pad 14 [POCKET_P14] de J5 en F.Cu",
                     "pos": {
                         "x": 25.0,
                         "y": 74.0
@@ -381,10 +381,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -392,7 +392,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 15 [POCKET_P15] of J5 on F.Cu",
+                    "description": "Pad 15 [POCKET_P15] de J5 en F.Cu",
                     "pos": {
                         "x": 26.5,
                         "y": 74.0
@@ -404,10 +404,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -415,7 +415,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 16 [POCKET_P16] of J5 on F.Cu",
+                    "description": "Pad 16 [POCKET_P16] de J5 en F.Cu",
                     "pos": {
                         "x": 28.0,
                         "y": 74.0
@@ -427,10 +427,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -438,7 +438,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 17 [POCKET_P17] of J5 on F.Cu",
+                    "description": "Pad 17 [POCKET_P17] de J5 en F.Cu",
                     "pos": {
                         "x": 29.5,
                         "y": 74.0
@@ -450,10 +450,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -461,7 +461,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 18 [POCKET_P18] of J5 on F.Cu",
+                    "description": "Pad 18 [POCKET_P18] de J5 en F.Cu",
                     "pos": {
                         "x": 31.0,
                         "y": 74.0
@@ -473,10 +473,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -484,7 +484,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 19 [POCKET_P19] of J5 on F.Cu",
+                    "description": "Pad 19 [POCKET_P19] de J5 en F.Cu",
                     "pos": {
                         "x": 32.5,
                         "y": 74.0
@@ -496,10 +496,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -507,7 +507,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 20 [POCKET_P20] of J5 on F.Cu",
+                    "description": "Pad 20 [POCKET_P20] de J5 en F.Cu",
                     "pos": {
                         "x": 34.0,
                         "y": 74.0
@@ -519,10 +519,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -530,7 +530,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 21 [POCKET_P21] of J5 on F.Cu",
+                    "description": "Pad 21 [POCKET_P21] de J5 en F.Cu",
                     "pos": {
                         "x": 35.5,
                         "y": 74.0
@@ -542,10 +542,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -553,7 +553,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 22 [POCKET_P22] of J5 on F.Cu",
+                    "description": "Pad 22 [POCKET_P22] de J5 en F.Cu",
                     "pos": {
                         "x": 37.0,
                         "y": 74.0
@@ -565,10 +565,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -576,7 +576,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 23 [POCKET_P23] of J5 on F.Cu",
+                    "description": "Pad 23 [POCKET_P23] de J5 en F.Cu",
                     "pos": {
                         "x": 38.5,
                         "y": 74.0
@@ -588,10 +588,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -599,7 +599,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 24 [POCKET_P24] of J5 on F.Cu",
+                    "description": "Pad 24 [POCKET_P24] de J5 en F.Cu",
                     "pos": {
                         "x": 40.0,
                         "y": 74.0
@@ -611,10 +611,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -622,7 +622,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 25 [POCKET_P25] of J5 on F.Cu",
+                    "description": "Pad 25 [POCKET_P25] de J5 en F.Cu",
                     "pos": {
                         "x": 41.5,
                         "y": 74.0
@@ -634,10 +634,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -645,7 +645,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 26 [POCKET_P26] of J5 on F.Cu",
+                    "description": "Pad 26 [POCKET_P26] de J5 en F.Cu",
                     "pos": {
                         "x": 43.0,
                         "y": 74.0
@@ -657,10 +657,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -668,7 +668,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 27 [POCKET_P27] of J5 on F.Cu",
+                    "description": "Pad 27 [POCKET_P27] de J5 en F.Cu",
                     "pos": {
                         "x": 44.5,
                         "y": 74.0
@@ -680,10 +680,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -691,7 +691,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 28 [POCKET_P28] of J5 on F.Cu",
+                    "description": "Pad 28 [POCKET_P28] de J5 en F.Cu",
                     "pos": {
                         "x": 46.0,
                         "y": 74.0
@@ -703,10 +703,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -714,7 +714,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 29 [POCKET_P29] of J5 on F.Cu",
+                    "description": "Pad 29 [POCKET_P29] de J5 en F.Cu",
                     "pos": {
                         "x": 47.5,
                         "y": 74.0
@@ -726,10 +726,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -737,7 +737,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 30 [POCKET_P30] of J5 on F.Cu",
+                    "description": "Pad 30 [POCKET_P30] de J5 en F.Cu",
                     "pos": {
                         "x": 49.0,
                         "y": 74.0
@@ -749,10 +749,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -760,7 +760,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 31 [POCKET_P31] of J5 on F.Cu",
+                    "description": "Pad 31 [POCKET_P31] de J5 en F.Cu",
                     "pos": {
                         "x": 50.5,
                         "y": 74.0
@@ -772,10 +772,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.0000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.0000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 54.75,
                         "y": 76.0
@@ -783,7 +783,7 @@
                     "uuid": "223c0751-edb0-4359-a49a-781341391761"
                 },
                 {
-                    "description": "Pad 32 [GND] of J5 on F.Cu",
+                    "description": "Pad 32 [GND] de J5 en F.Cu",
                     "pos": {
                         "x": 52.0,
                         "y": 74.0
@@ -795,10 +795,10 @@
             "type": "copper_edge_clearance"
         },
         {
-            "description": "Board edge clearance violation (board setup constraints edge clearance 0.2000 mm; actual 0.1000 mm)",
+            "description": "Infracción de margen de borde de placa (restricciones de configuración de placa para bordes margen 0.2000 mm; real 0.1000 mm)",
             "items": [
                 {
-                    "description": "Segment on Edge.Cuts",
+                    "description": "Segmento en Edge.Cuts",
                     "pos": {
                         "x": 57.5,
                         "y": 0.0
@@ -806,7 +806,7 @@
                     "uuid": "092bfcdf-f1d6-4316-aed4-4418784e88cd"
                 },
                 {
-                    "description": "Pad R [MIDI_OUT_R] of J8 on F.Cu",
+                    "description": "Pad R [MIDI_OUT_R] de J8 en F.Cu",
                     "pos": {
                         "x": 56.0,
                         "y": 3.9
@@ -821,7 +821,7 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [POCKET_VCC] on In5.Cu, length 0.2000 mm",
+                    "description": "Pista [POCKET_VCC] en (In5.Cu), longitud 0.2000 mm",
                     "pos": {
                         "x": 15.025,
                         "y": 54.45

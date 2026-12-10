@@ -63,4 +63,4 @@ Pipeline: `tools/route_ddr.py` (`tools/ddr_router.cpp` — 4-layer PathFinder ro
 - **Final DRC (`kicad-cli pcb drc --severity-all`):**
   - **Unconnected items:** **`0`** (404 / 404 nets routed = **100.0%**, including **68 / 68 LPDDR4X** and **336 / 336 power/signal** nets).
   - **Violations:** **`0` real errors** (`0` clearance, `0` shorting, `0` hole-to-hole, `0` hole-clearance, `0` dangling tracks/vias; only the 32 expected `copper_edge_clearance` warnings on `J5` Analogue Pocket gold edge fingers).
-- **Manufacturing output (`hardware/jlcpcb/`):** regenerated via `tools/gen_jlcpcb.py` (`ReplicantRecompiledCard_v0.7_8L_gerbers.zip`, `bom_jlcpcb.csv`, `cpl_jlcpcb.csv`, `drc_report.json`). Optional pre-fabrication review: verify LPDDR4X byte/pair skew tolerances in KiCad's Length Tuning inspector before ordering prototypes.
+- **Manufacturing output (`hardware/jlcpcb/`):** regenerated via `tools/gen_jlcpcb.py` (`ReplicantRecompiledCard_v0.9_8L_gerbers.zip`, `bom_jlcpcb.csv`, `cpl_jlcpcb.csv`, `drc_report.json`). Optional pre-fabrication review: verify LPDDR4X byte/pair skew tolerances in KiCad's Length Tuning inspector before ordering prototypes.

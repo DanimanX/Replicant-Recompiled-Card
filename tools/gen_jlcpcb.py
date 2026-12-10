@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Generate JLCPCB manufacturing package into hardware/jlcpcb/:
-  - ReplicantRecompiledCard_v0.7_8L_gerbers.zip (8-layer Gerbers + PTH/NPTH Excellon drills)
+  - ReplicantRecompiledCard_v0.9_8L_gerbers.zip (8-layer Gerbers + PTH/NPTH Excellon drills)
   - bom_jlcpcb.csv  (JLCPCB PCBA BOM with LCSC part numbers)
   - cpl_jlcpcb.csv  (JLCPCB Pick & Place / CPL from kicad-cli export pos)
   - drc_report.json (KiCad DRC snapshot)
@@ -29,30 +29,30 @@ LCSC_MAP = {
     # Active ICs
     "RK3566": ("RK3566", "C2943786"),
     "CXDB4CBAM-MK-A": ("CXDB4CBAM-MK-A", "C20598565"),
-    "RK817-5": ("RK817-5", "C2891358"),
+    "RK817-5": ("RK817-5", "C5179490"),
     "SN74LVC8T245PW": ("SN74LVC8T245PWR", "C27643"),
     "SN74LVC1T45DBV": ("SN74LVC1T45DBVR", "C7843"),
-    "H11L1S": ("H11L1SM", "C91492"),
-    "SN74LVC1G17DBV": ("SN74LVC1G17DBVR", "C7838"),
+    "H11L1S": ("H11L1SM", "C899473"),
+    "SN74LVC1G17DBV": ("SN74LVC1G17DBVR", "C19829662"),
     "BSS138": ("BSS138", "C78284"),
     "1N4148WS": ("1N4148WS", "C2128"),
     # Crystals
-    "24 MHz": ("X322524MLB4SI", "C9002"),
+    "24 MHz": ("X322524MLB4SI", "C5210646"),
     "32.768 kHz": ("MC-146 32.7680KA-A3", "C32346"),
     # Connectors & Switch (battery pack 705068 excluded from PCBA BOM — sourced separately)
     "USB-C": ("TYPE-C-31-M-12", "C165948"),
-    "microSD": ("TF-01A / DM3AT-SF-PEJM5", "C91145"),
+    "microSD": ("DM3AT-SF-PEJM5", "C114218"),
     "JST-PH 2P (BAT +/-)": ("B2B-PH-K-S", "C131337"),
-    "MIDI IN TRS-A": ("SJ-3523-SMT-TR", "C319175"),
-    "MIDI OUT TRS-A": ("SJ-3523-SMT-TR", "C319175"),
+    "MIDI IN TRS-A": ("SJ-3523-SMT-TR", "C4991872"),
+    "MIDI OUT TRS-A": ("SJ-3523-SMT-TR", "C4991872"),
     "SPEAKER": ("B2B-PH-K-S", "C131337"),
     "HEADPHONE L/R/SNS/GND": ("1271WV-4P", "C7470080"),
-    "POWER": ("EVQP7A01P", "C115356"),
+    "POWER": ("EVQP7A01P", "C79167"),
     # Inductors (2520 / 1008 0.47uH power inductors)
-    "0.47uH 2.5A": ("CKCS252010-R47M", "C167218"),
-    "0.47uH 3A": ("CKCS252010-R47M", "C167218"),
-    "0.47uH 4A": ("DFE252012F-R47M", "C408412"),
-    "0.47uH 5A": ("DFE252012F-R47M", "C408412"),
+    "0.47uH 2.5A": ("VLS252010HBX-R47M-1", "C88530"),
+    "0.47uH 3A": ("VLS252010HBX-R47M-1", "C88530"),
+    "0.47uH 4A": ("VLS252010HBX-R47M-1", "C88530"),
+    "0.47uH 5A": ("SLW252012PR47MST", "C207864"),
     # Capacitors (JLCPCB Basic Parts)
     "100nF": ("CL05B104KO5NNNC", "C1525"),
     "12pF": ("CL05C120JB5NNNC", "C1547"),
@@ -62,15 +62,14 @@ LCSC_MAP = {
     "4.7uF": ("CL10A475KP8NNNC", "C19666"),
     "10uF": ("CL10A106KP8NNNC", "C19702"),
     "22uF": ("CL10A226MQ8NRNC", "C59461"),
-    "33uF": ("CL10A336MQ8NRNC", "C159801"),
     # Resistors (0402 JLCPCB Basic Parts where available)
     "100k": ("0402WGF1003TCE", "C25741"),
     "10k": ("0402WGF1002TCE", "C25744"),
     "10k 1%": ("0402WGF1002TCE", "C25744"),
     "10m 1%": ("HoCS0402-1/4W-10mR-1%", "C3024467"),
     "22k": ("0402WGF2202TCE", "C25768"),
-    "240R 1%": ("0402WGF2400TCE", "C25093"),
-    "3.74k 1%": ("0402WGF3741TCE", "C25892"),
+    "240R 1%": ("0402WGF2400TCE", "C25094"),
+    "3.74k 1%": ("0402WGF3741TCE", "C15172"),
     "33k": ("0402WGF3302TCE", "C25779"),
     "4.7k": ("0402WGF4701TCE", "C25900"),
     "5.1k": ("0402WGF5101TCE", "C25905"),
@@ -116,7 +115,7 @@ def main():
     # Zip Gerbers + Drills
     for old_zip in OUT.glob("*_gerbers.zip"):
         old_zip.unlink()
-    zip_path = OUT / "ReplicantRecompiledCard_v0.7_8L_gerbers.zip"
+    zip_path = OUT / "ReplicantRecompiledCard_v0.9_8L_gerbers.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(gerb_dir.iterdir()):
             if f.is_file():
