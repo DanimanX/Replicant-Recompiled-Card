@@ -4,7 +4,7 @@
   - J8 (MIDI OUT, 3.5mm TRS Type A) at (52.0, 6.5) rot=0
   - Shift J4 (USB-C) -4.0 mm left to (29.5, 4.5) to make room on top edge
   - Move SW1 (POWER) to right side edge (54.8, 22.0) as right-angle SW_SPST_EVQP7A
-  - Place MIDI IN/OUT circuit (U9 H11L1S, U10 SN74LVC1G17DBV, D1 1N4148WS, R23..R26, C130..C131)
+  - Place MIDI IN/OUT circuit (U9 TLP2361, U10 SN74LVC1G17DBV, D1 1N4148WS, R23..R26, C130..C131)
     in the empty top-right zone (X=44..56, Y=14..27) and connect RK3566 U1 balls D37/B38 (UART8_M0).
 Run inside kicad/kicad:10.0 Docker (or KiCad 10 Python).
 """

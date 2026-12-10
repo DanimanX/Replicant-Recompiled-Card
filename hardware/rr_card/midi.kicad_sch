@@ -536,9 +536,10 @@
 		)
 		(embedded_fonts no)
 	)
-(symbol "Isolator:H11L1"
+(symbol "Isolator:TLP2361"
 		(pin_names
 			(offset 1.016)
+			(hide yes)
 		)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -546,7 +547,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at 1.27 8.89 0)
+			(at -7.112 8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -556,8 +557,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "H11L1"
-			(at 1.27 6.35 0)
+		(property "Value" "TLP2361"
+			(at 1.016 9.144 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -567,8 +568,20 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at -2.286 0 0)
+		(property "Footprint" "Package_SO:SO-5-6_4.55x3.7mm_P1.27mm"
+			(at 0 -12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "https://toshiba.semicon-storage.com/info/docget.jsp?did=14229&prodName=TLP2361"
+			(at 0 -14.732 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -578,8 +591,8 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/H11L3M-D.PDF"
-			(at -2.286 0 0)
+		(property "Description" "15-Mbps low-power inverting photocouple, 3.75 kVrms, 2.7 - 5.5 Vdd, push-pull output, SO-5-6"
+			(at 0 -16.51 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(hide yes)
@@ -589,7 +602,7 @@
 				)
 			)
 		)
-		(property "Description" "Schmitt Trigger Output Optocoupler, High Speed, DIP-6, 1.6mA turn on threshold"
+		(property "ki_keywords" "Optocoupler high-speed Toshiba"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -600,7 +613,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "High Speed Schmitt Optocoupler"
+		(property "ki_fp_filters" "SO*4.55x3.7mm*P1.27mm*"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -611,21 +624,10 @@
 				)
 			)
 		)
-		(property "ki_fp_filters" "DIP*W7.62mm* DIP*W10.16mm* SMDIP*W9.53mm*"
-			(at 0 0 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(symbol "H11L1_0_1"
+		(symbol "TLP2361_0_1"
 			(rectangle
-				(start -5.08 5.08)
-				(end 5.08 -5.08)
+				(start -7.62 7.62)
+				(end 7.62 -7.62)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -636,10 +638,10 @@
 			)
 			(polyline
 				(pts
-					(xy -5.08 -2.54) (xy -3.81 -2.54) (xy -3.81 2.54) (xy -5.08 2.54)
+					(xy -7.62 -5.08) (xy -5.08 -5.08) (xy -5.08 -1.27)
 				)
 				(stroke
-					(width 0)
+					(width 0.254)
 					(type default)
 				)
 				(fill
@@ -648,10 +650,10 @@
 			)
 			(polyline
 				(pts
-					(xy -4.445 -0.635) (xy -3.175 -0.635)
+					(xy -6.096 0.889) (xy -4.064 0.889) (xy -5.08 -0.762) (xy -6.096 0.889)
 				)
 				(stroke
-					(width 0)
+					(width 0.254)
 					(type default)
 				)
 				(fill
@@ -660,10 +662,10 @@
 			)
 			(polyline
 				(pts
-					(xy -3.81 -0.635) (xy -4.445 0.635) (xy -3.175 0.635) (xy -3.81 -0.635)
+					(xy -6.096 -0.889) (xy -4.064 -0.889)
 				)
 				(stroke
-					(width 0)
+					(width 0.254)
 					(type default)
 				)
 				(fill
@@ -672,10 +674,10 @@
 			)
 			(polyline
 				(pts
-					(xy -2.794 0.508) (xy -1.524 0.508) (xy -1.905 0.381) (xy -1.905 0.635) (xy -1.524 0.508)
+					(xy -5.08 1.016) (xy -5.08 -0.762)
 				)
 				(stroke
-					(width 0)
+					(width 0.254)
 					(type default)
 				)
 				(fill
@@ -684,10 +686,10 @@
 			)
 			(polyline
 				(pts
-					(xy -2.794 -0.508) (xy -1.524 -0.508) (xy -1.905 -0.635) (xy -1.905 -0.381) (xy -1.524 -0.508)
+					(xy -5.08 1.016) (xy -5.08 5.08) (xy -7.62 5.08)
 				)
 				(stroke
-					(width 0)
+					(width 0.254)
 					(type default)
 				)
 				(fill
@@ -696,10 +698,10 @@
 			)
 			(polyline
 				(pts
-					(xy 0 2.54) (xy 0 5.08)
+					(xy -5.08 -1.27) (xy -5.08 -0.9144)
 				)
 				(stroke
-					(width 0)
+					(width 0.254)
 					(type default)
 				)
 				(fill
@@ -708,10 +710,130 @@
 			)
 			(polyline
 				(pts
-					(xy 0 -2.54) (xy 0 -5.08) (xy 0 -3.81)
+					(xy -3.556 0.508) (xy -2.032 1.27)
 				)
 				(stroke
-					(width 0)
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -3.556 -0.762) (xy -2.032 0)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 1.27) (xy -2.3368 1.3208)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 1.27) (xy -2.1844 0.9652)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 0) (xy -2.3368 0.0508)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 0) (xy -2.1844 -0.3048)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 7.5946) (xy 0 1.7018)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -7.62) (xy 0 -1.651)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.1524 0.889) (xy -0.1016 0.635) (xy 0.4064 0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.9144 -0.889) (xy 0.9144 1.143) (xy -0.8636 1.143)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0.9144 -0.889) (xy 0.6604 -0.635) (xy 1.1684 -0.635) (xy 0.9144 -0.889)
+				)
+				(stroke
+					(width 0.254)
 					(type default)
 				)
 				(fill
@@ -719,11 +841,11 @@
 				)
 			)
 			(arc
-				(start 1.27 2.54)
-				(mid 3.799 0)
-				(end 1.27 -2.54)
+				(start 1.4224 1.651)
+				(mid 2.5738 1.1514)
+				(end 3.0734 0)
 				(stroke
-					(width 0)
+					(width 0.254)
 					(type default)
 				)
 				(fill
@@ -732,10 +854,57 @@
 			)
 			(polyline
 				(pts
-					(xy 1.27 -2.54) (xy -1.27 -2.54) (xy -1.27 2.54) (xy 1.27 2.54)
+					(xy 1.4224 1.651) (xy -1.6256 1.651) (xy -1.6256 -1.651) (xy 1.4224 -1.651)
 				)
 				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(arc
+				(start 3.0734 0)
+				(mid 2.6076 -1.1853)
+				(end 1.4224 -1.651)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.6764 -1.143) (xy 0.1524 -1.143) (xy 0.1524 0.889) (xy 0.4064 0.635)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 3.4798 0)
+				(radius 0.4572)
+				(stroke
 					(width 0)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy 7.5946 0) (xy 3.0734 0)
+				)
+				(stroke
+					(width 0.254)
 					(type default)
 				)
 				(fill
@@ -743,11 +912,11 @@
 				)
 			)
 		)
-		(symbol "H11L1_1_1"
+		(symbol "TLP2361_1_1"
 			(pin passive line
-				(at -7.62 2.54 0)
+				(at -10.16 5.08 0)
 				(length 2.54)
-				(name ""
+				(name "A"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -763,28 +932,9 @@
 				)
 			)
 			(pin passive line
-				(at -7.62 -2.54 0)
+				(at -10.16 -5.08 0)
 				(length 2.54)
-				(name ""
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -5.08 0 0)
-				(length 2.54)
-				(hide yes)
-				(name ""
+				(name "K"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -799,10 +949,10 @@
 					)
 				)
 			)
-			(pin output inverted
-				(at 7.62 0 180)
-				(length 3.81)
-				(name ""
+			(pin power_in line
+				(at 0 -10.16 90)
+				(length 2.54)
+				(name "GND"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -817,10 +967,10 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 0 -7.62 90)
+			(pin output line
+				(at 10.16 0 180)
 				(length 2.54)
-				(name ""
+				(name "VO"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -836,9 +986,9 @@
 				)
 			)
 			(pin power_in line
-				(at 0 7.62 270)
+				(at 0 10.16 270)
 				(length 2.54)
-				(name ""
+				(name "VDD"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1229,7 +1379,7 @@
 		(embedded_fonts no)
 	)
 	)
-	(text "MIDI 1.0 over 3.5mm TRS Type A (MMA CA-033, 3.3 V) on RK3566 UART8_M0 (31,250 baud exact from 24 MHz OSC). MIDI IN is galvanically isolated (Sleeve NC) via H11L1S Schmitt optocoupler; MIDI OUT is buffered via SN74LVC1G17."
+	(text "MIDI 1.0 over 3.5mm TRS Type A (MMA CA-033, 3.3 V) on RK3566 UART8_M0 (31,250 baud exact from 24 MHz OSC). MIDI IN is galvanically isolated (Sleeve NC) via TLP2361 optocoupler; MIDI OUT is buffered via SN74LVC1G17."
 		(exclude_from_sim no)
 		(at 10.00 8.00 0)
 		(effects
@@ -1548,8 +1698,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Isolator:H11L1")
-		(at 113.03 33.02 0)
+		(lib_id "Isolator:TLP2361")
+		(at 115.57 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -1557,15 +1707,15 @@
 		(dnp no)
 		(uuid "dc563fc4-57e1-5213-b5a0-a36778f99470")
 		(property "Reference" "U9"
-			(at 113.03 29.21 0)
+			(at 115.57 31.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "H11L1S"
-			(at 113.03 36.83 0)
+		(property "Value" "TLP2361"
+			(at 115.57 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1573,7 +1723,7 @@
 			)
 		)
 		(property "Footprint" "Package_DIP:SMDIP-6_W9.53mm"
-			(at 113.03 33.02 0)
+			(at 115.57 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1582,7 +1732,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 113.03 33.02 0)
+			(at 115.57 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1592,9 +1742,6 @@
 		)
 		(pin "1"
 			(uuid "fb6eba04-0357-5c5d-aebe-2ff928606177")
-		)
-		(pin "2"
-			(uuid "d5b78958-8d6f-5ac9-b787-c62b4819cdb9")
 		)
 		(pin "3"
 			(uuid "9cc5b940-e678-5bd8-91df-9368cb91b534")
@@ -1640,7 +1787,7 @@
 	)
 	(global_label "MIDI_IN_T"
 		(shape bidirectional)
-		(at 105.41 35.56 180)
+		(at 105.41 40.64 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1650,32 +1797,7 @@
 		)
 		(uuid "af9b58de-11c5-5031-95bf-fe9feff8e7e5")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 105.41 35.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-	)
-	(no_connect
-		(at 107.95 33.02)
-		(uuid "4b0f7ba3-f5a8-5ae9-8255-75f9bda519fe")
-	)
-	(global_label "MIDI_RX"
-		(shape bidirectional)
-		(at 120.65 33.02 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9bbc5dfe-d2c1-5d7c-9616-c33f6322ec36")
-		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 120.65 33.02 0)
+			(at 105.41 40.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1686,7 +1808,7 @@
 	)
 	(global_label "GND"
 		(shape bidirectional)
-		(at 113.03 40.64 270)
+		(at 115.57 45.72 270)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1694,9 +1816,30 @@
 			)
 			(justify right)
 		)
+		(uuid "9bbc5dfe-d2c1-5d7c-9616-c33f6322ec36")
+		(property "Intersheet References" "${INTERSHEET_REFS}"
+			(at 115.57 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "MIDI_RX"
+		(shape bidirectional)
+		(at 125.73 35.56 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
 		(uuid "1603ddc6-dda6-5b31-a616-85c89e4712f3")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 113.03 40.64 0)
+			(at 125.73 35.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1707,7 +1850,7 @@
 	)
 	(global_label "VCC_3V3"
 		(shape bidirectional)
-		(at 113.03 25.40 90)
+		(at 115.57 25.40 90)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1717,7 +1860,7 @@
 		)
 		(uuid "0a04ad2d-22f4-59ea-818c-bc325f360a5c")
 		(property "Intersheet References" "${INTERSHEET_REFS}"
-			(at 113.03 25.40 0)
+			(at 115.57 25.40 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1733,7 +1876,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "529cd2dc-b8ae-545e-b20e-907bd5f9a923")
 		(property "Reference" "R24"
 			(at 144.78 25.40 0)

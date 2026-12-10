@@ -32,7 +32,7 @@ LCSC_MAP = {
     "RK817-5": ("RK817-5", "C5179490"),
     "SN74LVC8T245PW": ("SN74LVC8T245PWR", "C27643"),
     "SN74LVC1T45DBV": ("SN74LVC1T45DBVR", "C7843"),
-    "H11L1S": ("H11L1SM", "C899473"),
+    "TLP2361": ("TLP2361(TPL,E", "C107626"),
     "SN74LVC1G17DBV": ("SN74LVC1G17DBVR", "C19829662"),
     "BSS138": ("BSS138", "C78284"),
     "1N4148WS": ("1N4148WS", "C2128"),
@@ -129,6 +129,8 @@ def main():
         ref = fp.GetReference()
         if ref == "J5":  # PCB edge fingers, not an assembled part
             continue
+        if fp.IsDNP():  # unpopulated (e.g. R24, MIDI_RX pull-up not needed with TLP2361 totem-pole output)
+            continue
         val = str(fp.GetValue())
         fpname = str(fp.GetFPID().GetLibItemName())
         groups[(val, fpname)].append(ref)
@@ -150,6 +152,7 @@ def main():
         "--format", "csv",
         "--units", "mm",
         "--side", "both",
+        "--exclude-dnp",
         "--use-drill-file-origin",
         "-o", str(raw_pos),
         str(PCB),

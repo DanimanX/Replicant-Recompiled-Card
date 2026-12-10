@@ -124,7 +124,7 @@ class Sheet:
         pinuids = "\n".join(f'\t\t(pin {q(p[0])}\n\t\t\t(uuid {q(uid(u, p[0]))})\n\t\t)' for p in pins)
         self.items.append(
             f'\t(symbol\n\t\t(lib_id {q(lib_id)})\n\t\t(at {x:.2f} {y:.2f} 0)\n\t\t(unit {unit})\n\t\t(exclude_from_sim no)\n'
-            f'\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)\n\t\t(uuid {q(u)})\n' + "\n".join(props) + "\n" + pinuids +
+            f'\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp {"yes" if getattr(self, "dnp_next", False) else "no"})\n\t\t(uuid {q(u)})\n' + "\n".join(props) + "\n" + pinuids +
             f'\n\t\t(instances\n\t\t\t(project {q(self.project)}\n\t\t\t\t(path {q("/" + self.root + self.sheet)}\n'
             f'\t\t\t\t\t(reference {q(ref)})\n\t\t\t\t\t(unit {unit})\n\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)')
         labels = labels or {}

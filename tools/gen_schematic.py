@@ -305,16 +305,19 @@ def sheet_storage():
 def sheet_midi():
     pg = Page("midi", "MIDI IN/OUT (3.5mm TRS Type A)", "A3")
     pg.text("MIDI 1.0 over 3.5mm TRS Type A (MMA CA-033, 3.3 V) on RK3566 UART8_M0 (31,250 baud exact from 24 MHz OSC). "
-            "MIDI IN is galvanically isolated (Sleeve NC) via H11L1S Schmitt optocoupler; MIDI OUT is buffered via SN74LVC1G17.", 10, 8)
+            "MIDI IN is galvanically isolated (Sleeve NC) via TLP2361 optocoupler; MIDI OUT is buffered via SN74LVC1G17.", 10, 8)
     # MIDI IN (J7, TRS Type A: Tip=Pin 5 Sink, Ring=Pin 4 Source, Sleeve=NC for isolation)
     pg.put("Connector_Audio:AudioJack3", "J7", "MIDI IN TRS-A", FP["trs"], 20, 25, 1,
            {"R": "MIDI_IN_R", "T": "MIDI_IN_T"}, ["S"])
     pg.R("220R", "MIDI_IN_R", "MIDI_IN_ANODE", 55, 25)
     pg.put("Device:D", "D1", "1N4148WS", FP["sod323"], 75, 25, 1,
            {"1": "MIDI_IN_ANODE", "2": "MIDI_IN_T"})
-    pg.put("Isolator:H11L1", "U9", "H11L1S", FP["so6"], 105, 25, 1,
-           {"1": "MIDI_IN_ANODE", "2": "MIDI_IN_T", "4": "MIDI_RX", "5": "GND", "6": "VCC_3V3"}, ["3"])
+    # Toshiba TLP2361: 1=Anode, 3=Cathode, 4=GND, 5=Vo (totem-pole, inverting), 6=VCC; pin 2 does not exist
+    pg.put("Isolator:TLP2361", "U9", "TLP2361", FP["so6"], 105, 25, 1,
+           {"1": "MIDI_IN_ANODE", "3": "MIDI_IN_T", "4": "GND", "5": "MIDI_RX", "6": "VCC_3V3"})
+    pg.dnp_next = True   # R24: Vo pull-up not needed with the totem-pole output (left unpopulated)
     pg.R("4.7k", "MIDI_RX", "VCC_3V3", 145, 25)
+    pg.dnp_next = False
     pg.C("100nF", "VCC_3V3", "GND", 157, 25)
 
     # MIDI OUT (J8, TRS Type A: Tip=Pin 5 Sink via 33R, Ring=Pin 4 Source via 10R, Sleeve=GND)
