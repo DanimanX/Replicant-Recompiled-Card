@@ -129,8 +129,8 @@ def main():
     combo = Image.new("RGB", (1280, 640), (8, 5, 18))
     combo.paste(img_f, (0, 0))
     combo.paste(img_b, (640, 0))
-    combo.save(MEDIA_DIR / "shell_preview.png")
-    print("Saved docs/media/shell_preview.png")
+    combo.save(MEDIA_DIR / "shell_preview_v09.png")
+    print("Saved docs/media/shell_preview_v09.png")
 
     # 2. 36-frame 360-deg spin GIF of the assembled 3D cartridge
     frames_dir = Path("/tmp/rr_shell_frames")
@@ -146,12 +146,12 @@ def main():
             ffmpeg, "-y", "-framerate", "14",
             "-i", str(frames_dir / "s_%02d.png"),
             "-vf", "split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer",
-            str(MEDIA_DIR / "shell_spin.gif")
+            str(MEDIA_DIR / "shell_spin_v09.gif")
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
         pil_frames = [Image.open(frames_dir / f"s_{i:02d}.png").convert("P", palette=Image.ADAPTIVE, colors=128) for i in range(36)]
-        pil_frames[0].save(MEDIA_DIR / "shell_spin.gif", save_all=True, append_images=pil_frames[1:], duration=71, loop=0, optimize=True)
-    print("Saved docs/media/shell_spin.gif")
+        pil_frames[0].save(MEDIA_DIR / "shell_spin_v09.gif", save_all=True, append_images=pil_frames[1:], duration=71, loop=0, optimize=True)
+    print("Saved docs/media/shell_spin_v09.gif")
 
 if __name__ == "__main__":
     main()

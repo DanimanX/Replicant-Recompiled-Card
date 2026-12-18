@@ -58,6 +58,7 @@ pos["U1"] = (28.75, 36, 0); pos["U2"] = (37, 21, 90); pos["U8"] = (11, 36, 0); p
 pos["J4"] = (5, 52, 90); pos["J6"] = (SDX, SDY, SDROT)
 for i, r in enumerate(("U3", "U4", "U5", "U6", "U7")): pos[r] = (13 + 9 * i, 58, 0) if r != "U7" else (50, 59, 0)
 pos.update({"J1": (52, 44, 90), "J2": (52, 52, 90), "J3": (52, 33, 90), "SW1": (50, 4, 0)})
+pos["U11"] = (8.8, 7.95, 90)
 other = [r for r in comps if r not in pos]
 rects = []                 # occupied rectangles of passives on the back side
 
@@ -75,6 +76,7 @@ def add(ref, x, y, rot=0, back=False):
     lib, name = fpid.split(":")
     libdir = HW / "rr.pretty" if lib == "rr" else FD / f"{lib}.pretty"
     f = pcbnew.FootprintLoad(str(libdir), name)
+    f.SetFPID(pcbnew.LIB_ID(lib, name))
     f.SetReference(ref); f.SetValue(val)
     f.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
     board.Add(f)
@@ -87,6 +89,12 @@ def add(ref, x, y, rot=0, back=False):
     return f
 
 for ref in sorted(comps):
+    if ref == "U11":
+        wifi = add(ref, *pos[ref][:2])
+        wifi.Flip(wifi.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        wifi.SetOrientationDegrees(pos[ref][2])
+        rects.append((8.8, 7.95, 13.5, 15.7))
+        continue
     if ref in pos:
         add(ref, *pos[ref][:3])
 
@@ -212,8 +220,8 @@ pro = {"meta": {"filename": "rr_card.kicad_pro", "version": 3},
                                                "min_track_width": 0.09, "min_via_annular_width": 0.075, "min_via_diameter": 0.3,
                                                "solder_mask_to_copper_clearance": 0.0},
                                      "rule_severities": {"silk_over_copper": "ignore", "silk_overlap": "ignore", "silk_edge_clearance": "ignore",
-                                                         "courtyards_overlap": "ignore", "solder_mask_bridge": "ignore",
-                                                         "via_dangling": "ignore", "footprint_type_mismatch": "ignore"}}},
+                                                         "courtyards_overlap": "error", "solder_mask_bridge": "error",
+                                                         "via_dangling": "error", "footprint_type_mismatch": "ignore"}}},
        "net_settings": {"classes": [{"name": "Default", "clearance": 0.1, "track_width": 0.1, "via_diameter": 0.3, "via_drill": 0.15,
                                      "microvia_diameter": 0.3, "microvia_drill": 0.1, "diff_pair_width": 0.1, "diff_pair_gap": 0.1,
                                      "bus_width": 12, "line_style": 0, "priority": 2147483647, "wire_width": 6,

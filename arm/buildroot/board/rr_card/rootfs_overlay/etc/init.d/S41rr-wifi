@@ -1,0 +1,36 @@
+#!/bin/sh
+# Optional U11. Load firmware after rootfs mounts and keep the launcher independent.
+conf=/etc/rr-wifi.conf
+case "$1" in
+    start)
+        [ -s "$conf" ] || exit 0
+        [ ! -f /run/rr-wifi-worker.pid ] || exit 0
+        modprobe rtl8xxxu || exit 1
+        (
+            trap 'rm -f /run/rr-wifi-worker.pid' EXIT
+            trap 'exit 0' TERM
+            for attempt in 1 2 3 4 5 6 7 8 9 10; do
+                [ -d /sys/class/net/wlan0 ] && break
+                sleep 1
+            done
+            [ -d /sys/class/net/wlan0 ] || exit 1
+            wpa_supplicant -B -D nl80211 -i wlan0 -c "$conf" || exit 1
+            udhcpc -i wlan0 -p /run/rr-wifi-dhcp.pid -f &
+            wait "$!"
+        ) </dev/null >/dev/null 2>&1 &
+        echo "$!" > /run/rr-wifi-worker.pid
+        ;;
+    stop)
+        if [ -f /run/rr-wifi-worker.pid ]; then
+            kill "$(cat /run/rr-wifi-worker.pid)" 2>/dev/null || true
+            rm -f /run/rr-wifi-worker.pid
+        fi
+        start-stop-daemon -K -p /run/rr-wifi-dhcp.pid -n udhcpc 2>/dev/null || true
+        wpa_cli -i wlan0 terminate >/dev/null 2>&1 || true
+        ;;
+    restart)
+        "$0" stop
+        "$0" start
+        ;;
+    *) echo "Usage: $0 {start|stop|restart}" >&2; exit 1 ;;
+esac

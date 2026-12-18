@@ -6,6 +6,7 @@ import csv, re, json, sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import sch
+from rename_ddr_nets import new as ddr_net
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "hardware" / "rr_card"
@@ -20,7 +21,7 @@ FP = dict(
     r04="Resistor_SMD:R_0402_1005Metric", ind="Inductor_SMD:L_Cenker_CKCS252010",
     xt32="Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm", xt24="Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm",
     tssop="Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm", sot6="Package_TO_SOT_SMD:SOT-23-6",
-    sot5="Package_TO_SOT_SMD:SOT-23-5", sot3="Package_TO_SOT_SMD:SOT-23", so6="Package_DIP:SMDIP-6_W9.53mm", sod323="Diode_SMD:D_SOD-323",
+    sot5="Package_TO_SOT_SMD:SOT-23-5", sot3="Package_TO_SOT_SMD:SOT-23", so6="Package_SO:SO-5-6_4.55x3.7mm_P1.27mm", sod323="Diode_SMD:D_SOD-323",
     usbc="Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", sd="Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5",
     trs="Connector_Audio:Jack_3.5mm_CUI_SJ-3523-SMT_Horizontal",
     jst3="Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical", jst2="Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
@@ -58,7 +59,13 @@ class Page(sch.Sheet):
     # passives -------------------------------------------------------------
     def C(self, val, a, b, x, y, fp=None):
         fp = fp or (FP["c04"] if float(val.rstrip("uFpn").replace("n", "") or 0) < 1 or val.endswith(("nF", "pF")) else FP["c06"])
-        self.put("Device:C", self.ref("C"), val, fp, x, y, labels={"1": a, "2": b})
+        ref = self.ref("C")
+        # Same lands with 0.10 mm placement clearance on the dense rear side.
+        if ref in {"C19", "C29", "C51", "C52", "C60", "C71", "C83", "C88",
+                   "C90", "C91", "C92", "C112", "C113"}:
+            assert fp == FP["c06"]
+            fp = "rr:C_0603_1608Metric_Dense"
+        self.put("Device:C", ref, val, fp, x, y, labels={"1": a, "2": b})
 
     def R(self, val, a, b, x, y):
         self.put("Device:R", self.ref("R"), val, FP["r04"], x, y, labels={"1": a, "2": b})
@@ -121,7 +128,7 @@ def sheet_soc():
         lab, nc = {}, []
         for num, nm, *_ in L[unit]:
             if unit == 1:
-                if nm.startswith("LPDDR4_") and not re.search(r"CKE1|CS1n|ODT1", nm): lab[num] = nm
+                if nm.startswith("LPDDR4_") and not re.search(r"CKE1|CS1n|ODT1", nm): lab[num] = ddr_net(nm)
                 elif nm == "DDR_RZQ": lab[num] = "DDR_RZQ"
                 else: nc.append(num)
             elif unit in (2, 3, 4, 5, 6):
@@ -129,7 +136,8 @@ def sheet_soc():
                 else: nc.append(num)
             elif unit == 7:
                 m = {"XIN24M": "XIN24M", "XOUT24M": "XOUT24M", "nPOR_u": "nPOR", "USB_OTG0_DM": "USB_DM", "USB_OTG0_DP": "USB_DP",
-                     "USB_OTG0_VBUSDET": "USB_VBUSDET"}
+                     "USB_OTG0_VBUSDET": "USB_VBUSDET",
+                     "USB_HOST3_DM": "WIFI_DM", "USB_HOST3_DP": "WIFI_DP"}
                 if nm in m: lab[num] = m[nm]
                 else: nc.append(num)
             elif unit == 8: lab[num] = rail(nm)
@@ -148,6 +156,10 @@ def sheet_soc():
              [("100nF", "VCCA_0V9", "GND")] * 4 + [("1uF", "VCCA_0V9", "GND")] * 2 + [("100nF", "VCCA_1V8", "GND")] * 6 +
              [("1uF", "VCCA_1V8", "GND")] * 2 + [("100nF", "VCC_3V3", "GND")] * 6 + [("4.7uF", "VCC_3V3", "GND")] * 2,
              20, y + 20)
+    pg.text("USB HOST3 - hand solder U11 and 50 ohm coax to ANT / GND", 25, 490)
+    pg.put("rr:BL-R8188EU1", "U11", "BL-R8188EU1-ETV", "rr:BL-R8188EU1", 50, 505,
+           labels={"1": "VCC_3V3", "2": "WIFI_DM", "3": "WIFI_DP", "4": "GND",
+                   "5": "GND", "6": "WIFI_ANT"})
     return pg
 
 
@@ -161,7 +173,7 @@ def sheet_mem():
         for num, nm, *_ in D[unit]:
             if unit == 1:
                 if num in dram_map and dram_map[num]["rk3566_signal"] not in ("-", ""):
-                    lab[num] = dram_map[num]["rk3566_signal"]
+                    lab[num] = ddr_net(dram_map[num]["rk3566_signal"])
                 elif nm == "ZQ0": lab[num] = "DRAM_ZQ"
                 else: nc.append(num)
             else:

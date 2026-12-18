@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a 360-degree 3D animated GIF (docs/media/pocket_inserted.gif) showing the
+"""Render a 360-degree 3D animated GIF (docs/media/pocket_inserted_v09.gif) showing the
 Replicant Recompiled Card (real front + back STL shells) inserted into an Analogue Pocket!
 Uses manifold3d + numpy + PIL.
 """
@@ -213,8 +213,8 @@ def main():
     cart[:, :, 2] += 5.8
 
     # Highlighted 3.5mm TRS MIDI jack collars protruding on top of the cartridge at Y = 165.0
-    j1_c = m3d.Manifold.cylinder(2.2, 2.6, 2.6, 24, False).rotate([-90, 0, 0]).translate([13.75 + 60.5 - 43.3, 164.5, 5.8 - 2.5])
-    j2_c = m3d.Manifold.cylinder(2.2, 2.6, 2.6, 24, False).rotate([-90, 0, 0]).translate([13.75 + 60.5 - 53.8, 164.5, 5.8 - 2.5])
+    j1_c = m3d.Manifold.cylinder(2.2, 2.6, 2.6, 24, False).rotate([-90, 0, 0]).translate([13.75 + 60.5 - 42.4, 164.5, 5.8 - 2.5])
+    j2_c = m3d.Manifold.cylinder(2.2, 2.6, 2.6, 24, False).rotate([-90, 0, 0]).translate([13.75 + 60.5 - 53.65, 164.5, 5.8 - 2.5])
     jacks_tris = manifold_to_tris(j1_c + j2_c)
 
     parts.append((cart, (82, 58, 142), 0.30))         # Cyberpunk purple/indigo RR Card shell
@@ -234,12 +234,12 @@ def main():
             ffmpeg, "-y", "-framerate", "14",
             "-i", str(frames_dir / "p_%02d.png"),
             "-vf", "split[s0][s1];[s0]palettegen=max_colors=128[p];[s1][p]paletteuse=dither=bayer",
-            str(MEDIA_DIR / "pocket_inserted.gif"),
+            str(MEDIA_DIR / "pocket_inserted_v09.gif"),
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     else:
         pil_frames = [Image.open(frames_dir / f"p_{i:02d}.png").convert("P", palette=Image.ADAPTIVE, colors=128) for i in range(36)]
-        pil_frames[0].save(MEDIA_DIR / "pocket_inserted.gif", save_all=True, append_images=pil_frames[1:], duration=71, loop=0, optimize=True)
-    print("Saved docs/media/pocket_inserted.gif (36 frames)")
+        pil_frames[0].save(MEDIA_DIR / "pocket_inserted_v09.gif", save_all=True, append_images=pil_frames[1:], duration=71, loop=0, optimize=True)
+    print("Saved docs/media/pocket_inserted_v09.gif (36 frames)")
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Incrementally patch the already-routed 8-layer rr_card.kicad_pcb to add:
-  - J7 (MIDI IN, 3.5mm TRS Type A) at (40.8, 6.5) rot=0
-  - J8 (MIDI OUT, 3.5mm TRS Type A) at (52.0, 6.5) rot=0
+  - J7 (MIDI IN, 3.5mm TRS Type A) at (40.9, 5.5) rot=0
+  - J8 (MIDI OUT, 3.5mm TRS Type A) at (52.15, 5.5) rot=0
   - Shift J4 (USB-C) -4.0 mm left to (29.5, 4.5) to make room on top edge
   - Move SW1 (POWER) to right side edge (54.8, 22.0) as right-angle SW_SPST_EVQP7A
   - Place MIDI IN/OUT circuit (U9 TLP2361, U10 SN74LVC1G17DBV, D1 1N4148WS, R23..R26, C130..C131)
@@ -131,6 +131,7 @@ def main():
         libdir = HW / "rr.pretty" if lib == "rr" else FD / f"{lib}.pretty"
         fp = pcbnew.FootprintLoad(str(libdir), name)
         assert fp is not None, f"Could not load footprint {fpid} from {libdir}"
+        fp.SetFPID(pcbnew.LIB_ID(lib, name))
         fp.SetReference(ref)
         fp.SetValue(val)
         fp.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
@@ -155,19 +156,19 @@ def main():
 
     # Fixed placements (all clear of U2 X<=44.5, C69 @ 39.36,11.99, and right edge X=57.5)
     fixed = {
-        "J7": (41.8, 5.5, 0.0),
-        "J8": (52.3, 5.5, 0.0),
-        "U9": (50.6, 18.2, 0.0),
-        "D1": (48.0, 14.2, 0.0),
+        "J7": (40.9, 5.5, 0.0),
+        "J8": (52.15, 5.5, 0.0),
+        "U9": (50.6, 18.6, 0.0),
+        "D1": (48.0, 15.47, 0.0),
         "U10": (49.2, 24.5, 0.0),
     }
 
     # Passive placements keyed by (prefix, value) -> list of (x, y, rot)
     passive_slots = {
-        ("R", "330R"): [(45.2, 14.2, 0.0)],
+        ("R", "330R"): [(45.2, 15.0, 0.0)],
         ("R", "4.7k"): [(48.0, 21.3, 0.0)],
-        ("R", "10R"): [(55.2, 14.5, 90.0)],
-        ("R", "33R"): [(52.8, 14.5, 90.0)],
+        ("R", "10R"): [(55.2, 15.46, 90.0)],
+        ("R", "33R"): [(52.8, 15.46, 90.0)],
         ("C", "100nF"): [(51.2, 21.3, 0.0), (50.5, 28.0, 0.0)],
     }
 

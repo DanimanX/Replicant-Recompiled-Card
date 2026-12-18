@@ -1722,7 +1722,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_DIP:SMDIP-6_W9.53mm"
+		(property "Footprint" "Package_SO:SO-5-6_4.55x3.7mm_P1.27mm"
 			(at 115.57 35.56 0)
 			(effects
 				(font

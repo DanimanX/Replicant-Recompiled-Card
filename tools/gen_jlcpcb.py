@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Generate JLCPCB manufacturing package into hardware/jlcpcb/:
-  - ReplicantRecompiledCard_v0.9_8L_gerbers.zip (8-layer Gerbers + PTH/NPTH Excellon drills)
+"""Generate JLCPCB manufacturing package into hardware/jlcpcb/wifi-prototype/:
+  - ReplicantRecompiledCard_wifi_prototype_8L_gerbers.zip (8-layer Gerbers + PTH/NPTH Excellon drills)
   - bom_jlcpcb.csv  (JLCPCB PCBA BOM with LCSC part numbers)
   - cpl_jlcpcb.csv  (JLCPCB Pick & Place / CPL from kicad-cli export pos)
   - drc_report.json (KiCad DRC snapshot)
 Usage (KiCad Python):
   /Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3 tools/gen_jlcpcb.py
 """
-import csv, io, re, shutil, subprocess, sys, zipfile
+import csv, json, re, shutil, subprocess, sys, tempfile, zipfile
 from collections import defaultdict
 from pathlib import Path
 if sys.platform == "darwin":
@@ -18,7 +18,7 @@ import pcbnew
 ROOT = Path(__file__).resolve().parent.parent
 HW = ROOT / "hardware" / "rr_card"
 PCB = HW / "rr_card.kicad_pcb"
-OUT = ROOT / "hardware" / "jlcpcb"
+OUT = ROOT / "hardware" / "jlcpcb" / "wifi-prototype"
 CLI = "/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli"
 if not Path(CLI).exists():
     CLI = "kicad-cli"
@@ -84,9 +84,42 @@ def natural_key(ref: str):
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    gerb_dir = Path("/tmp/rr_gerbers")
-    shutil.rmtree(gerb_dir, ignore_errors=True)
-    gerb_dir.mkdir(parents=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        export(Path(tmp))
+
+
+def export(tmp):
+    gerb_dir = tmp / "gerbers"
+    gerb_dir.mkdir()
+    subprocess.run([CLI, "sch", "erc", "--severity-error", "--exit-code-violations",
+                    "-o", str(tmp / "erc.txt"), str(PCB.with_suffix(".kicad_sch"))], check=True)
+    # Refill a copy so all exported layers use the same copper as the DRC.
+    board_path = tmp / PCB.name
+    for source in HW.glob("*.kicad_*"):
+        if source.suffix in (".kicad_pcb", ".kicad_pro", ".kicad_sch", ".kicad_dru"):
+            shutil.copy2(source, tmp / source.name)
+    for name in ("fp-lib-table", "sym-lib-table", "rr.kicad_sym", "rr.pretty"):
+        (tmp / name).symlink_to(HW / name)
+    report = OUT / "drc_report.json"
+    subprocess.run([CLI, "pcb", "drc", "--schematic-parity", "--severity-all",
+                    "--refill-zones", "--save-board",
+                    "--format", "json", "-o", str(report), str(board_path)], check=True)
+    checks = json.loads(report.read_text())
+    if checks["unconnected_items"] or checks["schematic_parity"] or any(
+            v["severity"] == "error" or v["type"] in ("track_dangling", "via_dangling")
+            for v in checks["violations"]):
+        raise SystemExit(f"PCB preflight failed. Review {report}")
+    b = pcbnew.LoadBoard(str(board_path))
+    wifi = b.FindFootprintByReference("U11")
+    expected = {"1": "VCC_3V3", "2": "WIFI_DM", "3": "WIFI_DP",
+                "4": "GND", "5": "GND", "6": "WIFI_ANT"}
+    if (not wifi or wifi.GetLayer() != pcbnew.B_Cu or
+            {p.GetNumber(): p.GetNetname() for p in wifi.Pads()} != expected or
+            any(p.IsOnLayer(pcbnew.B_Paste) or p.IsOnLayer(pcbnew.F_Paste) for p in wifi.Pads())):
+        raise SystemExit("Check U11 pinout, side and hand-solder mask")
+    soc = {p.GetNumber(): p.GetNetname() for p in b.FindFootprintByReference("U1").Pads()}
+    if (soc["Y1"], soc["Y2"]) != ("WIFI_DM", "WIFI_DP"):
+        raise SystemExit("Check USB_HOST3 polarity")
 
     # 1. Export 8-layer Gerbers (JLCPCB-compatible Protel naming)
     layers = "F.Cu,In1.Cu,In2.Cu,In3.Cu,In4.Cu,In5.Cu,In6.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
@@ -97,7 +130,7 @@ def main():
         "--subtract-soldermask",
         "--no-x2",
         "-o", str(gerb_dir),
-        str(PCB),
+        str(board_path),
     ], check=True)
 
     # 2. Export Excellon drill files (separate PTH / NPTH, mm)
@@ -106,16 +139,12 @@ def main():
         "--format", "excellon",
         "--excellon-units", "mm",
         "--drill-origin", "plot",
-        "--generate-map",
-        "--map-format", "gerberx2",
         "-o", str(gerb_dir) + "/",
-        str(PCB),
+        str(board_path),
     ], check=True)
 
     # Zip Gerbers + Drills
-    for old_zip in OUT.glob("*_gerbers.zip"):
-        old_zip.unlink()
-    zip_path = OUT / "ReplicantRecompiledCard_v0.9_8L_gerbers.zip"
+    zip_path = OUT / "ReplicantRecompiledCard_wifi_prototype_8L_gerbers.zip"
     with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
         for f in sorted(gerb_dir.iterdir()):
             if f.is_file():
@@ -123,16 +152,18 @@ def main():
     print(f"Created {zip_path} ({zip_path.stat().st_size / 1024:.1f} KB, {len(list(gerb_dir.iterdir()))} files)")
 
     # 3. Generate JLCPCB BOM
-    b = pcbnew.LoadBoard(str(PCB))
     groups = defaultdict(list)
     for fp in b.GetFootprints():
         ref = fp.GetReference()
-        if ref == "J5":  # PCB edge fingers, not an assembled part
+        if ref in ("J5", "U11"):  # Edge contacts and hand-soldered Wi-Fi
             continue
         if fp.IsDNP():  # unpopulated (e.g. R24, MIDI_RX pull-up not needed with TLP2361 totem-pole output)
             continue
         val = str(fp.GetValue())
         fpname = str(fp.GetFPID().GetLibItemName())
+        # Only the courtyard differs. Keep one procurement line for identical parts.
+        if fpname == "C_0603_1608Metric_Dense":
+            fpname = "C_0603_1608Metric"
         groups[(val, fpname)].append(ref)
 
     bom_path = OUT / "bom_jlcpcb.csv"
@@ -146,7 +177,7 @@ def main():
     print(f"Created {bom_path} ({len(groups)} BOM lines, {sum(len(v) for v in groups.values())} parts)")
 
     # 4. Export CPL (Pick & Place) via kicad-cli and format for JLCPCB
-    raw_pos = Path("/tmp/rr_pos_raw.csv")
+    raw_pos = tmp / "positions.csv"
     subprocess.run([
         CLI, "pcb", "export", "pos",
         "--format", "csv",
@@ -155,7 +186,7 @@ def main():
         "--exclude-dnp",
         "--use-drill-file-origin",
         "-o", str(raw_pos),
-        str(PCB),
+        str(board_path),
     ], check=True)
 
     cpl_path = OUT / "cpl_jlcpcb.csv"
@@ -166,7 +197,7 @@ def main():
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         for row in r:
             ref = row["Ref"]
-            if ref == "J5":
+            if ref in ("J5", "U11"):
                 continue
             side = "Top" if row["Side"].lower() == "top" else "Bottom"
             x = float(row["PosX"])
@@ -176,16 +207,10 @@ def main():
             rows += 1
     print(f"Created {cpl_path} ({rows} placements)")
 
-    # 5. DRC snapshot
-    drc_path = OUT / "drc_report.json"
-    subprocess.run([
-        CLI, "pcb", "drc",
-        "--output", str(drc_path),
-        "--format", "json",
-        "--severity-all",
-        str(PCB),
-    ], check=False, capture_output=True)
-    print(f"Created {drc_path} ({drc_path.stat().st_size / 1024:.1f} KB)")
+    with cpl_path.open() as f:
+        placed = [row["Designator"] for row in csv.DictReader(f)]
+    if sorted(placed) != sorted(ref for group in groups.values() for ref in group):
+        raise SystemExit("BOM and CPL designators differ")
 
 if __name__ == "__main__":
     main()

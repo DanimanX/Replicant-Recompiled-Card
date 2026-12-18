@@ -4,6 +4,8 @@
 .token
 .env
 # KiCad / Quartus build noise
+~*.lck
+__pycache__/
 *-backups/
 fp-info-cache
 db/

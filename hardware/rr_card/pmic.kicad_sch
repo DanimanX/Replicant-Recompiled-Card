@@ -130,7 +130,7 @@
 					(effects (font (size 1.27 1.27)))
 				)
 			)
-			(pin power_out line
+			(pin passive line
 				(at -20.32 17.78 0)
 				(length 2.54)
 				(name "SYS"
@@ -5723,7 +5723,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "rr:C_0603_1608Metric_Dense"
 			(at 31.75 218.44 0)
 			(effects
 				(font
@@ -6223,7 +6223,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "rr:C_0603_1608Metric_Dense"
 			(at 91.44 218.44 0)
 			(effects
 				(font
@@ -6423,7 +6423,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "rr:C_0603_1608Metric_Dense"
 			(at 115.57 218.44 0)
 			(effects
 				(font
@@ -6523,7 +6523,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "rr:C_0603_1608Metric_Dense"
 			(at 128.27 218.44 0)
 			(effects
 				(font
@@ -6623,7 +6623,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "rr:C_0603_1608Metric_Dense"
 			(at 139.70 218.44 0)
 			(effects
 				(font
@@ -8623,7 +8623,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "rr:C_0603_1608Metric_Dense"
 			(at 91.44 246.38 0)
 			(effects
 				(font
@@ -8723,7 +8723,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "rr:C_0603_1608Metric_Dense"
 			(at 104.14 246.38 0)
 			(effects
 				(font

@@ -140,10 +140,10 @@ def half_shell(is_front=True):
         cyl(0, 0, 0, 9.0, 3.0, 24).rotate([90, 0, 0]).translate([15.5, CART_TOTAL_H + 1.2, mate_z - 1.5]),
         # Top edge USB-C charging/debug port (J4: pcb_x = 29.5 -> shell_x = 31.0)
         box(25.8, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 4.4, 10.4, FLOOR_T + 2.0, 4.8),
-        # Top edge 3.5mm TRS MIDI IN (J7: pcb_x = 41.8 -> shell_x = 43.3)
-        cyl(0, 0, 0, 6.4, FLOOR_T + 2.5, 28).rotate([-90, 0, 0]).translate([43.3, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.7]),
-        # Top edge 3.5mm TRS MIDI OUT (J8: pcb_x = 52.3 -> shell_x = 53.8)
-        cyl(0, 0, 0, 6.4, FLOOR_T + 2.5, 28).rotate([-90, 0, 0]).translate([53.8, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.7]),
+        # Top edge 3.5mm TRS MIDI IN (J7: pcb_x = 40.9 -> shell_x = 42.4)
+        cyl(0, 0, 0, 6.4, FLOOR_T + 2.5, 28).rotate([-90, 0, 0]).translate([42.4, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.7]),
+        # Top edge 3.5mm TRS MIDI OUT (J8: pcb_x = 52.15 -> shell_x = 53.65)
+        cyl(0, 0, 0, 6.4, FLOOR_T + 2.5, 28).rotate([-90, 0, 0]).translate([53.65, CART_TOTAL_H - FLOOR_T - 1.0, mate_z - 3.7]),
         # Right side POWER button opening (SW1: pcb_y = 26.0 -> shell_y = 51.5)
         sw1_cut,
         # M2.5 screw bosses through-holes

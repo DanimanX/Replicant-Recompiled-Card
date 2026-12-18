@@ -240,7 +240,8 @@ RK817 = {
     45: ("VCC_RTC", "power_in"), 46: ("VREF", "passive"), 47: ("GNDREF", "power_in"), 48: ("VCC_1P8D", "power_out"),
     49: ("SLEEP", "input"), 50: ("XIN", "input"), 51: ("XOUT", "output"), 52: ("PWRON", "input"),
     53: ("SW5", "passive"), 54: ("MIDU/BOOST", "passive"), 55: ("USB/OTG", "power_in"),
-    56: ("BAT", "power_in"), 57: ("BAT", "power_in"), 58: ("SYS", "power_out"), 59: ("SYS", "power_out"),
+    # SYS is a single output with two parallel package contacts (RK817 rev 2.1, §2.6).
+    56: ("BAT", "power_in"), 57: ("BAT", "power_in"), 58: ("SYS", "power_out"), 59: ("SYS", "passive"),
     60: ("GATE/GPIO", "output"), 61: ("TS/GPIO", "input"), 62: ("SNSP", "input"), 63: ("SNSN", "input"),
     64: ("FB4", "input"), 65: ("SW4", "passive"), 66: ("VCC4", "power_in"), 67: ("RESETB", "output"),
     68: ("CLK32K", "open_collector"), 69: ("GND", "power_in"),   # 69 = exposed pad
@@ -269,18 +270,20 @@ def write_qfn68():
     pl, pw = 0.85, 0.2
     off = D / 2 - L / 2 + 0.05
     n, num = 17, 1
+    # Shorter corner pads preserve clearance between adjacent rows.
+    lengths = [0.8] + [pl] * (n - 2) + [0.8]
     for i in range(n):          # left, top -> bottom (pin 1 top-left)
         y = -(n - 1) / 2 * e + i * e
-        s += pad_smd(num, -off, y, pl, pw, "roundrect", "\t\t(roundrect_rratio 0.25)\n") + "\n"; num += 1
+        s += pad_smd(num, -off, y, lengths[i], pw, "roundrect", "\t\t(roundrect_rratio 0.25)\n") + "\n"; num += 1
     for i in range(n):          # bottom, left -> right
         x = -(n - 1) / 2 * e + i * e
-        s += pad_smd(num, x, off, pw, pl, "roundrect", "\t\t(roundrect_rratio 0.25)\n") + "\n"; num += 1
+        s += pad_smd(num, x, off, pw, lengths[i], "roundrect", "\t\t(roundrect_rratio 0.25)\n") + "\n"; num += 1
     for i in range(n):          # right, bottom -> top
         y = (n - 1) / 2 * e - i * e
-        s += pad_smd(num, off, y, pl, pw, "roundrect", "\t\t(roundrect_rratio 0.25)\n") + "\n"; num += 1
+        s += pad_smd(num, off, y, lengths[i], pw, "roundrect", "\t\t(roundrect_rratio 0.25)\n") + "\n"; num += 1
     for i in range(n):          # top, right -> left
         x = (n - 1) / 2 * e - i * e
-        s += pad_smd(num, x, -off, pw, pl, "roundrect", "\t\t(roundrect_rratio 0.25)\n") + "\n"; num += 1
+        s += pad_smd(num, x, -off, pw, lengths[i], "roundrect", "\t\t(roundrect_rratio 0.25)\n") + "\n"; num += 1
     assert num == 69
     s += pad_smd(69, 0, 0, EP, EP, "rect") + "\n"
     s += rect("F.SilkS", -D / 2, -D / 2, D / 2, D / 2, 0.12) + "\n"
@@ -306,8 +309,30 @@ def edge_symbol():
                   pins[:16], pins[16:])
 
 
+def wifi_symbol():
+    return symbol("BL-R8188EU1", "U", "BL-R8188EU1-ETV", "rr:BL-R8188EU1",
+                  "https://item.taobao.com/item.htm?id=731987138778", "USB Wi-Fi, external coax",
+                  [("1", "VDD33", "power_in"), ("2", "D-", "bidirectional"),
+                   ("3", "D+", "bidirectional"), ("4", "GND", "power_in")],
+                  [("5", "GND", "power_in"), ("6", "ANT", "passive")])
+
+
+def write_wifi():
+    # Component view. Extended RF and ground lands for direct coax soldering.
+    name = "BL-R8188EU1"
+    s = fp_header(name, "RTL8188ETV 12.3 x 13 mm, hand solder", "USB WiFi")
+    for n, y in enumerate((1.2, 4, 7.5, 10), 1):
+        s += pad_smd(n, -6.35, y - 6.5, 2.3, 1.5, "rect")
+    for n, y in ((5, 4.3), (6, 2.2)):
+        s += pad_smd(n, 6.45, y, 2.5, 1.5, "rect")
+    s += rect("F.Fab", -6.15, -6.5, 6.15, 6.5, 0.1)
+    s += rect("F.CrtYd", -7.75, -6.75, 7.95, 6.75, 0.05)
+    s += '\n\t(model "${KIPRJMOD}/3dmodels/BL-R8188EU1.wrl" (scale (xyz 0.3937 0.3937 0.3937)))\n'
+    (FP / (name + ".kicad_mod")).write_text(s.replace(' "F.Paste"', '') + ")\n")
+
+
 def write_sym():
-    body = "\n".join([lp_symbol(), rk_symbol(), rk817_symbol(), edge_symbol()])
+    body = "\n".join([lp_symbol(), rk_symbol(), rk817_symbol(), edge_symbol(), wifi_symbol()])
     txt = ('(kicad_symbol_lib\n\t(version 20241209)\n\t(generator "rr_gen_lib")\n\t(generator_version "1.0")\n'
            + body + "\n)\n")
     (OUT / "rr.kicad_sym").write_text(txt)
@@ -381,6 +406,7 @@ def write_fccsp():
 
 if __name__ == "__main__":
     write_sym()
+    write_wifi()
     write_lpddr()
     write_fccsp()
     write_qfn68()

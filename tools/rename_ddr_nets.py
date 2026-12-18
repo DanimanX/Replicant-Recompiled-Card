@@ -16,29 +16,30 @@ def new(name):
     m = SIG.match(name)
     if m: return f"LPDDR4_{m.group(2)}_{m.group(1)}"
     return name
-apply = "--apply" in sys.argv
-tot = 0
-for f in ("memory.kicad_sch", "soc.kicad_sch"):
-    p = HW / f; t = p.read_text(); n = 0
-    def sub(m):
-        global n
-        r = new(m.group(2))
-        if r != m.group(2): n += 1
-        return m.group(1) + r + '"'
-    t2 = re.sub(r'(\(global_label ")([^"]+)"', sub, t)
-    print(f, "labels renamed:", n, "(applied)" if apply else "(dry run)")
-    tot += n
-    if apply: p.write_text(t2)
-ex = ["LPDDR4_CLKP_A", "LPDDR4_DQS1N_B", "LPDDR4_DQ3_A", "LPDDR4_A2_B", "LPDDR4_CKE0_A", "LPDDR4_CS0n_B", "LPDDR4_ODT0_CA_A", "LPDDR4_RESETn"]
-for e in ex: print(f"  {e} -> {new(e)}")
+if __name__ == "__main__":
+    apply = "--apply" in sys.argv
+    tot = 0
+    for f in ("memory.kicad_sch", "soc.kicad_sch"):
+        p = HW / f; t = p.read_text(); n = 0
+        def sub(m):
+            global n
+            r = new(m.group(2))
+            if r != m.group(2): n += 1
+            return m.group(1) + r + '"'
+        t2 = re.sub(r'(\(global_label ")([^"]+)"', sub, t)
+        print(f, "labels renamed:", n, "(applied)" if apply else "(dry run)")
+        tot += n
+        if apply: p.write_text(t2)
+    ex = ["LPDDR4_CLKP_A", "LPDDR4_DQS1N_B", "LPDDR4_DQ3_A", "LPDDR4_A2_B", "LPDDR4_CKE0_A", "LPDDR4_CS0n_B", "LPDDR4_ODT0_CA_A", "LPDDR4_RESETn"]
+    for e in ex: print(f"  {e} -> {new(e)}")
 
-# netclass patterns in the project file: plain KiCad wildcards (no /regex/), pairs first so they win over the DQ* pattern
-import json
-pro = HW / "rr_card.kicad_pro"
-d = json.loads(pro.read_text())
-pats = [("DDR_DIFF", "LPDDR4_*_CLK_*"), ("DDR_DIFF", "LPDDR4_*_DQS*"),
-        ("DDR_SE", "LPDDR4_*_DQ*"), ("DDR_SE", "LPDDR4_*_DM*"), ("DDR_SE", "LPDDR4_*_A*"),
-        ("DDR_SE", "LPDDR4_*_CKE*"), ("DDR_SE", "LPDDR4_*_CS*"), ("DDR_SE", "LPDDR4_*_ODT*")]
-d["net_settings"]["netclass_patterns"] = [{"netclass": c, "pattern": q} for c, q in pats]
-print("netclass patterns ->", [q for _, q in pats], "(applied)" if apply else "(dry run)")
-if apply: pro.write_text(json.dumps(d, indent=2))
+    # netclass patterns in the project file: plain KiCad wildcards (no /regex/), pairs first so they win over the DQ* pattern
+    import json
+    pro = HW / "rr_card.kicad_pro"
+    d = json.loads(pro.read_text())
+    pats = [("DDR_DIFF", "LPDDR4_*_CLK_*"), ("DDR_DIFF", "LPDDR4_*_DQS*"),
+            ("DDR_SE", "LPDDR4_*_DQ*"), ("DDR_SE", "LPDDR4_*_DM*"), ("DDR_SE", "LPDDR4_*_A*"),
+            ("DDR_SE", "LPDDR4_*_CKE*"), ("DDR_SE", "LPDDR4_*_CS*"), ("DDR_SE", "LPDDR4_*_ODT*")]
+    d["net_settings"]["netclass_patterns"] = [{"netclass": c, "pattern": q} for c, q in pats]
+    print("netclass patterns ->", [q for _, q in pats], "(applied)" if apply else "(dry run)")
+    if apply: pro.write_text(json.dumps(d, indent=2))

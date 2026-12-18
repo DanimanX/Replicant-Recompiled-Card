@@ -16,7 +16,9 @@ cartridge's ARM runs **recompiled games** (native ARM64 ports using the GPU).
 | [Replicant Analog Card](https://github.com/DanimanX/Replicant-Analog-Card) | Cartridge **with its own FPGA** (Cyclone V) |
 | **Replicant Recompiled Card** (this repo) | **ARM-only** cartridge; the FPGA is the Pocket's |
 
-> Status: **v0.9 — 8-layer PCB 100% routed (416 / 416 nets, 0 DRC errors) with dual 3.5 mm TRS MIDI IN/OUT (MMA Type A on UART8) + 705068 2500 mAh LiPo shell + Analogue Pocket openFPGA core compiled in Quartus 25.1 (`bitstream.rbf_r`, 6% ALMs, 0 timing errors) + minimal RK3566 Linux image (`sdcard.img`) & PortMaster-style `.sh` launcher menu ready.** See [docs/ROADMAP.md](docs/ROADMAP.md) and [Releases](https://github.com/DanimanX/Replicant-Recompiled-Card/releases).
+> **Wi-Fi prototype** — Current KiCad sources include a hand-soldered BL-R8188EU1 (RTL8188ETV) on USB_HOST3. See [assembly, checks and Linux configuration](docs/WIFI.md). Use only the [Wi-Fi manufacturing set](hardware/jlcpcb/wifi-prototype/) for this revision. Check the [U11 template](docs/U11.pdf) against a sample and review assembly clearances before ordering.
+>
+> Released baseline: **v0.9 — 8-layer PCB 100% routed (416 / 416 nets, 0 DRC errors) with dual 3.5 mm TRS MIDI IN/OUT (MMA Type A on UART8) + 705068 2500 mAh LiPo shell + Analogue Pocket openFPGA core compiled in Quartus 25.1 (`bitstream.rbf_r`, 6% ALMs, 0 timing errors) + minimal RK3566 Linux image (`sdcard.img`) & PortMaster-style `.sh` launcher menu ready.** See [docs/ROADMAP.md](docs/ROADMAP.md) and [Releases](https://github.com/DanimanX/Replicant-Recompiled-Card/releases).
 
 ## How it works
 
@@ -76,7 +78,7 @@ arm/           Minimal RK3566 Linux image (Buildroot + DTS + Docker builder) & P
 
 GPL-3.0 (see `LICENSE`).
 
-## 3D-Printable Cartridge Shell (`hardware/shell/`)
+## 3D-Printable Cartridge Shell · Wi-Fi prototype
 
 ![3D Cartridge Shell Preview](docs/media/shell_preview_v09.png)
 
@@ -90,7 +92,11 @@ Parametric 2-part enclosure sized for the **Analogue Pocket** cartridge bay (`60
 - [rr_card_shell_pair.stl](hardware/shell/rr_card_shell_pair.stl) — Both halves side-by-side ready for slicing (PLA/PETG/Resin, 0.16 mm layer height, no supports)
 - [rr_card_shell.scad](hardware/shell/rr_card_shell.scad) — Parametric OpenSCAD source (also reproducible via `tools/gen_shell.py`)
 
-## Board preview (v0.9 — 8-layer PCB, 100% routed, 0 DRC errors, MIDI TRS IN/OUT)
+## Wi-Fi prototype · 8-layer PCB
+
+The rear view shows the optional BL-R8188EU1 module at the upper right. The [manufacturing files](hardware/jlcpcb/wifi-prototype/) include 185 placements. Solder U11 and its antenna cable by hand. Use the updated shell for the revised MIDI IN position.
+
+[KiCad 10.0.9 DRC](hardware/jlcpcb/wifi-prototype/drc_report.json) reports zero violations, open connections or differences between schematic and PCB. See the [assembly notes](docs/WIFI.md) for the four schematic warnings, the compact capacitor footprints and the checks that still need hardware.
 
 ![3D render of the routed Replicant Recompiled Card PCB](docs/media/pcb_spin_v09.gif)
 
@@ -98,9 +104,9 @@ Parametric 2-part enclosure sized for the **Analogue Pocket** cartridge bay (`60
 |---|---|
 | ![PCB Top View](docs/media/pcb_top_v09.png) | ![PCB Bottom View](docs/media/pcb_bottom_v09.png) |
 
-Generated with `tools/gen_pcb.py`, `tools/patch_pcb_midi.py`, Freerouting, `tools/ddr_router.cpp` + `tools/route_ddr.py`, and `tools/route_remaining.cpp` + `tools/route_remaining.py` (8-layer 0.025 mm incremental router with POFV-preserving rip-up & reroute), rendered with `kicad-cli pcb render`.
+Generated with `tools/gen_pcb.py`, `tools/patch_pcb_midi.py`, Freerouting, `tools/ddr_router.cpp` + `tools/route_ddr.py`, and `tools/route_remaining.cpp` + `tools/route_remaining.py` (8-layer 0.025 mm incremental router with POFV-preserving rip-up & reroute), rendered with `tools/render_pcb.py`.
 
-**Current routing & DRC status (`kicad-cli pcb drc`):**
+**v0.9 baseline routing & DRC status (`kicad-cli pcb drc`):**
 - **Stack-up:** **8 layers / 1.2 mm ENIG + POFV** (`JLC08121H-3313`: `F.Cu / In1.Cu [GND] / In2.Cu / In3.Cu / In4.Cu / In5.Cu / In6.Cu [GND] / B.Cu`), **In1.Cu and In6.Cu are 100% solid GND planes** (0 signal tracks on plane layers), `0.26–0.30 / 0.15 mm` filled via-in-pad (POFV), `0.092–0.14 mm` traces.
 - **Routing completeness:** **416 / 416 nets routed (100.0%, `0` unconnected)** — all **68 / 68 LPDDR4X + DRAM_ZQ nets** (including all 6 differential pairs `A_CLK`, `A_DQS0`, `A_DQS1`, `B_CLK`, `B_DQS0`, `B_DQS1`), **MIDI IN/OUT (`UART8_M0`)**, and all **348 / 348 power & signal nets** closed.
 - **DRC violations:** **`0` real DRC errors** (`0` clearance, `0` shorts, `0` hole-to-hole / hole-clearance, `0` dangling tracks/vias; only the expected `copper_edge_clearance` warnings on the J5 Analogue Pocket gold edge fingers remain).

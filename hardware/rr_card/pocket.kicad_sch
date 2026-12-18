@@ -2094,7 +2094,7 @@
 		(at 33.02 40.64 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "08249a72-7689-505e-83a1-3dd57cb1366c")

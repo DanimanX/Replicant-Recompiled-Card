@@ -1,7 +1,7 @@
 // Replicant Recompiled Card (RR Card v0.9) — By DanimanX — Parametric 3D-Printable Enclosure (OpenSCAD)
 // Fits standard Analogue Pocket / Game Boy cartridge slot (5V sense shoulder preserved!)
 // Updated for:
-//   - 2x top-edge 3.5mm TRS MIDI IN/OUT jacks (J7 @ pcb_x=41.8, J8 @ pcb_x=52.3)
+//   - 2x top-edge 3.5mm TRS MIDI IN/OUT jacks (J7 @ pcb_x=40.9, J8 @ pcb_x=52.15)
 //   - Shifted top-edge USB-C (J4 @ pcb_x=29.5) + right-edge POWER button (SW1 @ pcb_y=26.0)
 //   - High-capacity 705068 LiPo battery (7.0 x 50 x 68 mm, 2500-2800 mAh, 2-pin JST-PH 2.0mm) mounted horizontally in rear bay
 // Print in PLA/PETG/Resin (0.16 mm layer height, no supports needed when laid flat).
@@ -91,11 +91,11 @@ module half_shell(is_front = true) {
         // Top edge USB-C charging/debug port (J4: pcb_x = 29.5 -> shell_x = 31.0)
         translate([25.8, cart_total_h - floor_t - 1.0, mate_z - 4.4])
             cube([10.4, floor_t + 2.0, 4.8]);
-        // Top edge 3.5mm TRS MIDI IN (J7: pcb_x = 41.8 -> shell_x = 43.3)
-        translate([43.3, cart_total_h - floor_t - 1.0, mate_z - 3.7])
+        // Top edge 3.5mm TRS MIDI IN (J7: pcb_x = 40.9 -> shell_x = 42.4)
+        translate([42.4, cart_total_h - floor_t - 1.0, mate_z - 3.7])
             rotate([-90, 0, 0]) cylinder(d = 6.4, h = floor_t + 2.5, $fn = 28);
-        // Top edge 3.5mm TRS MIDI OUT (J8: pcb_x = 52.3 -> shell_x = 53.8)
-        translate([53.8, cart_total_h - floor_t - 1.0, mate_z - 3.7])
+        // Top edge 3.5mm TRS MIDI OUT (J8: pcb_x = 52.15 -> shell_x = 53.65)
+        translate([53.65, cart_total_h - floor_t - 1.0, mate_z - 3.7])
             rotate([-90, 0, 0]) cylinder(d = 6.4, h = floor_t + 2.5, $fn = 28);
         // Right side POWER button opening (SW1: pcb_y = 26.0 -> shell_y = 51.5)
         translate([cart_w + side_wing - wall - 1.0, 47.5, mate_z - 4.2])

@@ -16,6 +16,25 @@ def box(w, d, z0, h, rgb):
             f"  geometry IndexedFaceSet {{ coord Coordinate {{ point [ {', '.join('%g %g %g' % p for p in v)} ] }}\n"
             f"    coordIndex [ {', '.join(' '.join(map(str, q)) + ' -1' for q in f)} ] }} }}\n")
 
+def wifi_model():
+    # Approximate package heights for the supplier's 1.55 mm envelope.
+    def part(x, y, w, d, h, color, z=0.6):
+        return f"Transform {{ translation {x} {y} 0 children [ " + box(w, d, z, h, color) + "] }\n"
+
+    gold, black, silver = (0.94, 0.69, 0.22), (0.06, 0.07, 0.08), (0.75, 0.76, 0.72)
+    body = "#VRML V2.0 utf8\n" + box(12.3, 13, 0, 0.6, (0.025, 0.26, 0.13))
+    body += part(-1.2, 1.4, 5, 5, 0.83, black) + part(3.3, -2.4, 2.5, 3.2, 0.95, silver)
+    for x, ys in ((-5.85, [5.3, 2.5, -1, -3.5]), (5.85, [-4.3, -2.2])):
+        for y in ys:
+            body += part(x, y, 0.6, 1.3, 0.02, gold)
+    for x, y in [(-4.5, 3), (-4.5, 1), (-4.5, -1), (-3, -3), (-1.5, -3),
+                 (1.9, 3), (1.9, 1), (3.4, 3), (3.4, 1), (4.9, 3), (4.9, 1)]:
+        body += part(x, y, 0.65, 1.2, 0.45, silver)
+        body += part(x, y, 0.65, 0.75, 0.47, black)
+    (HW / "3dmodels/BL-R8188EU1.wrl").write_text(body)
+
+
+wifi_model()
 for name, (w, d, bh, ballh, brgb, srgb) in MODELS.items():
     (HW / "3dmodels" / f"{name}.wrl").write_text("#VRML V2.0 utf8\n" + box(w - 0.1, d - 0.1, ballh, bh, brgb) + box(w - 0.6, d - 0.6, 0, ballh, srgb))
     p = HW / "rr.pretty" / f"{name}.kicad_mod"
